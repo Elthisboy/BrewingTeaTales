@@ -1,0 +1,57 @@
+package com.elthisboy.data.provider;
+
+import com.elthisboy.BrewingTeaTales;
+import com.elthisboy.init.BlockInit;
+import com.elthisboy.init.ItemGroupInit;
+import com.elthisboy.init.ItemInit;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
+import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.text.Text;
+import net.minecraft.text.TranslatableTextContent;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.concurrent.CompletableFuture;
+
+public class BrewingTeaTalesLanguageProvider extends FabricLanguageProvider {
+    public BrewingTeaTalesLanguageProvider(FabricDataOutput dataOutput, CompletableFuture<RegistryWrapper.WrapperLookup> registryLookup) {
+        super(dataOutput, "en_us", registryLookup);
+    }
+    private static void addText(@NotNull TranslationBuilder builder, @NotNull Text text, @NotNull String value){
+        if(text.getContent() instanceof TranslatableTextContent translatableTextContent){
+            builder.add(translatableTextContent.getKey(), value);
+        }else{
+            BrewingTeaTales.LOGGER.warn("Failded to add translation for text {}", text.getString());
+        }
+    }
+
+    @Override
+    public void generateTranslations(RegistryWrapper.WrapperLookup wrapperLookup, TranslationBuilder translationBuilder) {
+        translationBuilder.add(ItemInit.WATER_GLASS_CUP,"Water glass cup");
+        translationBuilder.add(ItemInit.CUP,"Cup");
+        translationBuilder.add(ItemInit.GLASS_CUP,"Glass cup");
+        translationBuilder.add(ItemInit.TEA_SEED,"Tea seed");
+
+        translationBuilder.add(ItemInit.GREEN_TEA,"Green tea");
+        translationBuilder.add(ItemInit.BOBBA_TEA,"Bobba tea");
+        translationBuilder.add(ItemInit.BUTTERFLY_PEA_TEA,"Butterfly pea tea");
+        translationBuilder.add(ItemInit.CHAI_TEA,"Chai tea");
+        translationBuilder.add(ItemInit.CHAMOMILE_TEA,"Chamomile tea");
+        translationBuilder.add(ItemInit.BLACK_TEA,"Black tea");
+        translationBuilder.add(ItemInit.EARL_GREY,"Earl grey");
+        translationBuilder.add(ItemInit.GALAXY_TEA,"Galaxy tea");
+        translationBuilder.add(ItemInit.HIBISCUS_FLOWER_TEA,"Hibiscus flower tea");
+        translationBuilder.add(ItemInit.MATCHA_TEA,"Matcha tea");
+        translationBuilder.add(ItemInit.CINNAMON_TEA,"Cinnamon tea");
+
+        translationBuilder.add(ItemInit.MATCHA_LATTE,"Matcha latte");
+        translationBuilder.add(ItemInit.CHAI_LATTE,"Chai latte");
+
+        translationBuilder.add(BlockInit.TEST1,"Test 1");
+        translationBuilder.add(BlockInit.TEA_CROP,"Tea crop");
+
+        addText(translationBuilder, ItemGroupInit.BREWING_TEA_TALES_TEXT, "Brewing Tea Tales Mod");
+
+
+    }
+}

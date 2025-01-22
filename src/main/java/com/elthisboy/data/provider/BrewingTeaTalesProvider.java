@@ -1,0 +1,59 @@
+package com.elthisboy.data.provider;
+
+import com.elthisboy.init.BlockInit;
+import com.elthisboy.init.ItemInit;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
+import net.minecraft.data.client.BlockStateModelGenerator;
+import net.minecraft.data.client.ItemModelGenerator;
+import net.minecraft.data.client.Models;
+
+public class BrewingTeaTalesProvider extends FabricModelProvider {
+    public BrewingTeaTalesProvider(FabricDataOutput output) {
+        super(output);
+    }
+
+    @Override
+    public void generateBlockStateModels(BlockStateModelGenerator blockStateModelGenerator) {
+        blockStateModelGenerator.registerSimpleCubeAll(BlockInit.TEST1);
+
+    }
+
+
+    @Override
+    public void generateItemModels(ItemModelGenerator itemModelGenerator) {
+        itemModelGenerator.register(ItemInit.CUP, Models.GENERATED); //para el latte
+
+        itemModelGenerator.register(ItemInit.WATER_GLASS_CUP, Models.GENERATED); //para el tea
+        itemModelGenerator.register(ItemInit.GLASS_CUP, Models.GENERATED);//para el tea
+
+        itemModelGenerator.register(ItemInit.BAG_EMPTY, Models.GENERATED);
+        itemModelGenerator.register(ItemInit.BAG_TEA, Models.GENERATED);
+        itemModelGenerator.register(ItemInit.TEA_LEAVES, Models.GENERATED);
+
+
+
+
+        itemModelGenerator.register(ItemInit.GREEN_TEA, Models.GENERATED);
+        itemModelGenerator.register(ItemInit.BAG_GREEN_TEA, Models.GENERATED);
+
+
+        itemModelGenerator.register(ItemInit.BOBBA_TEA, Models.GENERATED);
+        itemModelGenerator.register(ItemInit.BUTTERFLY_PEA_TEA, Models.GENERATED);
+        itemModelGenerator.register(ItemInit.CHAI_TEA, Models.GENERATED);
+        itemModelGenerator.register(ItemInit.CHAMOMILE_TEA, Models.GENERATED);
+        itemModelGenerator.register(ItemInit.BLACK_TEA, Models.GENERATED);
+        itemModelGenerator.register(ItemInit.EARL_GREY, Models.GENERATED);
+
+        itemModelGenerator.register(ItemInit.GALAXY_TEA, Models.GENERATED);
+        itemModelGenerator.register(ItemInit.HIBISCUS_FLOWER_TEA, Models.GENERATED);
+        itemModelGenerator.register(ItemInit.CINNAMON_TEA, Models.GENERATED);
+        itemModelGenerator.register(ItemInit.MATCHA_TEA, Models.GENERATED);
+
+        itemModelGenerator.register(ItemInit.MATCHA_LATTE, Models.GENERATED);
+        itemModelGenerator.register(ItemInit.CHAI_LATTE, Models.GENERATED);
+
+
+
+    }
+}

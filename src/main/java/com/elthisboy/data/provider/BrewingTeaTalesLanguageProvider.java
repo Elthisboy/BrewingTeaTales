@@ -43,18 +43,41 @@ public class BrewingTeaTalesLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(ItemInit.GREEN_TEA,"Green tea");
         translationBuilder.add(ItemInit.BAG_GREEN_TEA,"Bag green tea");
 
-
-
         translationBuilder.add(ItemInit.BOBBA_TEA,"Bobba tea");
+        translationBuilder.add(ItemInit.BAG_BOBBA_TEA,"Bag bobba tea");
+
         translationBuilder.add(ItemInit.BUTTERFLY_PEA_TEA,"Butterfly pea tea");
+        translationBuilder.add(ItemInit.BAG_BUTTERFLY_PEA_TEA, "Bag Butterfly Pea Tea");
+
         translationBuilder.add(ItemInit.CHAI_TEA,"Chai tea");
+        translationBuilder.add(ItemInit.BAG_CHAI_TEA, "Bag Chai Tea");
+
         translationBuilder.add(ItemInit.CHAMOMILE_TEA,"Chamomile tea");
+        translationBuilder.add(ItemInit.BAG_CHAMOMILE_TEA, "Bag Chamomile Tea");
+
         translationBuilder.add(ItemInit.BLACK_TEA,"Black tea");
+        translationBuilder.add(ItemInit.BAG_BLACK_TEA, "Bag Black Tea");
+
         translationBuilder.add(ItemInit.EARL_GREY,"Earl grey");
+        translationBuilder.add(ItemInit.BAG_EAR_GREY_TEA, "Bag Earl Grey Tea");
+
         translationBuilder.add(ItemInit.GALAXY_TEA,"Galaxy tea");
+        translationBuilder.add(ItemInit.BAG_GALAXY_TEA, "Bag Galaxy Tea");
+
         translationBuilder.add(ItemInit.HIBISCUS_FLOWER_TEA,"Hibiscus flower tea");
+        translationBuilder.add(ItemInit.BAG_HIBISCUS_FLOWER_TEA, "Bag Hibiscus Flower Tea");
+
+
         translationBuilder.add(ItemInit.MATCHA_TEA,"Matcha tea");
+        translationBuilder.add(ItemInit.BAG_MATCHA_TEA, "Bag Matcha Tea");
+
         translationBuilder.add(ItemInit.CINNAMON_TEA,"Cinnamon tea");
+        translationBuilder.add(ItemInit.BAG_CINNAMON_TEA,"Bag Cinnamon tea");
+
+
+
+
+
 
         translationBuilder.add(ItemInit.MATCHA_LATTE,"Matcha latte");
         translationBuilder.add(ItemInit.CHAI_LATTE,"Chai latte");

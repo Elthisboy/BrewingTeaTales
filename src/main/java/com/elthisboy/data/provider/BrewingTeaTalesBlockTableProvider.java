@@ -34,7 +34,7 @@ public class BrewingTeaTalesBlockTableProvider extends FabricBlockLootTableProvi
                         .conditionally(BlockStatePropertyLootCondition.builder(BlockInit.TEA_CROP)
                                 .properties(StatePredicate.Builder.create().exactMatch(ageProperty, 7))) // Condición: solo cuando age=7
                         .with(ItemEntry.builder(ItemInit.TEA_LEAVES) // Hojas de té
-                                .apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1.0F, 4.0F))) // Entre 1 y 3 hojas
+                                .apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1.0F, 4.0F))) // Entre 1 y 4 hojas
                         )
                 )
                 .pool(LootPool.builder()
@@ -43,6 +43,14 @@ public class BrewingTeaTalesBlockTableProvider extends FabricBlockLootTableProvi
                                 .properties(StatePredicate.Builder.create().exactMatch(ageProperty, 7))) // Condición: solo cuando age=7
                         .with(ItemEntry.builder(ItemInit.TEA_SEED) // SEMILLAS
                                 .apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(2.0F, 4.0F))) // Entre 1 y 3 semillas
+                        )
+                )
+                .pool(LootPool.builder()
+                        .rolls(ConstantLootNumberProvider.create(1)) // Siempre evalúa este pool
+                        .conditionally(BlockStatePropertyLootCondition.builder(BlockInit.TEA_CROP)
+                                .properties(StatePredicate.Builder.create().exactMatch(ageProperty, 1))) // Condición: solo cuando age=1
+                        .with(ItemEntry.builder(ItemInit.TEA_SEED) // SEMILLAS
+                                .apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1.0F, 1.0F))) // Entre 1 y 1 semillas
                         )
                 )
         );

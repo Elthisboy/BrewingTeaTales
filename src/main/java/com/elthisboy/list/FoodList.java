@@ -6,7 +6,11 @@ import net.minecraft.component.type.FoodComponent;
 
 public class FoodList {
 
-
+    public static final FoodComponent WATER_DRINK = new FoodComponent.Builder()
+            .nutrition(0)
+            .saturationModifier(0.0F) // No restaura saturación
+            .alwaysEdible() // Puede consumirse incluso si el jugador tiene hambre llena
+            .build();
 
 
 

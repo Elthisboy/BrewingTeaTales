@@ -158,7 +158,7 @@ public class BrewingTeaTalesRecipeProvider extends FabricRecipeProvider {
                 .offerTo(recipeExporter);
 
         //EARL tea
-        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.EARL_GREY,1)
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.EARL_GREY_TEA,1)
                 .input(ItemInit.BAG_EARL_GREY_TEA)
                 .input(ItemInit.WATER_GLASS_CUP)
                 .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_EARL_GREY_TEA), conditionsFromItem(ItemInit.BAG_EARL_GREY_TEA))
@@ -207,20 +207,17 @@ public class BrewingTeaTalesRecipeProvider extends FabricRecipeProvider {
                 .offerTo(recipeExporter);
 
 
-        //bag Boba tea
-        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.BAG_BOBA_TEA,1)
-                .input(ItemInit.BAG_TEA)
-                .input(ItemInit.TAPIOCA_PEARL)
-                .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_TEA), conditionsFromItem(ItemInit.BAG_TEA))
-                .criterion(FabricRecipeProvider.hasItem(ItemInit.TAPIOCA_PEARL), conditionsFromItem(ItemInit.TAPIOCA_PEARL))
-                .offerTo(recipeExporter);
 
         //boba tea
         ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.BOBA_TEA,1)
-                .input(ItemInit.BAG_BOBA_TEA)
+                .input(Items.MILK_BUCKET)
+                .input(ItemInit.TAPIOCA_PEARL)
                 .input(ItemInit.WATER_GLASS_CUP)
-                .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_BOBA_TEA), conditionsFromItem(ItemInit.BAG_BOBA_TEA))
+                .input(ItemInit.BAG_TEA)
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.TAPIOCA_PEARL), conditionsFromItem(ItemInit.TAPIOCA_PEARL))
+                .criterion(FabricRecipeProvider.hasItem(Items.MILK_BUCKET), conditionsFromItem(Items.MILK_BUCKET))
                 .criterion(FabricRecipeProvider.hasItem(ItemInit.WATER_GLASS_CUP), conditionsFromItem(ItemInit.WATER_GLASS_CUP))
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_TEA), conditionsFromItem(ItemInit.BAG_TEA))
                 .offerTo(recipeExporter);
 
 

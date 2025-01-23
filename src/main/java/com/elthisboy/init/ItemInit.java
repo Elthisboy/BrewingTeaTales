@@ -68,7 +68,7 @@ public class ItemInit {
     //bag earl grey tea
     public static final Item BAG_EARL_GREY_TEA = register("bag_earl_grey_tea", new Item(new Item.Settings()));
     //Earl grey //TEA GENERIC
-    public static final Item EARL_GREY = register("earl_grey",
+    public static final Item EARL_GREY_TEA = register("earl_grey_tea",
             new DrinkableItem(new Item.Settings().food(FoodList.TEA_GENERIC).maxCount(1)));
 
     //bag Chamomile tea
@@ -80,8 +80,7 @@ public class ItemInit {
 
     //Boba Tapioca  pearl
     public static final Item TAPIOCA_PEARL = register("tapioca_pearl", new Item(new Item.Settings()));
-    //bag Boba tea
-    public static final Item BAG_BOBA_TEA = register("bag_boba_tea", new Item(new Item.Settings()));
+
     //Boba tea //TEA GENERIC
     public static final Item BOBA_TEA = register("boba_tea",
             new DrinkableItem(new Item.Settings().food(FoodList.TEA_GENERIC).maxCount(1)));

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "brewingteatales:item/earl_grey"
+    "layer0": "brewingteatales:item/bag_hibiscus_flower_tea"
   }
 }

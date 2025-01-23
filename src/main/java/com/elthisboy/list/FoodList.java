@@ -3,6 +3,8 @@ package com.elthisboy.list;
 import com.elthisboy.BrewingTeaTales;
 import com.elthisboy.init.ItemInit;
 import net.minecraft.component.type.FoodComponent;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
 
 public class FoodList {
 
@@ -26,6 +28,7 @@ public class FoodList {
             .saturationModifier(0.1F)
             .alwaysEdible()
             .usingConvertsTo(ItemInit.GLASS_CUP)
+            .statusEffect(new StatusEffectInstance(StatusEffects.HEALTH_BOOST, 15 * 20, 0), 1.0F) // 15 seconds, level 1
             .build();
 
     public static final FoodComponent MATCHA_TEA_COMPONENT = new FoodComponent.Builder()

@@ -47,7 +47,7 @@ public class BrewingTeaTalesLanguageProvider extends FabricLanguageProvider {
 
         translationBuilder.add(ItemInit.TAPIOCA_PEARL,"Tapioca pearl");
         translationBuilder.add(ItemInit.BOBA_TEA,"Boba tea");
-        translationBuilder.add(ItemInit.BAG_BOBA_TEA,"Bag boba tea");
+
 
         translationBuilder.add(ItemInit.BUTTERFLY_PEA_TEA,"Butterfly pea tea");
         translationBuilder.add(ItemInit.BAG_BUTTERFLY_PEA_TEA, "Bag Butterfly Pea Tea");
@@ -61,7 +61,7 @@ public class BrewingTeaTalesLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(ItemInit.BLACK_TEA,"Black tea");
         translationBuilder.add(ItemInit.BAG_BLACK_TEA, "Bag Black Tea");
 
-        translationBuilder.add(ItemInit.EARL_GREY,"Earl grey");
+        translationBuilder.add(ItemInit.EARL_GREY_TEA,"Earl grey tea");
         translationBuilder.add(ItemInit.BAG_EARL_GREY_TEA, "Bag Earl Grey Tea");
 
         translationBuilder.add(ItemInit.GALAXY_TEA,"Galaxy tea");
@@ -69,7 +69,6 @@ public class BrewingTeaTalesLanguageProvider extends FabricLanguageProvider {
 
         translationBuilder.add(ItemInit.HIBISCUS_FLOWER_TEA,"Hibiscus flower tea");
         translationBuilder.add(ItemInit.BAG_HIBISCUS_FLOWER_TEA, "Bag Hibiscus Flower Tea");
-
 
         translationBuilder.add(ItemInit.MATCHA_TEA,"Matcha tea");
         translationBuilder.add(ItemInit.BAG_MATCHA_TEA, "Bag Matcha Tea");

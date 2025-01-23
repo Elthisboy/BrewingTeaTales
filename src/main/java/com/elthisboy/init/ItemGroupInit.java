@@ -1,6 +1,7 @@
 package com.elthisboy.init;
 
 import com.elthisboy.BrewingTeaTales;
+import com.elthisboy.data.provider.BrewingTeaTalesItemTagProvider;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.registry.Registries;
@@ -20,6 +21,18 @@ public class ItemGroupInit {
                     .filter(key -> key.getNamespace().equals(BrewingTeaTales.MOD_ID))
                     .map(Registries.ITEM::getOrEmpty)
                     .map(Optional::orElseThrow)
+                    .sorted((item1, item2) -> {
+                        // Obtener tags para ambos ítems
+                        boolean item1HasTag = item1.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.TEA_ITEMS);
+                        boolean item2HasTag = item2.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.BAG_ITEMS);
+
+                        // Priorizar por tag (primero los que tienen el tag)
+                        if (item1HasTag && !item2HasTag) return -1;
+                        if (!item1HasTag && item2HasTag) return 1;
+
+                        // Ordenar alfabéticamente como fallback
+                        return Registries.ITEM.getId(item1).getPath().compareTo(Registries.ITEM.getId(item2).getPath());
+                    })
                     .forEach(entries::add))
             .build());
 

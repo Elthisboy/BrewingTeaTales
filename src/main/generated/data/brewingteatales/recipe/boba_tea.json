@@ -3,10 +3,16 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "brewingteatales:bag_boba_tea"
+      "item": "minecraft:milk_bucket"
+    },
+    {
+      "item": "brewingteatales:tapioca_pearl"
     },
     {
       "item": "brewingteatales:water_glass_cup"
+    },
+    {
+      "item": "brewingteatales:bag_tea"
     }
   ],
   "result": {

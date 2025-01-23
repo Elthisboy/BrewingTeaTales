@@ -1,11 +1,31 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_bag_boba_tea": {
+    "has_bag_tea": {
       "conditions": {
         "items": [
           {
-            "items": "brewingteatales:bag_boba_tea"
+            "items": "brewingteatales:bag_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_milk_bucket": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:milk_bucket"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_tapioca_pearl": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:tapioca_pearl"
           }
         ]
       },
@@ -31,8 +51,10 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_bag_boba_tea",
-      "has_water_glass_cup"
+      "has_tapioca_pearl",
+      "has_milk_bucket",
+      "has_water_glass_cup",
+      "has_bag_tea"
     ]
   ],
   "rewards": {

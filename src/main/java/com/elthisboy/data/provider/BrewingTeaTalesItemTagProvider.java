@@ -23,9 +23,14 @@ public class BrewingTeaTalesItemTagProvider extends FabricTagProvider<Item> {
 
     public static final TagKey<Item> TEA_ITEMS = TagKey.of(RegistryKeys.ITEM, BrewingTeaTales.id("tea_items"));
     public static final TagKey<Item> BAG_ITEMS = TagKey.of(RegistryKeys.ITEM, BrewingTeaTales.id("bag_items"));
+    public static final TagKey<Item> INGREDIENTS_ITEMS = TagKey.of(RegistryKeys.ITEM, BrewingTeaTales.id("ingredients_items"));
 
     @Override
     protected void configure(RegistryWrapper.WrapperLookup wrapperLookup) {
+
+        getOrCreateTagBuilder(INGREDIENTS_ITEMS)
+                .add(ItemInit.TAPIOCA_PEARL)
+                .add(ItemInit.TEA_LEAVES);
 
         getOrCreateTagBuilder(TEA_ITEMS)
                 .add(ItemInit.GREEN_TEA)
@@ -34,7 +39,7 @@ public class BrewingTeaTalesItemTagProvider extends FabricTagProvider<Item> {
                 .add(ItemInit.CHAI_TEA)
                 .add(ItemInit.CHAMOMILE_TEA)
                 .add(ItemInit.BLACK_TEA)
-                .add(ItemInit.EARL_GREY)
+                .add(ItemInit.EARL_GREY_TEA)
                 .add(ItemInit.GALAXY_TEA)
                 .add(ItemInit.HIBISCUS_FLOWER_TEA)
                 .add(ItemInit.CINNAMON_TEA)
@@ -44,7 +49,6 @@ public class BrewingTeaTalesItemTagProvider extends FabricTagProvider<Item> {
                 .add(ItemInit.BAG_EMPTY)
                 .add(ItemInit.BAG_TEA)
                 .add(ItemInit.BAG_GREEN_TEA)
-                .add(ItemInit.BAG_BOBA_TEA)
                 .add(ItemInit.BAG_BUTTERFLY_PEA_TEA)
                 .add(ItemInit.BAG_CHAI_TEA)
                 .add(ItemInit.BAG_CHAMOMILE_TEA)
@@ -56,14 +60,14 @@ public class BrewingTeaTalesItemTagProvider extends FabricTagProvider<Item> {
                 .add(ItemInit.BAG_MATCHA_TEA);
     }
 }
-//Bag Green tea
-//Bag Bobba tea
-//Bag Butterfly pea tea
-//Bag Chai tea
-//Bag Chamomile tea
-//Bag Black tea
-//Bag Earl grey tea
-//Bag Galaxy tea
-//Bag Hibiscus flower tea
-//Bag Cinnamon tea
-//Bag Matcha tea
+//Green tea
+//Bobba tea
+//Butterfly pea tea
+//Chai tea
+//Chamomile tea
+//Black tea
+//Earl grey tea
+//Galaxy tea
+//Hibiscus flower tea
+//Cinnamon tea
+//Matcha tea

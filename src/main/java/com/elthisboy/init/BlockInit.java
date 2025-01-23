@@ -12,11 +12,11 @@ import net.minecraft.registry.Registry;
 import net.minecraft.sound.BlockSoundGroup;
 
 public class BlockInit {
-    public static final Block TEST1 = registerWithItem("test1", new Block(AbstractBlock.Settings.create()
-    .strength(1.5F,6.0F)
-    .requiresTool()
-    .luminance((state) -> 5)
-    ));
+    //public static final Block TEST1 = registerWithItem("test1", new Block(AbstractBlock.Settings.create()
+    //.strength(1.5F,6.0F)
+    //.requiresTool()
+    //.luminance((state) -> 5)
+    //));
 
     //
     public static final Block TEA_CROP = register("tea_crop",

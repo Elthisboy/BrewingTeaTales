@@ -7,6 +7,7 @@ import com.elthisboy.items.GlassCupItem;
 import com.elthisboy.list.FoodList;
 import net.minecraft.item.AliasedBlockItem;
 import net.minecraft.item.Item;
+import net.minecraft.network.state.PlayStateFactories;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 
@@ -59,6 +60,7 @@ public class ItemInit {
           new DrinkableItem(new Item.Settings().food(FoodList.MATCHA_TEA_COMPONENT).maxCount(1)));
 
 
+    public static final Item MATCHA_POWDER = register("matcha_powder", new Item(new Item.Settings()));
     //Matcha bag
     public static final Item BAG_CHAI_TEA = register("bag_chai_tea", new Item(new Item.Settings()));
     //Chai tea //TEA GENERIC

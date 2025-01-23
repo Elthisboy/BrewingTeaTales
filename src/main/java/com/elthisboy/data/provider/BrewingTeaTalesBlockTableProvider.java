@@ -55,7 +55,7 @@ public class BrewingTeaTalesBlockTableProvider extends FabricBlockLootTableProvi
                 )
         );
 
-        addDrop(BlockInit.TEST1);
+        //addDrop(BlockInit.TEST1);
 
     }
 }

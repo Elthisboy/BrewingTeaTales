@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bag_matcha_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:bag_matcha_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "brewingteatales:matcha_tea"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_water_glass_cup": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:water_glass_cup"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_water_glass_cup",
+      "has_bag_matcha_tea"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "brewingteatales:matcha_tea"
+    ]
+  }
+}

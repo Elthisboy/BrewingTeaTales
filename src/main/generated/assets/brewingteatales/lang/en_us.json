@@ -1,6 +1,5 @@
 {
   "block.brewingteatales.tea_crop": "Tea crop",
-  "block.brewingteatales.test1": "Test 1",
   "item.brewingteatales.bag_black_tea": "Bag Black Tea",
   "item.brewingteatales.bag_butterfly_pea_tea": "Bag Butterfly Pea Tea",
   "item.brewingteatales.bag_chai_tea": "Bag Chai Tea",
@@ -27,6 +26,7 @@
   "item.brewingteatales.green_tea": "Green tea",
   "item.brewingteatales.hibiscus_flower_tea": "Hibiscus flower tea",
   "item.brewingteatales.matcha_latte": "Matcha latte",
+  "item.brewingteatales.matcha_powder": "Matcha Powder",
   "item.brewingteatales.matcha_tea": "Matcha tea",
   "item.brewingteatales.tapioca_pearl": "Tapioca pearl",
   "item.brewingteatales.tea_leaves": "Tea leaves",

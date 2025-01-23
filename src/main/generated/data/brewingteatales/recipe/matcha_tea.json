@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "brewingteatales:water_glass_cup"
+    },
+    {
+      "item": "brewingteatales:bag_matcha_tea"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "brewingteatales:matcha_tea"
+  }
+}

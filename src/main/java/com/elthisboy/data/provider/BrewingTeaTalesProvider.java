@@ -15,7 +15,7 @@ public class BrewingTeaTalesProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockStateModelGenerator blockStateModelGenerator) {
-        blockStateModelGenerator.registerSimpleCubeAll(BlockInit.TEST1);
+        //blockStateModelGenerator.registerSimpleCubeAll(BlockInit.TEST1);
 
     }
 
@@ -69,6 +69,8 @@ public class BrewingTeaTalesProvider extends FabricModelProvider {
 
         itemModelGenerator.register(ItemInit.MATCHA_TEA, Models.GENERATED);
         itemModelGenerator.register(ItemInit.BAG_MATCHA_TEA, Models.GENERATED);
+        itemModelGenerator.register(ItemInit.MATCHA_POWDER, Models.GENERATED);
+
 
 
         itemModelGenerator.register(ItemInit.MATCHA_LATTE, Models.GENERATED);

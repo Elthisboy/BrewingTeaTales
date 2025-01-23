@@ -26,14 +26,14 @@ public class BrewingTeaTalesBlockTagProvider extends FabricTagProvider.BlockTagP
     @Override
     protected void configure(RegistryWrapper.WrapperLookup wrapperLookup) {
 
-        getOrCreateTagBuilder(BlockTags.NEEDS_IRON_TOOL)
-                .add(BlockInit.TEST1);
-
-        getOrCreateTagBuilder(BlockTags.PICKAXE_MINEABLE)
-                .add(BlockInit.TEST1);
-
-        getOrCreateTagBuilder(BREWINGTEATALES_TAG)
-                .add(BlockInit.TEST1)
-                .add(Blocks.BLUE_ORCHID);
+        //getOrCreateTagBuilder(BlockTags.NEEDS_IRON_TOOL)
+        //        .add(BlockInit.TEST1);
+//
+        //getOrCreateTagBuilder(BlockTags.PICKAXE_MINEABLE)
+        //        .add(BlockInit.TEST1);
+//
+        //getOrCreateTagBuilder(BREWINGTEATALES_TAG)
+        //        .add(BlockInit.TEST1)
+        //        .add(Blocks.BLUE_ORCHID);
     }
 }

@@ -72,6 +72,8 @@ public class BrewingTeaTalesLanguageProvider extends FabricLanguageProvider {
 
         translationBuilder.add(ItemInit.MATCHA_TEA,"Matcha tea");
         translationBuilder.add(ItemInit.BAG_MATCHA_TEA, "Bag Matcha Tea");
+        translationBuilder.add(ItemInit.MATCHA_POWDER, "Matcha Powder");
+
 
         translationBuilder.add(ItemInit.CINNAMON_TEA,"Cinnamon tea");
         translationBuilder.add(ItemInit.BAG_CINNAMON_TEA,"Bag Cinnamon tea");
@@ -84,7 +86,7 @@ public class BrewingTeaTalesLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(ItemInit.MATCHA_LATTE,"Matcha latte");
         translationBuilder.add(ItemInit.CHAI_LATTE,"Chai latte");
 
-        translationBuilder.add(BlockInit.TEST1,"Test 1");
+        //translationBuilder.add(BlockInit.TEST1,"Test 1");
         translationBuilder.add(BlockInit.TEA_CROP,"Tea crop");
 
         addText(translationBuilder, ItemGroupInit.BREWING_TEA_TALES_TEXT, "Brewing Tea Tales Mod");

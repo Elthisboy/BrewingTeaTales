@@ -222,6 +222,31 @@ public class BrewingTeaTalesRecipeProvider extends FabricRecipeProvider {
 
 
 
+        //matcha pearl
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.MATCHA_POWDER,1)
+                .input(Items.SHORT_GRASS)
+                .input(Items.SHORT_GRASS)
+                .criterion(FabricRecipeProvider.hasItem(Items.SHORT_GRASS), conditionsFromItem(Items.SHORT_GRASS))
+                .criterion(FabricRecipeProvider.hasItem(Items.SHORT_GRASS), conditionsFromItem(Items.SHORT_GRASS))
+                .offerTo(recipeExporter);
+
+
+
+        //matcha pearl
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.BAG_MATCHA_TEA,1)
+                .input(ItemInit.BAG_TEA)
+                .input(ItemInit.MATCHA_POWDER)
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_TEA), conditionsFromItem(ItemInit.BAG_TEA))
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.MATCHA_POWDER), conditionsFromItem(ItemInit.MATCHA_POWDER))
+                .offerTo(recipeExporter);
+
+        //matcha pearl
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.MATCHA_TEA,1)
+                .input(ItemInit.WATER_GLASS_CUP)
+                .input(ItemInit.BAG_MATCHA_TEA)
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.WATER_GLASS_CUP), conditionsFromItem(ItemInit.WATER_GLASS_CUP))
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_MATCHA_TEA), conditionsFromItem(ItemInit.BAG_MATCHA_TEA))
+                .offerTo(recipeExporter);
 
 
 

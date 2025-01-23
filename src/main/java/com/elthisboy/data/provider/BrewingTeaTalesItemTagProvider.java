@@ -30,7 +30,9 @@ public class BrewingTeaTalesItemTagProvider extends FabricTagProvider<Item> {
 
         getOrCreateTagBuilder(INGREDIENTS_ITEMS)
                 .add(ItemInit.TAPIOCA_PEARL)
-                .add(ItemInit.TEA_LEAVES);
+                .add(ItemInit.TEA_LEAVES)
+                .add(ItemInit.MATCHA_POWDER);
+
 
         getOrCreateTagBuilder(TEA_ITEMS)
                 .add(ItemInit.GREEN_TEA)

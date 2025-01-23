@@ -13,7 +13,7 @@ public class BrewingTeaTalesDataGenerator implements DataGeneratorEntrypoint  {
         pack.addProvider(BrewingTeaTalesBlockTableProvider::new);
         pack.addProvider(BrewingTeaTalesBlockTagProvider::new);
         pack.addProvider(BrewingTeaTalesRecipeProvider::new);
-
+        pack.addProvider(BrewingTeaTalesItemTagProvider::new);
 
     }
 }

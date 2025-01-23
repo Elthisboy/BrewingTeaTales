@@ -38,7 +38,7 @@ public class BrewingTeaTalesProvider extends FabricModelProvider {
         itemModelGenerator.register(ItemInit.BAG_GREEN_TEA, Models.GENERATED);
 
 
-        itemModelGenerator.register(ItemInit.BOBBA_TEA, Models.GENERATED);
+        itemModelGenerator.register(ItemInit.BOBA_TEA, Models.GENERATED);
         itemModelGenerator.register(ItemInit.BUTTERFLY_PEA_TEA, Models.GENERATED);
         itemModelGenerator.register(ItemInit.CHAI_TEA, Models.GENERATED);
         itemModelGenerator.register(ItemInit.CHAMOMILE_TEA, Models.GENERATED);
@@ -57,3 +57,7 @@ public class BrewingTeaTalesProvider extends FabricModelProvider {
 
     }
 }
+
+
+
+

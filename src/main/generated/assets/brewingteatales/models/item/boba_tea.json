@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "brewingteatales:item/bobba_tea"
+    "layer0": "brewingteatales:item/boba_tea"
   }
 }

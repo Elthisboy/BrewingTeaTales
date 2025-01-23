@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bag_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:bag_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_oxeye_daisy": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:oxeye_daisy"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "brewingteatales:bag_chamomile_tea"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bag_tea",
+      "has_oxeye_daisy"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "brewingteatales:bag_chamomile_tea"
+    ]
+  }
+}

@@ -21,8 +21,11 @@ public class BrewingTeaTalesBlockTagProvider extends FabricTagProvider.BlockTagP
 
     private static final TagKey<Block> BREWINGTEATALES_TAG = TagKey.of(RegistryKeys.BLOCK, BrewingTeaTales.id("brewingteatalestag"));
 
+
+
     @Override
     protected void configure(RegistryWrapper.WrapperLookup wrapperLookup) {
+
         getOrCreateTagBuilder(BlockTags.NEEDS_IRON_TOOL)
                 .add(BlockInit.TEST1);
 

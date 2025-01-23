@@ -65,22 +65,25 @@ public class ItemInit {
     public static final Item CHAI_TEA = register("chai_tea",
             new DrinkableItem(new Item.Settings().food(FoodList.TEA_GENERIC).maxCount(1)));
 
-
-    public static final Item BAG_EAR_GREY_TEA = register("bag_earl_grey_tea", new Item(new Item.Settings()));
+    //bag earl grey tea
+    public static final Item BAG_EARL_GREY_TEA = register("bag_earl_grey_tea", new Item(new Item.Settings()));
     //Earl grey //TEA GENERIC
     public static final Item EARL_GREY = register("earl_grey",
             new DrinkableItem(new Item.Settings().food(FoodList.TEA_GENERIC).maxCount(1)));
 
-
+    //bag Chamomile tea
     public static final Item BAG_CHAMOMILE_TEA = register("bag_chamomile_tea", new Item(new Item.Settings()));
     //Chamomile tea //TEA GENERIC
     public static final Item CHAMOMILE_TEA = register("chamomile_tea",
             new DrinkableItem(new Item.Settings().food(FoodList.TEA_GENERIC).maxCount(1)));
 
 
-    public static final Item BAG_BOBBA_TEA = register("bag_bobba_tea", new Item(new Item.Settings()));
-    //Bobba tea //TEA GENERIC
-    public static final Item BOBBA_TEA = register("bobba_tea",
+    //Boba Tapioca  pearl
+    public static final Item TAPIOCA_PEARL = register("tapioca_pearl", new Item(new Item.Settings()));
+    //bag Boba tea
+    public static final Item BAG_BOBA_TEA = register("bag_boba_tea", new Item(new Item.Settings()));
+    //Boba tea //TEA GENERIC
+    public static final Item BOBA_TEA = register("boba_tea",
             new DrinkableItem(new Item.Settings().food(FoodList.TEA_GENERIC).maxCount(1)));
 
 
@@ -146,7 +149,7 @@ public static void load(){}
 //Earl grey
 //Chamomile tea
 
-//Bobba tea
+//Boba tea
 //Hibiscus flower tea
 //Detox tea
 //Butterfly pea tea

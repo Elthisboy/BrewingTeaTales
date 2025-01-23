@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bag_black_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:bag_black_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "brewingteatales:black_tea"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_water_glass_cup": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:water_glass_cup"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bag_black_tea",
+      "has_water_glass_cup"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "brewingteatales:black_tea"
+    ]
+  }
+}

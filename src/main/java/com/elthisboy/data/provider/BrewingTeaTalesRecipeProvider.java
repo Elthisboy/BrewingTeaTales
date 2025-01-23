@@ -59,6 +59,8 @@ public class BrewingTeaTalesRecipeProvider extends FabricRecipeProvider {
                  .offerTo(recipeExporter);
 
 
+
+
         //BAG GREEN TEA
         ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.BAG_GREEN_TEA,1)
                 .input(ItemInit.BAG_TEA)
@@ -74,6 +76,155 @@ public class BrewingTeaTalesRecipeProvider extends FabricRecipeProvider {
                 .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_GREEN_TEA), conditionsFromItem(ItemInit.BAG_GREEN_TEA))
                 .criterion(FabricRecipeProvider.hasItem(ItemInit.WATER_GLASS_CUP), conditionsFromItem(ItemInit.WATER_GLASS_CUP))
                 .offerTo(recipeExporter);
+
+
+        //BAG CHAMOMILE TEA
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.BAG_CHAMOMILE_TEA,1)
+                .input(ItemInit.BAG_TEA)
+                .input(Items.OXEYE_DAISY)
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_TEA), conditionsFromItem(ItemInit.BAG_TEA))
+                .criterion(FabricRecipeProvider.hasItem(Items.OXEYE_DAISY), conditionsFromItem(Items.OXEYE_DAISY))
+                .offerTo(recipeExporter);
+
+        //CHAMOMILE TEA
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.CHAMOMILE_TEA,1)
+                .input(ItemInit.BAG_CHAMOMILE_TEA)
+                .input(ItemInit.WATER_GLASS_CUP)
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_CHAMOMILE_TEA), conditionsFromItem(ItemInit.BAG_CHAMOMILE_TEA))
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.WATER_GLASS_CUP), conditionsFromItem(ItemInit.WATER_GLASS_CUP))
+                .offerTo(recipeExporter);
+
+
+        //BAG butterfly pea tea
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.BAG_BUTTERFLY_PEA_TEA,1)
+                .input(ItemInit.BAG_TEA)
+                .input(Items.ALLIUM)
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_TEA), conditionsFromItem(ItemInit.BAG_TEA))
+                .criterion(FabricRecipeProvider.hasItem(Items.ALLIUM), conditionsFromItem(Items.ALLIUM))
+                .offerTo(recipeExporter);
+
+        //butterfly pea tea
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.BUTTERFLY_PEA_TEA,1)
+                .input(ItemInit.BAG_BUTTERFLY_PEA_TEA)
+                .input(ItemInit.WATER_GLASS_CUP)
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_BUTTERFLY_PEA_TEA), conditionsFromItem(ItemInit.BAG_BUTTERFLY_PEA_TEA))
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.WATER_GLASS_CUP), conditionsFromItem(ItemInit.WATER_GLASS_CUP))
+                .offerTo(recipeExporter);
+
+
+
+        //BAG BLACK tea
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.BAG_BLACK_TEA,1)
+                .input(ItemInit.BAG_TEA)
+                .input(Items.BLACK_DYE)
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_TEA), conditionsFromItem(ItemInit.BAG_TEA))
+                .criterion(FabricRecipeProvider.hasItem(Items.BLACK_DYE), conditionsFromItem(Items.BLACK_DYE))
+                .offerTo(recipeExporter);
+
+        //BLACK tea
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.BLACK_TEA,1)
+                .input(ItemInit.BAG_BLACK_TEA)
+                .input(ItemInit.WATER_GLASS_CUP)
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_BLACK_TEA), conditionsFromItem(ItemInit.BAG_BLACK_TEA))
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.WATER_GLASS_CUP), conditionsFromItem(ItemInit.WATER_GLASS_CUP))
+                .offerTo(recipeExporter);
+        //BAG Galaxy tea
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.BAG_GALAXY_TEA,1)
+                .input(ItemInit.BAG_TEA)
+                .input(Items.LAPIS_LAZULI)
+                .input(Items.ENDER_PEARL)
+                .input(Items.PINK_DYE)
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_TEA), conditionsFromItem(ItemInit.BAG_TEA))
+                .criterion(FabricRecipeProvider.hasItem(Items.LAPIS_LAZULI), conditionsFromItem(Items.LAPIS_LAZULI))
+                .criterion(FabricRecipeProvider.hasItem(Items.ENDER_PEARL), conditionsFromItem(Items.ENDER_PEARL))
+                .criterion(FabricRecipeProvider.hasItem(Items.PINK_DYE), conditionsFromItem(Items.PINK_DYE))
+                .offerTo(recipeExporter);
+
+        //Galaxy tea
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.GALAXY_TEA,1)
+                .input(ItemInit.BAG_GALAXY_TEA)
+                .input(ItemInit.WATER_GLASS_CUP)
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_GALAXY_TEA), conditionsFromItem(ItemInit.BAG_GALAXY_TEA))
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.WATER_GLASS_CUP), conditionsFromItem(ItemInit.WATER_GLASS_CUP))
+                .offerTo(recipeExporter);
+
+
+        //EARL tea
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.BAG_EARL_GREY_TEA,1)
+                .input(ItemInit.BAG_BLACK_TEA)
+                .input(Items.GRAY_DYE)
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_BLACK_TEA), conditionsFromItem(ItemInit.BAG_BLACK_TEA))
+                .criterion(FabricRecipeProvider.hasItem(Items.GRAY_DYE), conditionsFromItem(Items.GRAY_DYE))
+                .offerTo(recipeExporter);
+
+        //EARL tea
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.EARL_GREY,1)
+                .input(ItemInit.BAG_EARL_GREY_TEA)
+                .input(ItemInit.WATER_GLASS_CUP)
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_EARL_GREY_TEA), conditionsFromItem(ItemInit.BAG_EARL_GREY_TEA))
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.WATER_GLASS_CUP), conditionsFromItem(ItemInit.WATER_GLASS_CUP))
+                .offerTo(recipeExporter);
+
+
+        //BAG HIBISCUS tea
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.BAG_HIBISCUS_FLOWER_TEA,1)
+                .input(ItemInit.BAG_TEA)
+                .input(Items.POPPY)
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_TEA), conditionsFromItem(ItemInit.BAG_TEA))
+                .criterion(FabricRecipeProvider.hasItem(Items.POPPY), conditionsFromItem(Items.POPPY))
+                .offerTo(recipeExporter);
+
+        //HIBISCUS tea
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.HIBISCUS_FLOWER_TEA,1)
+                .input(ItemInit.BAG_HIBISCUS_FLOWER_TEA)
+                .input(ItemInit.WATER_GLASS_CUP)
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_HIBISCUS_FLOWER_TEA), conditionsFromItem(ItemInit.BAG_HIBISCUS_FLOWER_TEA))
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.WATER_GLASS_CUP), conditionsFromItem(ItemInit.WATER_GLASS_CUP))
+                .offerTo(recipeExporter);
+
+        //BAG CHAI tea
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.BAG_CHAI_TEA,1)
+                .input(ItemInit.BAG_TEA)
+                .input(Items.DEAD_BUSH)
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_TEA), conditionsFromItem(ItemInit.BAG_TEA))
+                .criterion(FabricRecipeProvider.hasItem(Items.DEAD_BUSH), conditionsFromItem(Items.DEAD_BUSH))
+                .offerTo(recipeExporter);
+
+        //CHAI tea
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.CHAI_TEA,1)
+                .input(ItemInit.BAG_CHAI_TEA)
+                .input(ItemInit.WATER_GLASS_CUP)
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_CHAI_TEA), conditionsFromItem(ItemInit.BAG_CHAI_TEA))
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.WATER_GLASS_CUP), conditionsFromItem(ItemInit.WATER_GLASS_CUP))
+                .offerTo(recipeExporter);
+
+        //tapioca pearl
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.TAPIOCA_PEARL,3)
+                .input(Items.BLACK_DYE)
+                .input(Items.WHEAT)
+                .criterion(FabricRecipeProvider.hasItem(Items.WHEAT), conditionsFromItem(Items.WHEAT))
+                .criterion(FabricRecipeProvider.hasItem(Items.BLACK_DYE), conditionsFromItem(Items.BLACK_DYE))
+                .offerTo(recipeExporter);
+
+
+        //bag Boba tea
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.BAG_BOBA_TEA,1)
+                .input(ItemInit.BAG_TEA)
+                .input(ItemInit.TAPIOCA_PEARL)
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_TEA), conditionsFromItem(ItemInit.BAG_TEA))
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.TAPIOCA_PEARL), conditionsFromItem(ItemInit.TAPIOCA_PEARL))
+                .offerTo(recipeExporter);
+
+        //boba tea
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.BOBA_TEA,1)
+                .input(ItemInit.BAG_BOBA_TEA)
+                .input(ItemInit.WATER_GLASS_CUP)
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.BAG_BOBA_TEA), conditionsFromItem(ItemInit.BAG_BOBA_TEA))
+                .criterion(FabricRecipeProvider.hasItem(ItemInit.WATER_GLASS_CUP), conditionsFromItem(ItemInit.WATER_GLASS_CUP))
+                .offerTo(recipeExporter);
+
+
+
 
 
 

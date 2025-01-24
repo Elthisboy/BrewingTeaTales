@@ -17,11 +17,11 @@
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "has_water_glass_cup": {
+    "has_water_glass_mug": {
       "conditions": {
         "items": [
           {
-            "items": "brewingteatales:water_glass_cup"
+            "items": "brewingteatales:water_glass_mug"
           }
         ]
       },
@@ -31,7 +31,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_water_glass_cup",
+      "has_water_glass_mug",
       "has_bag_matcha_tea"
     ]
   ],

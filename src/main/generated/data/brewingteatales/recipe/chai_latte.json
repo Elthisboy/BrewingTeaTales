@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:dead_bush"
+    },
+    {
+      "item": "minecraft:milk_bucket"
+    },
+    {
+      "item": "brewingteatales:mug"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "brewingteatales:chai_latte"
+  }
+}

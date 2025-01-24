@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "brewingteatales:item/glass_cup"
+    "layer0": "brewingteatales:item/water_glass_mug"
   }
 }

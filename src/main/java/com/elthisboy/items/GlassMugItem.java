@@ -14,8 +14,8 @@ import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
-public class GlassCupItem extends Item {
-    public GlassCupItem(Settings settings) {
+public class GlassMugItem extends Item {
+    public GlassMugItem(Settings settings) {
         super(settings);
     }
 
@@ -34,7 +34,7 @@ public class GlassCupItem extends Item {
             if (blockState.isOf(Blocks.WATER)) {
                 if (!world.isClient) {
                     // Reemplaza el ítem vacío con el WATER_GLASS_CUP
-                    ItemStack filledGlass = new ItemStack(ItemInit.WATER_GLASS_CUP); // Ítem lleno
+                    ItemStack filledGlass = new ItemStack(ItemInit.WATER_GLASS_MUG); // Ítem lleno
                     player.setStackInHand(hand, filledGlass); // Cambia el ítem en la mano
                 }
 
@@ -47,7 +47,7 @@ public class GlassCupItem extends Item {
                 if (level > 0) {
                     if (!world.isClient) {
                         // Reemplaza el ítem vacío con el WATER_GLASS_CUP
-                        ItemStack filledGlass = new ItemStack(ItemInit.WATER_GLASS_CUP); // Ítem lleno
+                        ItemStack filledGlass = new ItemStack(ItemInit.WATER_GLASS_MUG); // Ítem lleno
                         player.setStackInHand(hand, filledGlass); // Cambia el ítem en la mano
 
                         if (level > 1) {

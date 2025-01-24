@@ -2,12 +2,11 @@ package com.elthisboy.init;
 
 import com.elthisboy.BrewingTeaTales;
 import com.elthisboy.items.DrinkableItem;
-import com.elthisboy.items.GlassCupItem;
+import com.elthisboy.items.GlassMugItem;
 
 import com.elthisboy.list.FoodList;
 import net.minecraft.item.AliasedBlockItem;
 import net.minecraft.item.Item;
-import net.minecraft.network.state.PlayStateFactories;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 
@@ -15,16 +14,16 @@ import net.minecraft.registry.Registry;
 //prueba del push
 
 public class ItemInit {
-    //Glass cup
-    public static final Item GLASS_CUP = register("glass_cup",
-            new GlassCupItem(new Item.Settings().maxCount(16)));
+    //Glass MUG
+    public static final Item GLASS_MUG = register("glass_mug",
+            new GlassMugItem(new Item.Settings().maxCount(16)));
 
-    //Glass cup with water
-    public static final Item WATER_GLASS_CUP = register("water_glass_cup",
+    //Glass mUG with water
+    public static final Item WATER_GLASS_MUG = register("water_glass_mug",
             new DrinkableItem(new Item.Settings().maxCount(1).food(FoodList.WATER_DRINK)));
 
-    //CUP
-    public static final Item CUP = register("cup", new Item(new Item.Settings().maxCount(16)));
+    //MUG
+    public static final Item MUG = register("mug", new Item(new Item.Settings().maxCount(16)));
 
     //seed tea
     public static final Item TEA_SEED = register("tea_seed",
@@ -118,7 +117,7 @@ public class ItemInit {
             new DrinkableItem(new Item.Settings().food(FoodList.TEA_GENERIC).maxCount(1)));
 
 
-
+    //..........................................................latte...................................................
 
     //Chai latte
     public static final Item CHAI_LATTE = register("chai_latte",
@@ -127,6 +126,34 @@ public class ItemInit {
     //Matcha latte
     public static final Item MATCHA_LATTE = register("matcha_latte",
             new DrinkableItem(new Item.Settings().food(FoodList.TEA_GENERIC).maxCount(1)));
+
+
+
+
+
+    //..........................................................food...................................................
+
+    //Croissant //
+    public static final Item CROISSANT = register("croissant",
+            new Item(new Item.Settings().food(FoodList.FOOD_GENERIC).maxCount(16)));
+
+    //Iced coffee
+    public static final Item ICED_COFFEE = register("iced_coffee",
+            new DrinkableItem(new Item.Settings().food(FoodList.FOOD_GENERIC).maxCount(1)));
+
+    //Piece of cake
+    public static final Item PIECE_OF_CAKE = register("piece_of_cake",
+            new Item(new Item.Settings().food(FoodList.FOOD_GENERIC).maxCount(16)));
+
+    //Donut
+    public static final Item DONUT = register("donut",
+            new Item(new Item.Settings().food(FoodList.FOOD_GENERIC).maxCount(16)));
+
+
+    //Brownie
+    public static final Item BROWNIE = register("brownie",
+            new Item(new Item.Settings().food(FoodList.FOOD_GENERIC).maxCount(16)));
+
 
 
 

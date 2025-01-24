@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_matcha_powder": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:matcha_powder"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_milk_bucket": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:milk_bucket"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_mug": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:mug"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "brewingteatales:matcha_latte"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_matcha_powder",
+      "has_milk_bucket",
+      "has_mug"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "brewingteatales:matcha_latte"
+    ]
+  }
+}

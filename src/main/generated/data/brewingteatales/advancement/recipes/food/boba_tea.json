@@ -37,11 +37,11 @@
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "has_water_glass_cup": {
+    "has_water_glass_mug": {
       "conditions": {
         "items": [
           {
-            "items": "brewingteatales:water_glass_cup"
+            "items": "brewingteatales:water_glass_mug"
           }
         ]
       },
@@ -53,7 +53,7 @@
       "has_the_recipe",
       "has_tapioca_pearl",
       "has_milk_bucket",
-      "has_water_glass_cup",
+      "has_water_glass_mug",
       "has_bag_tea"
     ]
   ],

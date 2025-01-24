@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "brewingteatales:bag_cinnamon_tea"
+    },
+    {
+      "item": "brewingteatales:water_glass_mug"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "brewingteatales:cinnamon_tea"
+  }
+}

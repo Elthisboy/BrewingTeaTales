@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "brewingteatales:matcha_powder"
+    },
+    {
+      "item": "minecraft:milk_bucket"
+    },
+    {
+      "item": "brewingteatales:mug"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "brewingteatales:matcha_latte"
+  }
+}

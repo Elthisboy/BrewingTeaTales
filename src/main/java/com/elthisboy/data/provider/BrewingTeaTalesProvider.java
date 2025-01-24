@@ -22,10 +22,10 @@ public class BrewingTeaTalesProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerator itemModelGenerator) {
-        itemModelGenerator.register(ItemInit.CUP, Models.GENERATED); //para el latte
+        itemModelGenerator.register(ItemInit.MUG, Models.GENERATED); //para el latte
 
-        itemModelGenerator.register(ItemInit.WATER_GLASS_CUP, Models.GENERATED); //para el tea
-        itemModelGenerator.register(ItemInit.GLASS_CUP, Models.GENERATED);//para el tea
+        itemModelGenerator.register(ItemInit.WATER_GLASS_MUG, Models.GENERATED); //para el tea
+        itemModelGenerator.register(ItemInit.GLASS_MUG, Models.GENERATED);//para el tea
 
         itemModelGenerator.register(ItemInit.BAG_EMPTY, Models.GENERATED);
         itemModelGenerator.register(ItemInit.BAG_TEA, Models.GENERATED);
@@ -71,11 +71,19 @@ public class BrewingTeaTalesProvider extends FabricModelProvider {
         itemModelGenerator.register(ItemInit.BAG_MATCHA_TEA, Models.GENERATED);
         itemModelGenerator.register(ItemInit.MATCHA_POWDER, Models.GENERATED);
 
-
+        //..........................................................latte...................................................
 
         itemModelGenerator.register(ItemInit.MATCHA_LATTE, Models.GENERATED);
         itemModelGenerator.register(ItemInit.CHAI_LATTE, Models.GENERATED);
 
+
+        //..........................................................food...................................................
+
+        itemModelGenerator.register(ItemInit.CROISSANT, Models.GENERATED);
+        itemModelGenerator.register(ItemInit.ICED_COFFEE, Models.GENERATED);
+        itemModelGenerator.register(ItemInit.PIECE_OF_CAKE, Models.GENERATED);
+        itemModelGenerator.register(ItemInit.DONUT, Models.GENERATED);
+        itemModelGenerator.register(ItemInit.BROWNIE, Models.GENERATED);
 
 
     }

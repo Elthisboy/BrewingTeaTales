@@ -20,7 +20,7 @@ public class DrinkableItem extends Item {
         ItemStack result = super.finishUsing(stack, world, user);
         if (stack.isEmpty() && !world.isClient) {
             // Devuelve el vaso vacío después de beber.
-            return new ItemStack(ItemInit.GLASS_CUP);
+            return new ItemStack(ItemInit.GLASS_MUG);
         }
         return result;
     }

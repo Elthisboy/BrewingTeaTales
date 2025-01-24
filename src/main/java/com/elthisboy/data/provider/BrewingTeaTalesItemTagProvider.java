@@ -24,15 +24,18 @@ public class BrewingTeaTalesItemTagProvider extends FabricTagProvider<Item> {
     public static final TagKey<Item> TEA_ITEMS = TagKey.of(RegistryKeys.ITEM, BrewingTeaTales.id("tea_items"));
     public static final TagKey<Item> BAG_ITEMS = TagKey.of(RegistryKeys.ITEM, BrewingTeaTales.id("bag_items"));
     public static final TagKey<Item> INGREDIENTS_ITEMS = TagKey.of(RegistryKeys.ITEM, BrewingTeaTales.id("ingredients_items"));
+    public static final TagKey<Item> FOOD_ITEMS = TagKey.of(RegistryKeys.ITEM, BrewingTeaTales.id("food_items"));
 
     @Override
     protected void configure(RegistryWrapper.WrapperLookup wrapperLookup) {
+        //..........................................................INGREDIENTS_ITEMS...................................................
 
         getOrCreateTagBuilder(INGREDIENTS_ITEMS)
                 .add(ItemInit.TAPIOCA_PEARL)
                 .add(ItemInit.TEA_LEAVES)
                 .add(ItemInit.MATCHA_POWDER);
 
+        //..........................................................TEA_ITEMS...................................................
 
         getOrCreateTagBuilder(TEA_ITEMS)
                 .add(ItemInit.GREEN_TEA)
@@ -45,7 +48,11 @@ public class BrewingTeaTalesItemTagProvider extends FabricTagProvider<Item> {
                 .add(ItemInit.GALAXY_TEA)
                 .add(ItemInit.HIBISCUS_FLOWER_TEA)
                 .add(ItemInit.CINNAMON_TEA)
-                .add(ItemInit.MATCHA_TEA);
+                .add(ItemInit.MATCHA_TEA)
+                .add(ItemInit.WATER_GLASS_MUG)
+                .add(ItemInit.GLASS_MUG);
+
+        //..........................................................BAG_ITEMS...................................................
 
         getOrCreateTagBuilder(BAG_ITEMS)
                 .add(ItemInit.BAG_EMPTY)
@@ -60,6 +67,20 @@ public class BrewingTeaTalesItemTagProvider extends FabricTagProvider<Item> {
                 .add(ItemInit.BAG_HIBISCUS_FLOWER_TEA)
                 .add(ItemInit.BAG_CINNAMON_TEA)
                 .add(ItemInit.BAG_MATCHA_TEA);
+
+
+        //..........................................................FOOD...................................................
+
+        getOrCreateTagBuilder(FOOD_ITEMS)
+                .add(ItemInit.CROISSANT)
+                .add(ItemInit.ICED_COFFEE)
+                .add(ItemInit.PIECE_OF_CAKE)
+                .add(ItemInit.BROWNIE)
+                .add(ItemInit.DONUT);
+
+
+
+
     }
 }
 //Green tea

@@ -22,13 +22,30 @@ public class ItemGroupInit {
                     .map(Registries.ITEM::getOrEmpty)
                     .map(Optional::orElseThrow)
                     .sorted((item1, item2) -> {
-                        // Obtener tags para ambos ítems
-                        boolean item1HasTag = item1.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.TEA_ITEMS);
-                        boolean item2HasTag = item2.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.BAG_ITEMS);
+                        boolean item1IsTea = item1.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.TEA_ITEMS);
+                        boolean item2IsTea = item2.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.TEA_ITEMS);
 
-                        // Priorizar por tag (primero los que tienen el tag)
-                        if (item1HasTag && !item2HasTag) return -1;
-                        if (!item1HasTag && item2HasTag) return 1;
+                        boolean item1IsBag = item1.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.BAG_ITEMS);
+                        boolean item2IsBag = item2.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.BAG_ITEMS);
+
+                        boolean item1IsFood = item1.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.FOOD_ITEMS);
+                        boolean item2IsFood = item2.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.FOOD_ITEMS);
+
+                        boolean item1IsIngredients = item1.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.INGREDIENTS_ITEMS);
+                        boolean item2IsIngredients = item2.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.INGREDIENTS_ITEMS);
+
+                        // Priorizar por tags
+                        if (item1IsTea && !item2IsTea) return -1;
+                        if (!item1IsTea && item2IsTea) return 1;
+
+                        if (item1IsBag && !item2IsBag) return -1;
+                        if (!item1IsBag && item2IsBag) return 1;
+
+                        if (item1IsFood && !item2IsFood) return -1;
+                        if (!item1IsFood && item2IsFood) return 1;
+
+                        if (item1IsIngredients && !item2IsIngredients) return -1;
+                        if (!item1IsIngredients && item2IsIngredients) return 1;
 
                         // Ordenar alfabéticamente como fallback
                         return Registries.ITEM.getId(item1).getPath().compareTo(Registries.ITEM.getId(item2).getPath());

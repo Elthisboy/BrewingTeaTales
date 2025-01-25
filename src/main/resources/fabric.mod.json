@@ -3,16 +3,16 @@
 	"id": "brewingteatales",
 	"version": "${version}",
 	"name": "BrewingTeaTales",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Prepare for tea time! With new foods and drinks for your special moment!!",
 	"authors": [
-		"Development: El_this_boy!",
-		" Artist: Anto_niapaz!"
+		"By El_this_boy!",
+		" Anto_niapaz!"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
+		"homepage": "https://legacy.curseforge.com/minecraft/mc-mods/brewing-tea-tales-food-and-drinks-for-tea-time",
 		"sources": "s"
 	},
-	"license": "CC0-1.0",
+	"license": "CC-BY-NC-SA-4.0",
 	"icon": "assets/brewingteatales/icon.png",
 	"environment": "*",
 	"entrypoints": {

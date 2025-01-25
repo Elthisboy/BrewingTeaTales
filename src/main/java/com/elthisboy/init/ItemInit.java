@@ -2,6 +2,7 @@ package com.elthisboy.init;
 
 import com.elthisboy.BrewingTeaTales;
 import com.elthisboy.items.DrinkableItem;
+import com.elthisboy.items.DrinkableItemMug;
 import com.elthisboy.items.GlassMugItem;
 
 import com.elthisboy.list.FoodList;
@@ -64,19 +65,19 @@ public class ItemInit {
     public static final Item BAG_CHAI_TEA = register("bag_chai_tea", new Item(new Item.Settings()));
     //Chai tea //TEA GENERIC
     public static final Item CHAI_TEA = register("chai_tea",
-            new DrinkableItem(new Item.Settings().food(FoodList.TEA_GENERIC).maxCount(1)));
+            new DrinkableItem(new Item.Settings().food(FoodList.CHAI_TEA_COMPONENT).maxCount(1)));
 
     //bag earl grey tea
     public static final Item BAG_EARL_GREY_TEA = register("bag_earl_grey_tea", new Item(new Item.Settings()));
     //Earl grey //TEA GENERIC
     public static final Item EARL_GREY_TEA = register("earl_grey_tea",
-            new DrinkableItem(new Item.Settings().food(FoodList.TEA_GENERIC).maxCount(1)));
+            new DrinkableItem(new Item.Settings().food(FoodList.EARL_GREY_TEA_COMPONENT).maxCount(1)));
 
     //bag Chamomile tea
     public static final Item BAG_CHAMOMILE_TEA = register("bag_chamomile_tea", new Item(new Item.Settings()));
     //Chamomile tea //TEA GENERIC
     public static final Item CHAMOMILE_TEA = register("chamomile_tea",
-            new DrinkableItem(new Item.Settings().food(FoodList.TEA_GENERIC).maxCount(1)));
+            new DrinkableItem(new Item.Settings().food(FoodList.CHAMOMILE_TEA_COMPONENT).maxCount(1)));
 
 
     //Boba Tapioca  pearl
@@ -84,62 +85,62 @@ public class ItemInit {
 
     //Boba tea //TEA GENERIC
     public static final Item BOBA_TEA = register("boba_tea",
-            new DrinkableItem(new Item.Settings().food(FoodList.TEA_GENERIC).maxCount(1)));
+            new DrinkableItem(new Item.Settings().food(FoodList.BOBA_TEA_COMPONENT).maxCount(1)));
 
 
     public static final Item BAG_HIBISCUS_FLOWER_TEA = register("bag_hibiscus_flower_tea", new Item(new Item.Settings()));
     //Hibiscus flower tea //TEA GENERIC
     public static final Item HIBISCUS_FLOWER_TEA = register("hibiscus_flower_tea",
-            new DrinkableItem(new Item.Settings().food(FoodList.TEA_GENERIC).maxCount(1)));
+            new DrinkableItem(new Item.Settings().food(FoodList.HIBISCUS_FLOWER_TEA_COMPONENT).maxCount(1)));
 
 
     public static final Item BAG_BLACK_TEA = register("bag_black_tea", new Item(new Item.Settings()));
     //Black tea //TEA GENERIC
     public static final Item BLACK_TEA = register("black_tea",
-            new DrinkableItem(new Item.Settings().food(FoodList.TEA_GENERIC).maxCount(1)));
+            new DrinkableItem(new Item.Settings().food(FoodList.BLACK_TEA_COMPONENT).maxCount(1)));
 
 
     public static final Item BAG_BUTTERFLY_PEA_TEA = register("bag_butterfly_pea_tea", new Item(new Item.Settings()));
     //Butterfly pea tea //TEA GENERIC
     public static final Item BUTTERFLY_PEA_TEA = register("butterfly_pea_tea",
-            new DrinkableItem(new Item.Settings().food(FoodList.TEA_GENERIC).maxCount(1)));
+            new DrinkableItem(new Item.Settings().food(FoodList.BUTTERFLY_PEA_TEA_COMPONENT).maxCount(1)));
 
 
     public static final Item BAG_GALAXY_TEA = register("bag_galaxy_tea", new Item(new Item.Settings()));
     //Galaxy tea //TEA GENERIC
     public static final Item GALAXY_TEA = register("galaxy_tea",
-            new DrinkableItem(new Item.Settings().food(FoodList.TEA_GENERIC).maxCount(1)));
+            new DrinkableItem(new Item.Settings().food(FoodList.GALAXY_TEA_COMPONENT).maxCount(1)));
 
 
     public static final Item BAG_CINNAMON_TEA = register("bag_cinnamon_tea", new Item(new Item.Settings()));
     //Cinnamon tea //TEA GENERIC
     public static final Item CINNAMON_TEA = register("cinnamon_tea",
-            new DrinkableItem(new Item.Settings().food(FoodList.TEA_GENERIC).maxCount(1)));
+            new DrinkableItem(new Item.Settings().food(FoodList.CINNAMON_TEA_COMPONENT).maxCount(1)));
 
 
     //..........................................................latte...................................................
 
     //Chai latte
     public static final Item CHAI_LATTE = register("chai_latte",
-            new DrinkableItem(new Item.Settings().food(FoodList.CHAI_LATTE_COMPONENT).maxCount(1)));
+            new DrinkableItemMug(new Item.Settings().food(FoodList.CHAI_LATTE_COMPONENT).maxCount(1)));
 
     //Matcha latte
     public static final Item MATCHA_LATTE = register("matcha_latte",
-            new DrinkableItem(new Item.Settings().food(FoodList.TEA_GENERIC).maxCount(1)));
+            new DrinkableItemMug(new Item.Settings().food(FoodList.MATCHA_LATTE_COMPONENT).maxCount(1)));
+
+    //..........................................................COFFEE...................................................
+
+    //Iced coffee
+    //public static final Item ICED_COFFEE = register("iced_coffee",
+    //        new DrinkableItem(new Item.Settings().food(FoodList.FOOD_GENERIC).maxCount(1)));
 
 
 
-
-
-    //..........................................................food...................................................
 
     //Croissant //
     public static final Item CROISSANT = register("croissant",
             new Item(new Item.Settings().food(FoodList.FOOD_GENERIC).maxCount(16)));
 
-    //Iced coffee
-    public static final Item ICED_COFFEE = register("iced_coffee",
-            new DrinkableItem(new Item.Settings().food(FoodList.FOOD_GENERIC).maxCount(1)));
 
     //Piece of cake
     public static final Item PIECE_OF_CAKE = register("piece_of_cake",

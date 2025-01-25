@@ -278,6 +278,9 @@ public class BrewingTeaTalesRecipeProvider extends FabricRecipeProvider {
                 .offerTo(recipeExporter);
 
 
+        //..........................................................latte...................................................
+
+
         //matcha latte
         ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.MATCHA_LATTE,1)
                 .input(ItemInit.MATCHA_POWDER)
@@ -298,8 +301,52 @@ public class BrewingTeaTalesRecipeProvider extends FabricRecipeProvider {
                 .criterion(FabricRecipeProvider.hasItem(ItemInit.MUG), conditionsFromItem(ItemInit.MUG))
                 .offerTo(recipeExporter);
 
+        //..........................................................FOOD...................................................
+        //Brownie
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.BROWNIE,3)
+                .input(Items.WHEAT)
+                .input(Items.SUGAR)
+                .input(Items.EGG)
+                .input(Items.COCOA_BEANS)
+                .criterion(FabricRecipeProvider.hasItem(Items.WHEAT), conditionsFromItem(Items.WHEAT))
+                .criterion(FabricRecipeProvider.hasItem(Items.EGG), conditionsFromItem(Items.EGG))
+                .criterion(FabricRecipeProvider.hasItem(Items.COCOA_BEANS), conditionsFromItem(Items.COCOA_BEANS))
+                .criterion(FabricRecipeProvider.hasItem(Items.SUGAR), conditionsFromItem(Items.SUGAR))
+                .offerTo(recipeExporter);
 
 
+        //piece of cake
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.PIECE_OF_CAKE,6)
+                .input(Items.CAKE)
+                .criterion(FabricRecipeProvider.hasItem(Items.CAKE), conditionsFromItem(Items.CAKE))
+                .offerTo(recipeExporter);
+
+        //donut
+        ShapedRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.DONUT,6)
+                .input('E', Items.EGG)
+                .input('M', Items.MILK_BUCKET)
+                .input('W', Items.WHEAT)
+                .input('S', Items.SUGAR)
+                .input('P', Items.PINK_DYE)
+                .pattern("EWP")
+                .pattern("W W")
+                .pattern("SWM")
+                .criterion(FabricRecipeProvider.hasItem(Items.PINK_DYE), conditionsFromItem(Items.PINK_DYE))
+                .criterion(FabricRecipeProvider.hasItem(Items.EGG), conditionsFromItem(Items.EGG))
+                .criterion(FabricRecipeProvider.hasItem(Items.MILK_BUCKET), conditionsFromItem(Items.MILK_BUCKET))
+                .criterion(FabricRecipeProvider.hasItem(Items.WHEAT), conditionsFromItem(Items.WHEAT))
+                .criterion(FabricRecipeProvider.hasItem(Items.SUGAR), conditionsFromItem(Items.SUGAR))
+                .offerTo(recipeExporter);
+        //Crossaint
+        ShapedRecipeJsonBuilder.create(RecipeCategory.FOOD, ItemInit.CROISSANT,2)
+                .input('W', Items.WHEAT)
+                .input('S', Items.SUGAR)
+                .pattern(" W ")
+                .pattern("WSW")
+                .pattern("   ")
+                .criterion(FabricRecipeProvider.hasItem(Items.WHEAT), conditionsFromItem(Items.WHEAT))
+                .criterion(FabricRecipeProvider.hasItem(Items.SUGAR), conditionsFromItem(Items.SUGAR))
+                .offerTo(recipeExporter);
 
     }
 }

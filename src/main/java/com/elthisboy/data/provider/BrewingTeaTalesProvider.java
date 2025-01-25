@@ -76,11 +76,14 @@ public class BrewingTeaTalesProvider extends FabricModelProvider {
         itemModelGenerator.register(ItemInit.MATCHA_LATTE, Models.GENERATED);
         itemModelGenerator.register(ItemInit.CHAI_LATTE, Models.GENERATED);
 
+        //..........................................................COFFEE...................................................
+        //itemModelGenerator.register(ItemInit.ICED_COFFEE, Models.GENERATED);
+
+
 
         //..........................................................food...................................................
 
         itemModelGenerator.register(ItemInit.CROISSANT, Models.GENERATED);
-        itemModelGenerator.register(ItemInit.ICED_COFFEE, Models.GENERATED);
         itemModelGenerator.register(ItemInit.PIECE_OF_CAKE, Models.GENERATED);
         itemModelGenerator.register(ItemInit.DONUT, Models.GENERATED);
         itemModelGenerator.register(ItemInit.BROWNIE, Models.GENERATED);

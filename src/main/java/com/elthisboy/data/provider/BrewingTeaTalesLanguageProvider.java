@@ -93,12 +93,14 @@ public class BrewingTeaTalesLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(ItemInit.MATCHA_LATTE,"Matcha latte");
         translationBuilder.add(ItemInit.CHAI_LATTE,"Chai latte");
 
+        //..........................................................COFFEE...................................................
 
+        //translationBuilder.add(ItemInit.ICED_COFFEE,"Iced Coffee");
 
         //..........................................................FOOD...................................................
 
         translationBuilder.add(ItemInit.CROISSANT,"Croissant");
-        translationBuilder.add(ItemInit.ICED_COFFEE,"Iced Coffee");
+
         translationBuilder.add(ItemInit.PIECE_OF_CAKE,"Piece of Cake");
         translationBuilder.add(ItemInit.DONUT,"Donut");
         translationBuilder.add(ItemInit.BROWNIE,"Brownie");

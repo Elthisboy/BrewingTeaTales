@@ -67,13 +67,13 @@ public class BrewingTeaTalesItemTagProvider extends FabricTagProvider<Item> {
                 .add(ItemInit.BAG_HIBISCUS_FLOWER_TEA)
                 .add(ItemInit.BAG_CINNAMON_TEA)
                 .add(ItemInit.BAG_MATCHA_TEA);
+        //..........................................................COFFEE...................................................
 
 
         //..........................................................FOOD...................................................
 
         getOrCreateTagBuilder(FOOD_ITEMS)
                 .add(ItemInit.CROISSANT)
-                .add(ItemInit.ICED_COFFEE)
                 .add(ItemInit.PIECE_OF_CAKE)
                 .add(ItemInit.BROWNIE)
                 .add(ItemInit.DONUT);

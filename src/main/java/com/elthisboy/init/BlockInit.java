@@ -1,6 +1,7 @@
 package com.elthisboy.init;
 
 import com.elthisboy.BrewingTeaTales;
+import com.elthisboy.blocks.*;
 import com.elthisboy.blocks.TeaCropBlock;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
@@ -29,6 +30,11 @@ public class BlockInit {
                     .pistonBehavior(PistonBehavior.DESTROY)
             ));
 
+    public static final Block MUG_BLOCK = register("mug_block",
+            new CupModel(AbstractBlock.Settings.create().strength(0.35F, 0.35F).nonOpaque()));
+
+    public static final Block GREEN_TEA_BLOCK = register("green_tea_block",
+            new CupModel(AbstractBlock.Settings.create().strength(0.35F, 0.35F).nonOpaque()));
 
     public static <T extends Block> T register(String name, T block){
         return Registry.register(Registries.BLOCK, BrewingTeaTales.id(name), block);

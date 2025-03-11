@@ -15,7 +15,6 @@ public class BrewingTeaTalesProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockStateModelGenerator blockStateModelGenerator) {
-        //blockStateModelGenerator.registerSimpleCubeAll(BlockInit.TEST1);
 
     }
 

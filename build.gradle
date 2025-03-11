@@ -34,6 +34,10 @@ fabricApi {
 	configureDataGeneration()
 }
 
+tasks.processResources {
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
@@ -55,7 +59,7 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 21
-	it.options.compilerArgs.addAll(['-Xlint:unchecked'])
+	options.compilerArgs << "-Xlint:deprecation"
 }
 
 java {

@@ -1,2 +1,4 @@
-// 1.21.1	2025-01-25T03:13:41.9803045	BrewingTeaTales/Block Loot Tables
+// 1.21.1	2025-03-10T23:07:17.2352331	BrewingTeaTales/Block Loot Tables
+667bc144640db11c869b314ff10f44dfe2d05900 data\brewingteatales\loot_table\blocks\green_tea_block.json
+b5db0e3c284019f34b72d606bd82bbe5e6f0e9b2 data\brewingteatales\loot_table\blocks\mug_block.json
 cf6d842f799a9adc00bcf0c64b75e30e22dec17a data\brewingteatales\loot_table\blocks\tea_crop.json

@@ -35,8 +35,8 @@ public class BrewingTeaTalesLanguageProvider extends FabricLanguageProvider {
 
         translationBuilder.add(ItemInit.WATER_GLASS_MUG,"Water glass mug");
 
-
         translationBuilder.add(ItemInit.MUG,"Mug");
+
         translationBuilder.add(ItemInit.GLASS_MUG,"Glass Mug");
 
         translationBuilder.add(ItemInit.BAG_TEA,"Bag Tea");

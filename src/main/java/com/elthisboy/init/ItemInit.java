@@ -1,18 +1,17 @@
 package com.elthisboy.init;
 
 import com.elthisboy.BrewingTeaTales;
+import com.elthisboy.items.DinkableItemBlock;
 import com.elthisboy.items.DrinkableItem;
 import com.elthisboy.items.DrinkableItemMug;
 import com.elthisboy.items.GlassMugItem;
 
 import com.elthisboy.list.FoodList;
 import net.minecraft.item.AliasedBlockItem;
+import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
-
-
-//prueba del push
 
 public class ItemInit {
     //Glass MUG
@@ -24,7 +23,8 @@ public class ItemInit {
             new DrinkableItem(new Item.Settings().maxCount(16).food(FoodList.WATER_DRINK)));
 
     //MUG
-    public static final Item MUG = register("mug", new Item(new Item.Settings().maxCount(16)));
+    public static final Item MUG = register("mug",
+            new BlockItem(BlockInit.MUG_BLOCK, new Item.Settings().maxCount(16)));
 
     //seed tea
     public static final Item TEA_SEED = register("tea_seed",
@@ -48,7 +48,9 @@ public class ItemInit {
 
     //Green tea
     public static final Item GREEN_TEA = register("green_tea",
-            new DrinkableItem(new Item.Settings().food(FoodList.GREEN_TEA_COMPONENT).maxCount(16)));
+            new DinkableItemBlock(BlockInit.GREEN_TEA_BLOCK, new Item.Settings()
+                    .food(FoodList.GREEN_TEA_COMPONENT)
+                    .maxCount(16)));
 
 
 

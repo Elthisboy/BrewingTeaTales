@@ -7,6 +7,8 @@ import com.elthisboy.brewingteatales.blocks.InfusionTableBlock;
 import com.elthisboy.brewingteatales.blocks.KettleBlock;
 import com.elthisboy.brewingteatales.blocks.KettleContents;
 import com.elthisboy.brewingteatales.blocks.TeaHearthBlock;
+import com.elthisboy.brewingteatales.blocks.TeaTrayBlockEntity;
+import com.elthisboy.brewingteatales.blocks.TeacupBlock;
 import com.elthisboy.brewingteatales.content.Brewing;
 import com.elthisboy.brewingteatales.content.Cup;
 import com.elthisboy.brewingteatales.content.DrinkDef;
@@ -14,6 +16,7 @@ import com.elthisboy.brewingteatales.content.FoodDef;
 import com.elthisboy.brewingteatales.content.ModComponents;
 import com.elthisboy.brewingteatales.content.Steep;
 import com.elthisboy.brewingteatales.content.TeaCatalog;
+import com.elthisboy.brewingteatales.items.Drinking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -83,6 +86,11 @@ public final class BrewingChecks {
         teaTime(level, player, check);
         kettle(level, player, check);
         infusion(level, player, check);
+        advancement(level, player, check);
+        loot(level, check);
+        villageChest(level, check);
+        teacups(level, player, check);
+        tray(level, player, check);
     }
 
     private static void teaTime(ServerLevel level, ServerPlayer player, Check check) {
@@ -147,7 +155,7 @@ public final class BrewingChecks {
 
     private static void recipes(MinecraftServer server, Check check) {
         List<String> missing = new ArrayList<>();
-        List<String> ids = new ArrayList<>(List.of("tea_hearth", "infusion_table", "ground_coffee", "scone", "macaron", "biscotti"));
+        List<String> ids = new ArrayList<>(List.of("tea_tray", "white_teacup", "black_teacup", "tea_hearth", "infusion_table", "ground_coffee", "scone", "macaron", "biscotti"));
         for (DrinkDef drink : TeaCatalog.DRINKS) {
             if (drink.hasBag()) {
                 ids.add(drink.bagId());
@@ -385,6 +393,152 @@ public final class BrewingChecks {
         return effects.isEmpty() ? 0 : effects.get(0).getDuration();
     }
 
+    /** Un solo te alcanza para el logro de la primera taza. */
+    private static void advancement(ServerLevel level, ServerPlayer player, Check check) {
+        var first = level.getServer().getAdvancements().get(BrewingTeaTales.id("first_tea"));
+        player.getAdvancements().revoke(first, "requirement");
+        player.getInventory().clearContent();
+        player.getInventory().add(stack("green_tea"));
+        player.inventoryMenu.broadcastChanges();
+        check.accept("one tea is enough for the first cup advancement",
+                player.getAdvancements().getOrStartProgress(first).isDone(), "not granted");
+        player.getInventory().clearContent();
+    }
+
+    /** Lo que suelta cada cosa segun su estado: es donde fallan las tablas de botin mal escritas. */
+    private static void loot(ServerLevel level, Check check) {
+        java.util.function.Function<BlockState, String> drops = state -> state.getDrops(
+                new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                        .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, Vec3.ZERO)
+                        .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.TOOL, ItemStack.EMPTY))
+                .stream().map(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath()).distinct().sorted()
+                .collect(java.util.stream.Collectors.joining(","));
+        BlockState tea = block("tea_crop").defaultBlockState();
+        BlockState latte = block("matcha_latte_block").defaultBlockState().setValue(DrinkCupBlock.CUP, Cup.CERAMIC);
+        String young = drops.apply(tea.setValue(CropBlock.AGE, 2));
+        String ripe = drops.apply(tea.setValue(CropBlock.AGE, 7));
+        check.accept("tea plants give leaves only when ripe", young.equals("tea_seed") && ripe.contains("tea_leaves"),
+                young + " / " + ripe);
+        String served = drops.apply(latte.setValue(DrinkCupBlock.FILLED, true));
+        String half = drops.apply(latte.setValue(DrinkCupBlock.FILLED, false));
+        check.accept("a broken cup gives back only what it holds",
+                served.equals("matcha_latte") && half.equals("matcha_powder,mug"), served + " / " + half);
+    }
+
+    /** Los cofres de las casas de aldea traen semillas de te. */
+    private static void villageChest(ServerLevel level, Check check) {
+        BlockPos at = new BlockPos(0, 101, -10);
+        level.setBlockAndUpdate(at, Blocks.CHEST.defaultBlockState());
+        boolean seeds = false;
+        for (int i = 0; i < 60 && !seeds; i++) {
+            level.getServer().getCommands().performPrefixedCommand(
+                    level.getServer().createCommandSourceStack().withSuppressedOutput(),
+                    "loot insert 0 101 -10 loot minecraft:chests/village/village_plains_house");
+            if (level.getBlockEntity(at) instanceof net.minecraft.world.Container chest) {
+                for (int slot = 0; slot < chest.getContainerSize(); slot++) {
+                    seeds |= chest.getItem(slot).is(item("tea_seed"));
+                }
+                chest.clearContent();
+            }
+        }
+        check.accept("village house chests hold tea seeds", seeds, "none in 60 chests");
+        level.setBlockAndUpdate(at, Blocks.AIR.defaultBlockState());
+    }
+
+    /** Las tazas de porcelana se suman de a cuatro y salen todas. */
+    private static void teacups(ServerLevel level, ServerPlayer player, Check check) {
+        BlockPos floor = new BlockPos(0, 100, -6);
+        BlockPos at = floor.above();
+        level.setBlockAndUpdate(floor, Blocks.STONE.defaultBlockState());
+        ItemStack cups = new ItemStack(item("red_teacup"), 8);
+        player.setItemInHand(InteractionHand.MAIN_HAND, cups);
+        for (int i = 0; i < 4; i++) {
+            BlockPos clicked = i == 0 ? floor : at;
+            cups.useOn(new net.minecraft.world.item.context.UseOnContext(player, InteractionHand.MAIN_HAND,
+                    new BlockHitResult(Vec3.atCenterOf(clicked).add(0, 0.4, 0), Direction.UP, clicked, false)));
+        }
+        BlockState four = level.getBlockState(at);
+        check.accept("four teacups share a block", four.is(block("red_teacup"))
+                && four.getValue(TeacupBlock.CUPS) == 4, four.toString());
+        int dropped = four.getDrops(new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, Vec3.atCenterOf(at))
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.TOOL, ItemStack.EMPTY))
+                .stream().mapToInt(ItemStack::getCount).sum();
+        check.accept("breaking them gives all four back", dropped == 4, String.valueOf(dropped));
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        player.setShiftKeyDown(true);
+        four.useWithoutItem(level, player, new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
+        player.setShiftKeyDown(false);
+        check.accept("sneaking picks teacups up one by one", level.getBlockState(at).is(block("red_teacup"))
+                && level.getBlockState(at).getValue(TeacupBlock.CUPS) == 3, level.getBlockState(at).toString());
+        level.setBlockAndUpdate(at, Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(floor, Blocks.AIR.defaultBlockState());
+        player.getInventory().clearContent();
+    }
+
+    /** La bandeja: poner, sacar, levantarla llena, guardarla y volver a apoyarla. */
+    private static void tray(ServerLevel level, ServerPlayer player, Check check) {
+        BlockPos floor = new BlockPos(0, 100, -8);
+        BlockPos at = floor.above();
+        level.setBlockAndUpdate(floor, Blocks.STONE.defaultBlockState());
+        level.setBlockAndUpdate(at, block("tea_tray").defaultBlockState());
+        java.util.function.Supplier<List<String>> on = () -> {
+            List<String> out = new ArrayList<>();
+            if (level.getBlockEntity(at) instanceof TeaTrayBlockEntity tray) {
+                for (int i = 0; i < TeaTrayBlockEntity.SLOTS; i++) {
+                    out.add(BuiltInRegistries.ITEM.getKey(tray.get(i).getItem()).getPath());
+                }
+            }
+            return out;
+        };
+        ItemStack steeped = Steep.PERFECT.applyTo(stack("green_tea"));
+        use(level, player, at, steeped);
+        use(level, player, at, new ItemStack(Items.DIRT));
+        for (String path : List.of("scone", "blue_teacup", "mocha", "macaron")) {
+            use(level, player, at, stack(path));
+        }
+        List<String> full = List.of("green_tea", "scone", "blue_teacup", "mocha");
+        check.accept("the tray takes four cups or pastries and nothing else", on.get().equals(full), on.get().toString());
+
+        List<ItemStack> drops = level.getBlockState(at).getDrops(new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, Vec3.atCenterOf(at))
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.TOOL, ItemStack.EMPTY)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY, level.getBlockEntity(at)));
+        check.accept("a broken tray keeps what it carries", drops.size() == 1
+                && drops.get(0).has(net.minecraft.core.component.DataComponents.CONTAINER), drops.toString());
+
+        player.getInventory().clearContent();
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        player.setShiftKeyDown(true);
+        level.getBlockState(at).useWithoutItem(level, player,
+                new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
+        player.setShiftKeyDown(false);
+        boolean gone = level.getBlockState(at).isAir();
+        ItemStack held = ItemStack.EMPTY;
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            if (player.getInventory().getItem(i).is(item("tea_tray"))) {
+                held = player.getInventory().getItem(i);
+            }
+        }
+        player.setItemInHand(InteractionHand.MAIN_HAND, held);
+        held.useOn(new net.minecraft.world.item.context.UseOnContext(player, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(floor).add(0, 0.5, 0), Direction.UP, floor, false)));
+        boolean steep = level.getBlockEntity(at) instanceof TeaTrayBlockEntity tray
+                && tray.get(0).get(ModComponents.steep) == Steep.PERFECT;
+        check.accept("the tray is carried with everything on it", gone && steep && on.get().equals(full),
+                "gone=" + gone + " steep=" + steep + " " + on.get());
+
+        player.getInventory().clearContent();
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        level.getBlockState(at).useWithoutItem(level, player,
+                new BlockHitResult(Vec3.atCenterOf(at).add(0.2, 0, 0.2), Direction.UP, at, false));
+        check.accept("an empty hand takes what it points at", player.getMainHandItem().is(item("mocha"))
+                && on.get().get(3).equals("air"), player.getMainHandItem() + " " + on.get());
+        level.setBlockAndUpdate(at, Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(floor, Blocks.AIR.defaultBlockState());
+        player.getInventory().clearContent();
+    }
+
     private static void pastries(ServerLevel level, ServerPlayer player, Check check) {
         List<String> bad = new ArrayList<>();
         for (FoodDef pastry : TeaCatalog.PASTRIES) {
@@ -418,7 +572,7 @@ public final class BrewingChecks {
             level.setBlockAndUpdate(at.above(), block("kettle").defaultBlockState()
                     .setValue(KettleBlock.CONTENTS, KettleContents.values()[Math.min(i, 2)]));
         }
-        for (BlockPos floor : BlockPos.betweenClosed(20, 100, -5, 44, 100, 5)) {
+        for (BlockPos floor : BlockPos.betweenClosed(20, 100, -5, 62, 100, 5)) {
             level.setBlockAndUpdate(floor, Blocks.SMOOTH_QUARTZ.defaultBlockState());
         }
         // Mesas de infusion: vacia, floja, en su punto y pasada
@@ -427,6 +581,27 @@ public final class BrewingChecks {
                     .setValue(InfusionTableBlock.CUPS, i == 0 ? 0 : 4 - i)
                     .setValue(InfusionTableBlock.TEA, new int[]{0, 2, 14, 16}[i])
                     .setValue(InfusionTableBlock.STEEP, Steep.values()[Math.max(0, i - 1)]));
+        }
+        // Las dieciseis tazas, de a una a cuatro, y tres bandejas servidas
+        for (int i = 0; i < TeacupBlock.COLORS.size(); i++) {
+            level.setBlockAndUpdate(new BlockPos(48 + i % 8, 101, i < 8 ? 3 : 2),
+                    block(TeacupBlock.id(TeacupBlock.COLORS.get(i))).defaultBlockState()
+                            .setValue(TeacupBlock.CUPS, 1 + i % 4));
+        }
+        List<List<ItemStack>> served = List.of(
+                List.of(stack("green_tea"), stack("scone"), stack("blue_teacup"), stack("matcha_latte")),
+                List.of(stack("mug"), stack("iced_coffee"), stack("macaron"), stack("croissant")),
+                List.of(Drinking.serve(TeaCatalog.DRINKS.get(9), Cup.CERAMIC), stack("glass_mug"),
+                        new ItemStack(Items.COOKIE), stack("red_teacup")));
+        for (int i = 0; i < 3; i++) {
+            BlockPos at = new BlockPos(50 + 2 * i, 101, 0);
+            level.setBlockAndUpdate(at, block("tea_tray").defaultBlockState()
+                    .setValue(CupBlock.FACING, i == 1 ? Direction.EAST : Direction.NORTH));
+            if (level.getBlockEntity(at) instanceof TeaTrayBlockEntity tray) {
+                for (int slot = 0; slot < 4; slot++) {
+                    tray.set(slot, served.get(i).get(slot).copy());
+                }
+            }
         }
         for (int age = 0; age <= 7; age++) {
             BlockPos at = new BlockPos(4 + age, 101, 8);

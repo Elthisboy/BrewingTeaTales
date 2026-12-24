@@ -1,0 +1,21 @@
+{
+  "name": "Porcelain and the Tray",
+  "icon": "brewingteatales:white_teacup",
+  "category": "brewingteatales:table",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(item)Porcelain teacups$() come in 16 colours: craft a $(item)mug$() with a dye, or repaint a teacup with another one.$(br2)They are for show. Up to four of a colour sit on one block, and sneaking with an empty hand picks them up one at a time."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "brewingteatales:tea_tray",
+      "text": "Two gold nuggets and three planks.$(br2)Holds up to four cups, drinks or pastries."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Right-click a corner of the tray to put something down, and with an empty hand to take it back.$(br2)Sneak with an empty hand to pick up the tray $(thing)with everything on it$(). A steeped tea stays steeped."
+    }
+  ]
+}

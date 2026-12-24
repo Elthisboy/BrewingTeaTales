@@ -1,0 +1,22 @@
+{
+  "name": "El maestro del té",
+  "icon": "brewingteatales:tea_stand",
+  "category": "brewingteatales:table",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Poné una $(item)mesita de té$() y un aldeano sin trabajo toma el oficio.$(br2)Compra $(item)hojas de té$(), $(item)matcha en polvo$() y $(item)perlas de tapioca$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "brewingteatales:tea_stand",
+      "text": "Una taza, tres lanas blancas y dos tablas.$(br2)Acá trabaja el maestro del té."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Qué vende",
+      "text": "$(li)Novato: semillas de té$(li)Aprendiz: saquitos vacíos y granos de café$(li)Oficial: tazas, vasos de vidrio, scones y saquitos de menta y yerba mate$(li)Experto: saquitos de chai, Earl Grey, jazmín, rooibos y pu-erh$(li)Maestro: el saquito de té galaxia"
+    }
+  ]
+}

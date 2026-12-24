@@ -29,6 +29,12 @@ More to brew, a plant to grow it from, and a bonus for sitting down with a pastr
 - The hourglass and the steam show how it is going; an empty hand or Jade tells you in words, and a comparator reads 5, 10 or 15.
 - Sneak with an empty hand to pour it out. A steeped cup is for drinking and cannot be set down as a block.
 
+### Porcelain teacups and the tea tray
+
+- **16 porcelain teacups**, one per dye: craft a mug with a dye, or repaint a teacup with another one. They are for show: up to four sit on one block, and sneaking with an empty hand picks them up one at a time.
+- **Tea Tray** (two gold nuggets and three planks): holds up to four cups, drinks or pastries, and shows them. Click a corner to put something down, click it with an empty hand to take it back.
+- Sneak with an empty hand to pick up the tray **with everything on it**. A steeped tea stays steeped. Datapacks can add more to it with `brewingteatales:tea_tray_items`.
+
 ### Pastries and tea time
 
 - New pastries: **Scone**, **Macaron** and **Biscotti**.
@@ -38,6 +44,21 @@ More to brew, a plant to grow it from, and a bonus for sitting down with a pastr
 ### Wandering trader
 
 - The wandering trader now carries jasmine and pu-erh tea bags, macarons and ground coffee besides seeds and beans.
+
+### Works with other mods
+
+All of this is optional: nothing is bundled and nothing is required.
+
+- **Patchouli** (1.21.1 and 26.1): *The Tea Table Companion*, a guide book in English and Spanish. Craft it with a book and tea leaves.
+- **Create** (1.21.1, 1.21.11 and 26.1 to 26.3): mill coffee beans, fill kettles, mugs and glass mugs with a spout, and boil a kettle on a lit blaze burner. Cups travel upright on belts.
+- **Farmer's Delight**: the tea hearth is a heat source for its cooking pots, and a knife and cutting board turn coffee beans into ground coffee.
+- More common tags: `c:drinks/tea`, `c:drinks/water`, `c:drinks/watery` and `c:foods/cookie`.
+- Mod Menu shows links to the mod's pages.
+
+### Fixed
+
+- NeoForge: village house chests hold tea seeds, as they already did on Fabric.
+- The advancements for the first tea plant, first tea, lattes and coffee asked you to carry **every** item of their list at once. Any one of them is enough now, and "The Whole Table" counts pastries one by one.
 
 ### Under the hood
 

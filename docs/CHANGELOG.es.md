@@ -29,6 +29,12 @@ Más para preparar, una planta de donde sacarlo y un premio por sentarse a comer
 - El reloj de arena y el vapor muestran cómo va; la mano vacía o Jade lo dicen con palabras, y un comparador lee 5, 10 o 15.
 - Agachado y con la mano vacía se tira. Una taza infusionada es para tomar: no se apoya como bloque.
 
+### Tazas de porcelana y bandeja
+
+- **16 tazas de porcelana**, una por tinte: una taza y un tinte, o repintá una ya pintada con otro. Son de adorno: entran hasta cuatro por bloque y, agachado y con la mano vacía, se levantan de a una.
+- **Bandeja de té** (dos pepitas de oro y tres tablas): lleva hasta cuatro tazas, bebidas o facturas a la vista. Click en una esquina para apoyar, y con la mano vacía para sacar.
+- Agachado y con la mano vacía se levanta la bandeja **con todo encima**. Un té infusionado sigue infusionado. Los datapacks pueden sumarle cosas con `brewingteatales:tea_tray_items`.
+
 ### Facturas y la hora del té
 
 - Facturas nuevas: **scone**, **macaron** y **biscotti**.
@@ -38,6 +44,21 @@ Más para preparar, una planta de donde sacarlo y un premio por sentarse a comer
 ### Vendedor ambulante
 
 - Ahora también trae saquitos de jazmín y pu-erh, macarons y café molido, además de semillas y granos.
+
+### Con otros mods
+
+Todo esto es opcional: no viene ningún mod adentro y no hace falta ninguno.
+
+- **Patchouli** (1.21.1 y 26.1): *El compañero de la mesa de té*, una guía en inglés y español. Se craftea con un libro y hojas de té.
+- **Create** (1.21.1, 1.21.11 y 26.1 a 26.3): molé granos de café, llená teteras, tazas y vasos con el surtidor, y herví la tetera sobre un quemador de blaze prendido. Las tazas viajan paradas en la cinta.
+- **Farmer's Delight**: el fogón de té calienta sus ollas, y con cuchillo y tabla los granos de café salen molidos.
+- Más tags comunes: `c:drinks/tea`, `c:drinks/water`, `c:drinks/watery` y `c:foods/cookie`.
+- Mod Menu muestra enlaces a las páginas del mod.
+
+### Arreglos
+
+- NeoForge: los cofres de las casas de aldea traen semillas de té, como ya pasaba en Fabric.
+- Los logros de la primera planta, el primer té, los lattes y el café pedían llevar **toda** su lista a la vez. Ahora alcanza con cualquiera, y "La mesa servida" cuenta las facturas de a una.
 
 ### Por dentro
 

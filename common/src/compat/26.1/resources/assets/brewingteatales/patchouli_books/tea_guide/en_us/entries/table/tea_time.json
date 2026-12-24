@@ -1,0 +1,18 @@
+{
+  "name": "Pastries and Tea Time",
+  "icon": "brewingteatales:scone",
+  "category": "brewingteatales:table",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Eat a pastry within $(thing)45 seconds$() of drinking something, in either order, and you get $(thing)Regeneration$() and $(thing)Absorption$() for a while."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "brewingteatales:croissant,brewingteatales:piece_of_cake,brewingteatales:donut,brewingteatales:brownie,brewingteatales:scone,brewingteatales:macaron,brewingteatales:biscotti",
+      "title": "Pastries",
+      "text": "Croissant, piece of cake, donut, brownie, scone, macaron and biscotti. All of them are made at a crafting table."
+    }
+  ]
+}

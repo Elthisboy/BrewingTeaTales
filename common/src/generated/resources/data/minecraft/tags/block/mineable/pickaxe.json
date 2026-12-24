@@ -27,6 +27,22 @@
     "brewingteatales:glass_mug_block",
     "brewingteatales:tall_glass_block",
     "brewingteatales:kettle",
-    "brewingteatales:tea_hearth"
+    "brewingteatales:tea_hearth",
+    "brewingteatales:white_teacup",
+    "brewingteatales:orange_teacup",
+    "brewingteatales:magenta_teacup",
+    "brewingteatales:light_blue_teacup",
+    "brewingteatales:yellow_teacup",
+    "brewingteatales:lime_teacup",
+    "brewingteatales:pink_teacup",
+    "brewingteatales:gray_teacup",
+    "brewingteatales:light_gray_teacup",
+    "brewingteatales:cyan_teacup",
+    "brewingteatales:purple_teacup",
+    "brewingteatales:blue_teacup",
+    "brewingteatales:brown_teacup",
+    "brewingteatales:green_teacup",
+    "brewingteatales:red_teacup",
+    "brewingteatales:black_teacup"
   ]
 }

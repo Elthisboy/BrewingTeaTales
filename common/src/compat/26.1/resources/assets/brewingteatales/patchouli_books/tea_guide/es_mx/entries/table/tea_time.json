@@ -1,0 +1,18 @@
+{
+  "name": "Facturas y la hora del té",
+  "icon": "brewingteatales:scone",
+  "category": "brewingteatales:table",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Comé una factura dentro de los $(thing)45 segundos$() de haber tomado algo, o al revés, y ganás $(thing)Regeneración$() y $(thing)Absorción$() por un rato."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "brewingteatales:croissant,brewingteatales:piece_of_cake,brewingteatales:donut,brewingteatales:brownie,brewingteatales:scone,brewingteatales:macaron,brewingteatales:biscotti",
+      "title": "Facturas",
+      "text": "Cruasán, porción de torta, rosquilla, brownie, scone, macarrón y biscotti. Todas se arman en la mesa de trabajo."
+    }
+  ]
+}

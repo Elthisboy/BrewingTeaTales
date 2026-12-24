@@ -24,7 +24,7 @@ import java.util.function.Supplier;
  * Semillas de te en los cofres de aldea.
  *
  * Fabric tiene un evento para esto; NeoForge no, asi que va por un global loot
- * modifier. Las condiciones ({@code loot_modifier/tea_seeds.json}) filtran a
+ * modifier. Las condiciones ({@code loot_modifiers/tea_seeds.json}) filtran a
  * que tablas se aplica; la pool que se agrega es la de {@link VillageLoot},
  * la misma que usa Fabric.
  */

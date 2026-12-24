@@ -1,0 +1,106 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "brewingteatales:coffee_block",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "filled": "true"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "brewingteatales:coffee"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "block": "brewingteatales:coffee_block",
+            "condition": "minecraft:block_state_property",
+            "properties": {
+              "filled": "true"
+            }
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "brewingteatales:ground_coffee"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "brewingteatales:coffee_block",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "cup": "glass",
+            "filled": "false"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "brewingteatales:glass_mug"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "brewingteatales:coffee_block",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "cup": "ceramic",
+            "filled": "false"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "brewingteatales:mug"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "brewingteatales:coffee_block",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "cup": "tall_glass",
+            "filled": "false"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "brewingteatales:tall_glass"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

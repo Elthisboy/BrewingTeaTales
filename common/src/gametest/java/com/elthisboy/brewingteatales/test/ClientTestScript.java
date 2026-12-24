@@ -90,7 +90,10 @@ public final class ClientTestScript {
             case 342 -> server.execute(() -> run(server, "tp @p 37.5 101 -1.6 0 22"));
             case 346 -> look(mc, 0F, 22F);
             case 380 -> shot(mc, "infusion");
-            case 385 -> finish(mc);
+            case 382 -> server.execute(() -> run(server, "tp @p 52.5 101.2 -1.5 0 42"));
+            case 386 -> look(mc, 0F, 42F);
+            case 420 -> shot(mc, "teaware");
+            case 425 -> finish(mc);
             default -> { }
         }
     }
@@ -122,6 +125,15 @@ public final class ClientTestScript {
             }
         }
         check("every item and block has a model", noModel.isEmpty(), noModel.toString());
+        List<String> flat = new ArrayList<>();
+        for (Item item : BuiltInRegistries.ITEM) {
+            String tray = com.elthisboy.brewingteatales.client.TeaTrayRenderer.standing(new ItemStack(item));
+            if (tray != null && mc.getResourceManager()
+                    .getResource(BrewingTeaTales.id("items/tray/" + tray + ".json")).isEmpty()) {
+                flat.add(tray);
+            }
+        }
+        check("every cup stands on the tray", flat.isEmpty(), flat.toString());
         check("every item has an English name", noName.isEmpty(), noName.toString());
         List<String> noLore = new ArrayList<>();
         for (DrinkDef drink : TeaCatalog.DRINKS) {
@@ -170,7 +182,7 @@ public final class ClientTestScript {
     }
 
     private static void run(MinecraftServer server, String command) {
-        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), command);
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), command);
     }
 
     private void check(String name, boolean ok, String detail) {

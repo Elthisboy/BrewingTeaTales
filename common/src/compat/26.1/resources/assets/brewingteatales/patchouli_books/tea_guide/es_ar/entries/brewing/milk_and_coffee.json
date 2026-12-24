@@ -1,0 +1,22 @@
+{
+  "name": "Lattes, boba y café",
+  "icon": "brewingteatales:matcha_latte",
+  "category": "brewingteatales:brewing",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Estas no llevan saquito. El ingrediente va directo a la taza, después la $(item)leche$() y después la tetera.$(li)Latte de matcha: matcha en polvo$(li)Latte de chai: arbusto seco$(li)Moca: granos de cacao$(li)Latte de calabaza y especias: tarta de calabaza$(li)Té boba: perlas de tapioca$(br2)El $(item)café$() es café molido y agua hirviendo, sin leche."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "brewingteatales:iced_coffee",
+      "text": "La única bebida fría, así que no lleva tetera. Apoyá un $(item)vaso alto$() y ponele $(item)granos de café$(), $(item)leche$() y $(item)hielo$().$(br2)El vaso alto es solo para bebidas frías."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Endulzala",
+      "text": "A cualquier bebida le podés poner $(item)miel$() o $(item)azúcar$(), en la mesa de trabajo o directo en una taza ya servida.$(br2)$(bold)Miel$(): alimenta más.$(br2)$(bold)Azúcar$(): el efecto sube un nivel pero dura la mitad."
+    }
+  ]
+}

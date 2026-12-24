@@ -1,0 +1,21 @@
+{
+  "name": "¿Qué saquito?",
+  "icon": "brewingteatales:bag_green_tea",
+  "category": "brewingteatales:brewing",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Cada saquito especial sale de un $(item)saquito de té$() común y algo más.$(li)Verde: hierba corta$(li)Matcha: matcha en polvo$(li)Chai: arbusto seco$(li)Manzanilla: margarita$(li)Negro: tinte negro$(li)Canela: tinte marrón$(li)Hibisco: amapola$(li)Flor de mariposa: allium"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Jazmín: lirio de los valles$(li)Menta: helecho$(li)Rooibos: tinte rojo$(li)Yerba mate: tinte lima$(li)Galaxia: fruta de chorus, perla de ender y lapislázuli$(br2)Dos salen de un saquito de $(item)té negro$():$(li)Earl Grey: tinte gris$(li)Pu-erh: hongo marrón"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "brewingteatales:matcha_powder",
+      "text": "Se arma con dos hierbas cortas. Va en el saquito de matcha y también es con lo que empieza un latte de matcha."
+    }
+  ]
+}

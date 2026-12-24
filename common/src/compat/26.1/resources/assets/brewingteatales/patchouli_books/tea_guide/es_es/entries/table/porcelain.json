@@ -1,0 +1,21 @@
+{
+  "name": "Porcelana y bandeja",
+  "icon": "brewingteatales:white_teacup",
+  "category": "brewingteatales:table",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Hay $(item)tazas de porcelana$() de 16 colores: una $(item)taza$() y un tinte, o repintá una ya pintada con otro.$(br2)Son de adorno. Entran hasta cuatro del mismo color por bloque y, agachado y con la mano vacía, se levantan de a una."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "brewingteatales:tea_tray",
+      "text": "Dos pepitas de oro y tres tablas.$(br2)Lleva hasta cuatro tazas, bebidas o facturas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Click derecho en una esquina de la bandeja para apoyar algo, y con la mano vacía para sacarlo.$(br2)Agachado y con la mano vacía levantás la bandeja $(thing)con todo encima$(). Un té infusionado sigue infusionado."
+    }
+  ]
+}

@@ -10,11 +10,12 @@ subprojects {
     apply plugin: 'idea'
 
     base {
-        archivesName = "${archives_base_name}-${project.name}-${minecraft_version}"
+        // rootProject: aca los subproyectos todavia no tienen las propiedades de -Pmc
+        archivesName = "${archives_base_name}-${project.name}-${rootProject.minecraft_version}"
     }
 
     java {
-        toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
+        toolchain.languageVersion = JavaLanguageVersion.of(rootProject.java_version as int)
         withSourcesJar()
     }
 

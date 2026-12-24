@@ -1,0 +1,22 @@
+{
+  "name": "The Tea Master",
+  "icon": "brewingteatales:tea_stand",
+  "category": "brewingteatales:table",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Set down a $(item)tea stand$() and an unemployed villager will take the job.$(br2)They buy $(item)tea leaves$(), $(item)matcha powder$() and $(item)tapioca pearls$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "brewingteatales:tea_stand",
+      "text": "A mug, three white wool and two planks.$(br2)The tea master works here."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "For Sale",
+      "text": "$(li)Novice: tea seeds$(li)Apprentice: empty tea bags, coffee beans$(li)Journeyman: mugs, glass mugs, scones, mint and yerba mate bags$(li)Expert: chai, Earl Grey, jasmine, rooibos and pu-erh bags$(li)Master: the galaxy tea bag"
+    }
+  ]
+}

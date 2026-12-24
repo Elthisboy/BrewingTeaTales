@@ -1,0 +1,26 @@
+{
+  "name": "Preparar una taza",
+  "icon": "brewingteatales:tea",
+  "category": "brewingteatales:brewing",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Ninguna bebida se craftea: se arma en la taza.$(li)Apoyá una $(item)taza$() o un $(item)vaso de vidrio$() vacío.$(li)Ponele el $(item)saquito$(), o el ingrediente si la bebida no lleva saquito.$(li)Echale $(item)leche$(), si la pide.$(li)Servile la $(l:brewing/kettle)tetera hirviendo$(/l)."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Agachado, con click derecho y la mano vacía, levantás la taza. Si está a medio armar te vuelve todo: la taza, el saquito y la leche.$(br2)Una bebida lista se toma con click derecho. Para apoyarla, agachate."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "brewingteatales:bag_empty",
+      "text": "Con cuatro papeles y un hilo salen tres.$(br2)Tres saquitos vacíos. Con $(item)hojas de té$() en uno ya tenés un saquito de té común."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "brewingteatales:mug",
+      "text": "Con cinco cuarzos en forma de taza salen dos.$(br2)Dos tazas. El vaso de vidrio se arma igual, con paneles de vidrio. Las bebidas calientes van en cualquiera de los dos."
+    }
+  ]
+}

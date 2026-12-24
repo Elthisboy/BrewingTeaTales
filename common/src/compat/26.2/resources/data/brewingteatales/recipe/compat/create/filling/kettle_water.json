@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:filling",
+  "ingredient": "brewingteatales:kettle",
+  "fluid_ingredient": {
+    "type": "fluid_stack",
+    "amount": 81000,
+    "fluid": "minecraft:water"
+  },
+  "result": {
+    "id": "brewingteatales:kettle_water"
+  }
+}

@@ -5,13 +5,11 @@
       "conditions": {
         "items": [
           {
-            "items": "brewingteatales:iced_coffee"
-          },
-          {
-            "items": "brewingteatales:coffee"
-          },
-          {
-            "items": "brewingteatales:mocha"
+            "items": [
+              "brewingteatales:iced_coffee",
+              "brewingteatales:coffee",
+              "brewingteatales:mocha"
+            ]
           }
         ]
       },

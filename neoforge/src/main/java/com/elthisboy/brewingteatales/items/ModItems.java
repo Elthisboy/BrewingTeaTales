@@ -102,6 +102,18 @@ public final class ModItems {
 
     public static final DeferredItem<Item> TEA_STAND = ITEMS.register("tea_stand",
             id -> new BlockItem(ModBlocks.TEA_STAND.get(), props(id).useBlockDescriptionPrefix()));
+    public static final DeferredItem<Item> TEA_TRAY = ITEMS.register("tea_tray",
+            id -> new BlockItem(ModBlocks.TEA_TRAY.get(), props(id).stacksTo(1).useBlockDescriptionPrefix()));
+
+    /** Las tazas de porcelana, por color. */
+    public static final java.util.Map<String, DeferredItem<Item>> TEACUPS = new java.util.LinkedHashMap<>();
+
+    static {
+        for (String color : com.elthisboy.brewingteatales.blocks.TeacupBlock.COLORS) {
+            TEACUPS.put(color, ITEMS.register(com.elthisboy.brewingteatales.blocks.TeacupBlock.id(color),
+            id -> new BlockItem(ModBlocks.TEACUPS.get(color).get(), props(id).useBlockDescriptionPrefix())));
+        }
+    }
     public static final DeferredItem<Item> INFUSION_TABLE = ITEMS.register("infusion_table",
             id -> new BlockItem(ModBlocks.INFUSION_TABLE.get(), props(id).useBlockDescriptionPrefix()));
     public static final DeferredItem<Item> TEA_HEARTH = ITEMS.register("tea_hearth",
@@ -177,6 +189,8 @@ public final class ModItems {
         order.add(TEA_STAND);
         order.add(TEA_HEARTH);
         order.add(INFUSION_TABLE);
+        order.add(TEA_TRAY);
+        order.addAll(TEACUPS.values());
         return order;
     }
 

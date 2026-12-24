@@ -1,29 +1,71 @@
 {
   "parent": "brewingteatales:first_tea",
   "criteria": {
-    "requirement": {
+    "biscotti": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:biscotti"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "brownie": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:brownie"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "croissant": {
       "conditions": {
         "items": [
           {
             "items": "brewingteatales:croissant"
-          },
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "donut": {
+      "conditions": {
+        "items": [
           {
             "items": "brewingteatales:donut"
-          },
-          {
-            "items": "brewingteatales:brownie"
-          },
-          {
-            "items": "brewingteatales:piece_of_cake"
-          },
-          {
-            "items": "brewingteatales:scone"
-          },
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "macaron": {
+      "conditions": {
+        "items": [
           {
             "items": "brewingteatales:macaron"
-          },
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "piece_of_cake": {
+      "conditions": {
+        "items": [
           {
-            "items": "brewingteatales:biscotti"
+            "items": "brewingteatales:piece_of_cake"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "scone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:scone"
           }
         ]
       },
@@ -45,7 +87,25 @@
   },
   "requirements": [
     [
-      "requirement"
+      "croissant"
+    ],
+    [
+      "piece_of_cake"
+    ],
+    [
+      "donut"
+    ],
+    [
+      "brownie"
+    ],
+    [
+      "scone"
+    ],
+    [
+      "macaron"
+    ],
+    [
+      "biscotti"
     ]
   ],
   "sends_telemetry_event": true

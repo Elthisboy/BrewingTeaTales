@@ -1,0 +1,17 @@
+{
+  "name": "Plantar café",
+  "icon": "brewingteatales:coffee_beans",
+  "category": "brewingteatales:growing",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Los $(item)granos de café$() también son la semilla. Plantalos en tierra labrada y, con el cafeto maduro, click derecho para juntar más: vuelve a crecer como la planta de té.$(br2)Los primeros granos te los vende el $(l:table/tea_master)maestro del té$(/l) o el vendedor ambulante."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "brewingteatales:ground_coffee",
+      "text": "La base del café caliente. También va en la $(l:brewing/infusion_table)mesa de infusión$(/l)."
+    }
+  ]
+}

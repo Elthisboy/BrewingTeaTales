@@ -1,0 +1,31 @@
+{
+  "name": "Kettle and Tea Hearth",
+  "icon": "brewingteatales:kettle",
+  "category": "brewingteatales:brewing",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Right-click water with an empty $(item)kettle$() to fill it, or set the kettle down and use a $(item)water bucket$() on it.$(br2)One boiling kettle pours $(thing)five cups$(). The bar on the item shows how many are left."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "brewingteatales:kettle",
+      "text": "Set down, it keeps its water and the cups it has left."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "brewingteatales:tea_hearth",
+      "text": "Light it with flint and steel or a fire charge, put it out with a shovel. It needs no fuel."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "brewingteatales:kettle_hot",
+      "text": "Set a kettle of water on a lit tea hearth, on a lit furnace, smoker or blast furnace, or on a magma block. It whistles after $(thing)15 seconds$().$(br2)Cooking it in a furnace, a smoker or on a campfire works too."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Sneak with an empty hand to pick up a kettle that is set down, whatever is in it. Sneak to set a full one down anywhere."
+    }
+  ]
+}

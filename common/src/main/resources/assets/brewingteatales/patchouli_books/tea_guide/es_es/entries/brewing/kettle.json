@@ -1,0 +1,31 @@
+{
+  "name": "La tetera y el fogón",
+  "icon": "brewingteatales:kettle",
+  "category": "brewingteatales:brewing",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Con la $(item)tetera$() vacía, click derecho en el agua y se llena. Si está apoyada, llenala con un $(item)cubo de agua$().$(br2)Una tetera hirviendo rinde $(thing)cinco tazas$(). La barra del ítem te dice cuántas quedan."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "brewingteatales:kettle",
+      "text": "Apoyada, conserva el agua y las tazas que le quedan."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "brewingteatales:tea_hearth",
+      "text": "Prendelo con encendedor o carga ígnea y apagalo con una pala. No gasta combustible."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "brewingteatales:kettle_hot",
+      "text": "Apoyá una tetera con agua sobre un fogón prendido, sobre un horno, ahumador o alto horno prendido, o sobre un bloque de magma. A los $(thing)15 segundos$() silba.$(br2)También sirve cocinarla en un horno, un ahumador o una fogata."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Agachado y con la mano vacía levantás una tetera apoyada, tenga lo que tenga adentro. Agachate también para apoyar una llena donde quieras."
+    }
+  ]
+}

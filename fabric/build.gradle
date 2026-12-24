@@ -52,6 +52,11 @@ loom {
             name 'Client Test'
             source sourceSets.gametest
             runDir 'run-test'
+            // Capturas para la pagina del mod: ./gradlew :fabric:runClientTest -Pgallery
+            if (project.hasProperty('gallery')) {
+                vmArg '-Dbrewing.gallery=true'
+                programArgs '--width', '1920', '--height', '1080'
+            }
         }
         client {
             client()

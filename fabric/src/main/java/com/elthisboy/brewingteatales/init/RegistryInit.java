@@ -59,6 +59,10 @@ public final class RegistryInit {
                         .persistent(Sweetener.CODEC)
                         .networkSynchronized(Sweetener.STREAM_CODEC)
                         .build());
+        com.elthisboy.brewingteatales.blocks.TeaTrayBlockEntity.type = Registry.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE, BrewingTeaTales.id("tea_tray"),
+                net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(com.elthisboy.brewingteatales.blocks.TeaTrayBlockEntity::new, BlockInit.TEA_TRAY).build(null));
+
         ModComponents.steep = Registry.register(
                 BuiltInRegistries.DATA_COMPONENT_TYPE,
                 BrewingTeaTales.id(ModComponents.STEEP),

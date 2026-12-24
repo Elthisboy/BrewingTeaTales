@@ -46,6 +46,7 @@ public final class ClientTestScript {
     private int waiting;
     private int failures;
     private boolean opened;
+    private GalleryScript gallery;
 
     public ClientTestScript(String prefix, Predicate<String> modLoaded) {
         this.prefix = prefix;
@@ -71,6 +72,13 @@ public final class ClientTestScript {
             mc.setScreen(null);
         }
         MinecraftServer server = mc.getSingleplayerServer();
+        if (Boolean.getBoolean("brewing.gallery")) {
+            gallery = gallery == null ? new GalleryScript(server) : gallery;
+            if (gallery.tick(mc)) {
+                mc.stop();
+            }
+            return;
+        }
         switch (ticks) {
             case 60 -> server.execute(() -> {
                 for (String command : List.of("time set noon", "gamerule doDaylightCycle false",
@@ -94,7 +102,10 @@ public final class ClientTestScript {
             case 342 -> server.execute(() -> run(server, "tp @p 37.5 101 -1.6 0 22"));
             case 346 -> look(mc, 0F, 22F);
             case 380 -> shot(mc, "infusion");
-            case 385 -> finish(mc);
+            case 382 -> server.execute(() -> run(server, "tp @p 52.5 101.2 -1.5 0 42"));
+            case 386 -> look(mc, 0F, 42F);
+            case 420 -> shot(mc, "teaware");
+            case 425 -> finish(mc);
             default -> { }
         }
     }
@@ -178,7 +189,7 @@ public final class ClientTestScript {
     }
 
     private static void run(MinecraftServer server, String command) {
-        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), command);
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), command);
     }
 
     private void check(String name, boolean ok, String detail) {

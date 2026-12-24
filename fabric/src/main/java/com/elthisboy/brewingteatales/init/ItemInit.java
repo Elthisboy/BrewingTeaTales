@@ -99,6 +99,24 @@ public final class ItemInit {
     public static final Item KETTLE_HOT = register("kettle_hot",
             new KettleFilledItem(props().stacksTo(1).durability(KETTLE_SERVINGS), "kettle_hot", true));
     public static final Item TEA_STAND = register("tea_stand", new BlockItem(BlockInit.TEA_STAND, props()));
+    public static final Item TEA_TRAY = register("tea_tray", new com.elthisboy.brewingteatales.items.TeaTrayItem(BlockInit.TEA_TRAY, props().stacksTo(1)));
+
+    /** Las tazas de porcelana, por color. */
+    private static final java.util.Map<String, Item> TEACUPS = new java.util.LinkedHashMap<>();
+
+    static {
+        for (String color : com.elthisboy.brewingteatales.blocks.TeacupBlock.COLORS) {
+            TEACUPS.put(color, register(com.elthisboy.brewingteatales.blocks.TeacupBlock.id(color), new BlockItem(BlockInit.teacup(color), props())));
+        }
+    }
+
+    public static Item teacup(String color) {
+        return TEACUPS.get(color);
+    }
+
+    public static List<Item> teacups() {
+        return List.copyOf(TEACUPS.values());
+    }
     public static final Item INFUSION_TABLE = register("infusion_table", new BlockItem(BlockInit.INFUSION_TABLE, props()));
     public static final Item TEA_HEARTH = register("tea_hearth", new BlockItem(BlockInit.TEA_HEARTH, props()));
 
@@ -175,6 +193,8 @@ public final class ItemInit {
         order.add(TEA_STAND);
         order.add(TEA_HEARTH);
         order.add(INFUSION_TABLE);
+        order.add(TEA_TRAY);
+        order.addAll(TEACUPS.values());
         return order;
     }
 

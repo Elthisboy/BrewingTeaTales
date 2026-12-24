@@ -5,55 +5,25 @@
       "conditions": {
         "items": [
           {
-            "items": "brewingteatales:tea"
-          },
-          {
-            "items": "brewingteatales:green_tea"
-          },
-          {
-            "items": "brewingteatales:matcha_tea"
-          },
-          {
-            "items": "brewingteatales:chai_tea"
-          },
-          {
-            "items": "brewingteatales:earl_grey_tea"
-          },
-          {
-            "items": "brewingteatales:chamomile_tea"
-          },
-          {
-            "items": "brewingteatales:black_tea"
-          },
-          {
-            "items": "brewingteatales:cinnamon_tea"
-          },
-          {
-            "items": "brewingteatales:hibiscus_flower_tea"
-          },
-          {
-            "items": "brewingteatales:butterfly_pea_tea"
-          },
-          {
-            "items": "brewingteatales:galaxy_tea"
-          },
-          {
-            "items": "brewingteatales:jasmine_tea"
-          },
-          {
-            "items": "brewingteatales:mint_tea"
-          },
-          {
-            "items": "brewingteatales:rooibos_tea"
-          },
-          {
-            "items": "brewingteatales:yerba_mate_tea"
-          },
-          {
-            "items": "brewingteatales:puerh_tea"
-          },
-          {
-            "items": "brewingteatales:boba_tea"
+            "items": [
+              "brewingteatales:tea",
+              "brewingteatales:green_tea",
+              "brewingteatales:matcha_tea",
+              "brewingteatales:chai_tea",
+              "brewingteatales:earl_grey_tea",
+              "brewingteatales:chamomile_tea",
+              "brewingteatales:black_tea",
+              "brewingteatales:cinnamon_tea",
+              "brewingteatales:hibiscus_flower_tea",
+              "brewingteatales:butterfly_pea_tea",
+              "brewingteatales:galaxy_tea",
+              "brewingteatales:jasmine_tea",
+              "brewingteatales:mint_tea",
+              "brewingteatales:rooibos_tea",
+              "brewingteatales:yerba_mate_tea",
+              "brewingteatales:puerh_tea",
+              "brewingteatales:boba_tea"
+            ]
           }
         ]
       },

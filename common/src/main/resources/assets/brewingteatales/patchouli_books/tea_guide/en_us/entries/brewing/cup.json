@@ -1,0 +1,26 @@
+{
+  "name": "Brewing a Cup",
+  "icon": "brewingteatales:tea",
+  "category": "brewingteatales:brewing",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "No drink is crafted: you build it in the cup.$(li)Set down an empty $(item)mug$() or $(item)glass mug$().$(li)Add the $(item)tea bag$(), or the ingredient if the drink has no bag.$(li)Pour in $(item)milk$(), if it needs any.$(li)Pour the $(l:brewing/kettle)boiling kettle$(/l) over it."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Sneak and right-click with an empty hand to pick the cup up. If it is only half made you get everything back: the cup, the tea bag and the milk.$(br2)A finished drink is drunk with right-click. Sneak to set it down instead."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "brewingteatales:bag_empty",
+      "text": "Three empty tea bags. Add $(item)tea leaves$() to one and you have a plain tea bag."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "brewingteatales:mug",
+      "text": "Two mugs. The glass mug has the same shape, made of glass panes. Hot drinks fit in either."
+    }
+  ]
+}

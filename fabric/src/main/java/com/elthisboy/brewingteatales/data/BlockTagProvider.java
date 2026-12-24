@@ -22,7 +22,10 @@ public class BlockTagProvider extends FabricTagProvider.BlockTagProvider {
             pickaxe.add(cup);
         }
 
-        getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_AXE).add(BlockInit.TEA_STAND, BlockInit.INFUSION_TABLE);
+        getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_AXE).add(BlockInit.TEA_STAND, BlockInit.INFUSION_TABLE, BlockInit.TEA_TRAY);
+        for (Block cup : BlockInit.teacups()) {
+            pickaxe.add(cup);
+        }
         getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_PICKAXE).add(BlockInit.KETTLE, BlockInit.TEA_HEARTH);
 
 

@@ -2,6 +2,7 @@ package com.elthisboy.brewingteatales.data;
 
 import com.elthisboy.brewingteatales.BrewingTeaTales;
 import com.elthisboy.brewingteatales.content.DrinkDef;
+import com.elthisboy.brewingteatales.content.FoodDef;
 import com.elthisboy.brewingteatales.content.TeaCatalog;
 import com.elthisboy.brewingteatales.init.BlockInit;
 import com.elthisboy.brewingteatales.init.ItemInit;
@@ -12,6 +13,7 @@ import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
+import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -80,11 +82,14 @@ public class AdvancementProvider extends FabricAdvancementProvider {
                         ItemInit.drink(TeaCatalog.MOCHA)));
 
         // Endulzar y las facturas: la mesa servida
-        child(consumer, brew, ItemInit.pastry(TeaCatalog.CROISSANT), "tea_time",
-                AdvancementType.GOAL, has(ItemInit.pastry(TeaCatalog.CROISSANT),
-                        ItemInit.pastry(TeaCatalog.DONUT), ItemInit.pastry(TeaCatalog.BROWNIE),
-                        ItemInit.pastry(TeaCatalog.PIECE_OF_CAKE), ItemInit.pastry(TeaCatalog.SCONE),
-                        ItemInit.pastry(TeaCatalog.MACARON), ItemInit.pastry(TeaCatalog.BISCOTTI)));
+        Advancement.Builder teaTime = Advancement.Builder.advancement()
+                .parent(brew)
+                .display(ItemInit.pastry(TeaCatalog.CROISSANT), title("tea_time"), description("tea_time"),
+                        null, AdvancementType.GOAL, true, true, false);
+        for (FoodDef pastry : TeaCatalog.PASTRIES) {
+            teaTime.addCriterion(pastry.id(), has(ItemInit.pastry(pastry)));
+        }
+        teaTime.save(consumer, id("tea_time"));
 
         child(consumer, sommelier, BlockInit.drinkBlock(TeaCatalog.GREEN_TEA), "collector",
                 AdvancementType.CHALLENGE, has(ItemInit.bag(TeaCatalog.GALAXY_TEA)));
@@ -104,7 +109,8 @@ public class AdvancementProvider extends FabricAdvancementProvider {
 
     /** Tener cualquiera de estos items alcanza. */
     private static Criterion<InventoryChangeTrigger.TriggerInstance> has(ItemLike... items) {
-        return InventoryChangeTrigger.TriggerInstance.hasItems(items);
+        // Un solo predicado con todos: pasados sueltos, vanilla los pide todos juntos
+        return InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items));
     }
 
     private static ItemLike[] everyDrinkableTea() {

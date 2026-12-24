@@ -4,10 +4,10 @@
       "conditions": {
         "items": [
           {
-            "items": "brewingteatales:tea_seed"
-          },
-          {
-            "items": "brewingteatales:tea_leaves"
+            "items": [
+              "brewingteatales:tea_seed",
+              "brewingteatales:tea_leaves"
+            ]
           }
         ]
       },

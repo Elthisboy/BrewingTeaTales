@@ -1,10 +1,12 @@
-// 1.21.1	2026-12-24T03:32:20.6055184	Brewing Tea Tales/Tags for minecraft:item
+// 1.21.1	2026-12-24T13:28:15.6310226	Brewing Tea Tales/Tags for minecraft:item
 ce58cb45c2ad1373e738145139a878e8311a97d7 data\c\tags\item\crops.json
 ab29f9c1b088219a33a3303dc34dce6b5661d004 data\c\tags\item\crops\coffee.json
+593389fd96ddcb1cfb85e3b128f42c9e23229f44 data\brewingteatales\tags\item\tea_tray_items.json
 ea030e6116a4b071e8fee2c73afae7cfc58e5e8c data\c\tags\item\seeds\tea.json
 af397be56832f1c4bd895edab11f9f096dcabc0a data\c\tags\item\seeds.json
 ab29f9c1b088219a33a3303dc34dce6b5661d004 data\c\tags\item\seeds\coffee.json
-269844685899d228ac76f63c3146b5135a9d71a5 data\c\tags\item\drinks.json
+76a0c035aad69792fe1d62745bc4692f732db461 data\brewingteatales\tags\item\paintable_cups.json
+c31b4efc2355700155c3ab469f0461ab6a34d9a8 data\c\tags\item\drinks.json
 805b208804d34d30099739ce5e285a2f98201070 data\brewingteatales\tags\item\food_items.json
 0411f327e7f0395fee82bba6027ba198a6dfa9e6 data\brewingteatales\tags\item\bag_items.json
 b3cb0be01d3f27573bf1342c40ec497e6c0742b6 data\c\tags\item\crops\tea.json

@@ -26,6 +26,12 @@ public final class ModTags {
     /** Las facturas. */
     public static final TagKey<Item> FOOD_ITEMS = item("food_items");
 
+    /** Lo que se puede poner sobre la bandeja. */
+    public static final TagKey<Item> TRAY_ITEMS = item("tea_tray_items");
+
+    /** Tazas que un tinte convierte en taza de porcelana, incluidas las ya pintadas. */
+    public static final TagKey<Item> PAINTABLE_CUPS = item("paintable_cups");
+
     private static TagKey<Item> item(String path) {
         return TagKey.create(Registries.ITEM, BrewingTeaTales.id(path));
     }

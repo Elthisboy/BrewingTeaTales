@@ -1,0 +1,26 @@
+{
+  "name": "The Infusion Table",
+  "icon": "brewingteatales:infusion_table",
+  "category": "brewingteatales:brewing",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A glass teapot where tea takes its time.$(li)Pour in up to $(thing)three cups$() of water from a boiling kettle.$(li)Add $(thing)one$() tea bag, or ground coffee, for all of them.$(li)Serve with an empty mug or glass mug."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "brewingteatales:infusion_table",
+      "text": "A comparator reads 5, 10 or 15 as the tea steeps."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "When to Serve",
+      "text": "$(bold)Weak$(): the first 20 seconds. Effects last half as long.$(br2)$(bold)Just right$(): the bell rings, and you have 40 seconds. Effects last 50% longer.$(br2)$(bold)Over-steeped$(): after that. Effects last 25% less."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The hourglass and the steam show how it is going. Right-click with an empty hand to read it in words.$(br2)Sneak with an empty hand to pour it out. A steeped cup is for drinking: it cannot be set down as a block."
+    }
+  ]
+}

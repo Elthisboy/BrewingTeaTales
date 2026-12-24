@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "cups=1,facing=north": {
+      "model": "brewingteatales:block/purple_teacup_1"
+    },
+    "cups=1,facing=east": {
+      "model": "brewingteatales:block/purple_teacup_1",
+      "y": 90
+    },
+    "cups=1,facing=south": {
+      "model": "brewingteatales:block/purple_teacup_1",
+      "y": 180
+    },
+    "cups=1,facing=west": {
+      "model": "brewingteatales:block/purple_teacup_1",
+      "y": 270
+    },
+    "cups=2,facing=north": {
+      "model": "brewingteatales:block/purple_teacup_2"
+    },
+    "cups=2,facing=east": {
+      "model": "brewingteatales:block/purple_teacup_2",
+      "y": 90
+    },
+    "cups=2,facing=south": {
+      "model": "brewingteatales:block/purple_teacup_2",
+      "y": 180
+    },
+    "cups=2,facing=west": {
+      "model": "brewingteatales:block/purple_teacup_2",
+      "y": 270
+    },
+    "cups=3,facing=north": {
+      "model": "brewingteatales:block/purple_teacup_3"
+    },
+    "cups=3,facing=east": {
+      "model": "brewingteatales:block/purple_teacup_3",
+      "y": 90
+    },
+    "cups=3,facing=south": {
+      "model": "brewingteatales:block/purple_teacup_3",
+      "y": 180
+    },
+    "cups=3,facing=west": {
+      "model": "brewingteatales:block/purple_teacup_3",
+      "y": 270
+    },
+    "cups=4,facing=north": {
+      "model": "brewingteatales:block/purple_teacup_4"
+    },
+    "cups=4,facing=east": {
+      "model": "brewingteatales:block/purple_teacup_4",
+      "y": 90
+    },
+    "cups=4,facing=south": {
+      "model": "brewingteatales:block/purple_teacup_4",
+      "y": 180
+    },
+    "cups=4,facing=west": {
+      "model": "brewingteatales:block/purple_teacup_4",
+      "y": 270
+    }
+  }
+}

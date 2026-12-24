@@ -1,0 +1,22 @@
+{
+  "name": "Lattes, Boba and Coffee",
+  "icon": "brewingteatales:matcha_latte",
+  "category": "brewingteatales:brewing",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "These have no tea bag. Put the ingredient straight into the cup, then $(item)milk$(), then the kettle.$(li)Matcha latte: matcha powder$(li)Chai latte: dead bush$(li)Mocha: cocoa beans$(li)Pumpkin spice latte: pumpkin pie$(li)Boba tea: tapioca pearls$(br2)$(item)Coffee$() is ground coffee and hot water, no milk."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "brewingteatales:iced_coffee",
+      "text": "The only cold drink, so it takes no kettle. Set down a $(item)tall glass$() and add $(item)coffee beans$(), $(item)milk$() and $(item)ice$().$(br2)The tall glass is for cold drinks only."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Sweeten It",
+      "text": "Add $(item)honey$() or $(item)sugar$() to any drink, at a crafting table or straight onto a served cup.$(br2)$(bold)Honey$(): it feeds you more.$(br2)$(bold)Sugar$(): the effect goes up a level but lasts half as long."
+    }
+  ]
+}

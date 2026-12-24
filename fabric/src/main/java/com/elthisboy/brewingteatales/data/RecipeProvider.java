@@ -248,6 +248,26 @@ public class RecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(getHasName(ItemInit.KETTLE), has(ItemInit.KETTLE))
                 .save(out);
 
+        // La bandeja: tablas y dos manijas
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ItemInit.TEA_TRAY)
+                .define('N', Items.GOLD_NUGGET)
+                .define('W', ItemTags.PLANKS)
+                .pattern("N N")
+                .pattern("WWW")
+                .unlockedBy(getHasName(ItemInit.MUG), has(ItemInit.MUG))
+                .save(out);
+
+        // Las tazas de porcelana: una taza y un tinte; una ya pintada se repinta
+        for (String color : com.elthisboy.brewingteatales.blocks.TeacupBlock.COLORS) {
+            net.minecraft.data.recipes.ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ItemInit.teacup(color))
+                    .requires(com.elthisboy.brewingteatales.content.ModTags.PAINTABLE_CUPS)
+                    .requires(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+                            net.minecraft.resources.ResourceLocation.withDefaultNamespace(color + "_dye")))
+                    .group("teacup")
+                    .unlockedBy(getHasName(ItemInit.MUG), has(ItemInit.MUG))
+                    .save(out);
+        }
+
         // La mesita de te: el lugar de trabajo del aldeano tea master
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ItemInit.TEA_STAND)
                 .define('C', ItemInit.MUG)

@@ -35,12 +35,20 @@
 	},
 	"depends": {
 		"fabricloader": ">=${fabric_loader_version}",
-		"minecraft": "~${minecraft_version}",
+		"minecraft": "${minecraft_version}",
 		"java": ">=${java_version}",
 		"fabric-api": "*"
 	},
 	"suggests": {
 		"jade": "*",
 		"jei": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"links": {
+				"modmenu.curseforge": "https://www.curseforge.com/minecraft/mc-mods/brewing-tea-tales",
+				"modmenu.modrinth": "https://modrinth.com/mod/brewingteatales"
+			}
+		}
 	}
 }

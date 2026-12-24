@@ -1,0 +1,17 @@
+{
+  "name": "Growing Coffee",
+  "icon": "brewingteatales:coffee_beans",
+  "category": "brewingteatales:growing",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The $(item)coffee beans$() are also the seed. Plant them on farmland and right-click the ripe plant to pick more: it grows back like the tea plant.$(br2)Your first beans come from the $(l:table/tea_master)tea master$(/l) or the wandering trader."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "brewingteatales:ground_coffee",
+      "text": "The base of a hot coffee. It also works in the $(l:brewing/infusion_table)infusion table$(/l)."
+    }
+  ]
+}

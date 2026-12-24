@@ -1,6 +1,6 @@
-// 1.21.1	2026-12-24T03:32:20.6130318	Brewing Tea Tales/Tags for minecraft:block
-b160c533c94bee7c19062f80532f06708371fed0 data\minecraft\tags\block\mineable\axe.json
+// 1.21.1	2026-12-24T13:28:15.638023	Brewing Tea Tales/Tags for minecraft:block
+092bbda4a0c3008a56f07a7af3a8de0e215f0641 data\minecraft\tags\block\mineable\axe.json
 728b36945072780ff2ffb4cbc060b17fc247ffd3 data\minecraft\tags\block\crops.json
 728b36945072780ff2ffb4cbc060b17fc247ffd3 data\minecraft\tags\block\bee_growables.json
 728b36945072780ff2ffb4cbc060b17fc247ffd3 data\minecraft\tags\block\maintains_farmland.json
-dc17475bfe851d1b99728bbcd975465f7af3ff62 data\minecraft\tags\block\mineable\pickaxe.json
+b512de11cf27d4fcf89bf3d920c1c24933f8808a data\minecraft\tags\block\mineable\pickaxe.json

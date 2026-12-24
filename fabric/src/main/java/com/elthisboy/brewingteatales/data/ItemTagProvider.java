@@ -46,6 +46,7 @@ public class ItemTagProvider extends FabricTagProvider<Item> {
 
         FabricTagBuilder foods = getOrCreateTagBuilder(C_FOODS);
         FabricTagBuilder drinks = getOrCreateTagBuilder(C_DRINKS)
+                .add(ItemInit.WATER_MUG)
                 .add(ItemInit.WATER_GLASS_MUG);
 
         for (DrinkDef drink : TeaCatalog.DRINKS) {
@@ -68,6 +69,24 @@ public class ItemTagProvider extends FabricTagProvider<Item> {
         for (FoodDef pastry : TeaCatalog.PASTRIES) {
             pastries.add(ItemInit.pastry(pastry));
             foods.add(ItemInit.pastry(pastry));
+        }
+
+        // Lo que entra en la bandeja: lo del mod y lo dulce de vanilla
+        FabricTagBuilder tray = getOrCreateTagBuilder(ModTags.TRAY_ITEMS)
+                .addTag(ModTags.TEA_ITEMS)
+                .addTag(ModTags.FOOD_ITEMS)
+                .add(ItemInit.WATER_MUG)
+                .add(net.minecraft.world.item.Items.COOKIE)
+                .add(net.minecraft.world.item.Items.PUMPKIN_PIE)
+                .add(net.minecraft.world.item.Items.CAKE)
+                .add(net.minecraft.world.item.Items.BREAD)
+                .add(net.minecraft.world.item.Items.SWEET_BERRIES)
+                .add(net.minecraft.world.item.Items.HONEY_BOTTLE)
+                .add(net.minecraft.world.item.Items.SUGAR);
+        FabricTagBuilder paintable = getOrCreateTagBuilder(ModTags.PAINTABLE_CUPS).add(ItemInit.MUG);
+        for (Item cup : ItemInit.teacups()) {
+            tray.add(cup);
+            paintable.add(cup);
         }
 
         getOrCreateTagBuilder(C_CROPS).add(ItemInit.TEA_LEAVES);

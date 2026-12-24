@@ -1,11 +1,11 @@
-// 1.21.1	2026-12-24T03:32:20.6075181	Brewing Tea Tales/Advancements
+// 1.21.1	2026-12-24T13:28:15.6320224	Brewing Tea Tales/Advancements
 1aa47bda5abe31d6e94bf970b84335349c3aca09 data\brewingteatales\advancement\tea_stand.json
 7dbf4038ad1660018c76de303d6f20972a73f103 data\brewingteatales\advancement\harvest.json
-e617323d1b0ae244c94ab36246e761920878270e data\brewingteatales\advancement\latte.json
+eac36fd754ef1cb46c992e423f243b99c59d2f5d data\brewingteatales\advancement\latte.json
 bdaf0e353685663b34ae02acf18bff5ad6856a4b data\brewingteatales\advancement\collector.json
 a614572a182323d502afe7d60ddc872d3244e398 data\brewingteatales\advancement\first_bag.json
 3e7a35971a50ee62f67d7dfef194b7ca4c6adf40 data\brewingteatales\advancement\sommelier.json
-629b89885ed6053aa6a3af6dac9dc5d47b4c478b data\brewingteatales\advancement\tea_time.json
-c43affb4abc81ec4a894ea1d3f0a081fb24cb23a data\brewingteatales\advancement\root.json
-7f1f3462b0495370f41ec15da769de20e3f9e8d1 data\brewingteatales\advancement\coffee.json
-3296b61deb497da92b504594436e99d35512f589 data\brewingteatales\advancement\first_tea.json
+3b3d73c1142b32d59f1a15ae5ce43db37fb5e29f data\brewingteatales\advancement\tea_time.json
+5a9d7371c65ae9be2d2293b33dd4bac02fcf904b data\brewingteatales\advancement\root.json
+3b8492371ab31e17980b4908d7cca6380c4da35c data\brewingteatales\advancement\coffee.json
+3d9da51aff8e7004bda1ed01c4fd45da42bf0301 data\brewingteatales\advancement\first_tea.json

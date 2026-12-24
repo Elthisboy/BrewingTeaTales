@@ -246,7 +246,7 @@ public class ModelProvider extends FabricModelProvider {
                 .collect(java.util.stream.Collectors.toSet());
 
         for (Item item : ItemInit.all()) {
-            if (HANDWRITTEN.contains(item) || drinks.contains(item)) {
+            if (HANDWRITTEN.contains(item) || drinks.contains(item) || ItemInit.teacups().contains(item)) {
                 continue;
             }
             generators.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
@@ -305,5 +305,5 @@ public class ModelProvider extends FabricModelProvider {
      * sprite plano cuando esta en la mano o en el inventario.
      */
     private static final Set<Item> HANDWRITTEN = Set.of(
-            ItemInit.TEA_STAND, ItemInit.TEA_HEARTH, ItemInit.INFUSION_TABLE, ItemInit.KETTLE, ItemInit.KETTLE_WATER, ItemInit.KETTLE_HOT);
+            ItemInit.TEA_STAND, ItemInit.TEA_HEARTH, ItemInit.INFUSION_TABLE, ItemInit.TEA_TRAY, ItemInit.KETTLE, ItemInit.KETTLE_WATER, ItemInit.KETTLE_HOT);
 }

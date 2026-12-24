@@ -75,6 +75,8 @@ public class BlockLootProvider extends FabricBlockLootTableProvider {
         dropSelf(BlockInit.TEA_STAND);
         dropSelf(BlockInit.TEA_HEARTH);
         dropSelf(BlockInit.INFUSION_TABLE);
+        dropSelf(BlockInit.TEA_TRAY);
+        BlockInit.teacups().forEach(this::dropSelf);
         dropSelf(BlockInit.KETTLE);
 
         // Romper una taza con bebida devuelve hasta donde haya llegado, igual

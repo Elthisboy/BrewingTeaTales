@@ -1,0 +1,21 @@
+{
+  "name": "Which Tea Bag?",
+  "icon": "brewingteatales:bag_green_tea",
+  "category": "brewingteatales:brewing",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Every special bag starts from a plain $(item)tea bag$() and one more thing.$(li)Green: short grass$(li)Matcha: matcha powder$(li)Chai: dead bush$(li)Chamomile: oxeye daisy$(li)Black: black dye$(li)Cinnamon: brown dye$(li)Hibiscus: poppy$(li)Butterfly pea: allium"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Jasmine: lily of the valley$(li)Mint: fern$(li)Rooibos: red dye$(li)Yerba mate: lime dye$(li)Galaxy: chorus fruit, ender pearl and lapis lazuli$(br2)Two start from a $(item)black tea$() bag:$(li)Earl Grey: gray dye$(li)Pu-erh: brown mushroom"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "brewingteatales:matcha_powder",
+      "text": "Craft two short grass together. It fills a matcha tea bag, and it is what a matcha latte starts with."
+    }
+  ]
+}

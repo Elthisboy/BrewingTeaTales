@@ -1,0 +1,17 @@
+{
+  "name": "Plantar té",
+  "icon": "brewingteatales:tea_seed",
+  "category": "brewingteatales:growing",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Plantá $(item)semillas de té$() en tierra labrada. Cuando la planta esté madura, click derecho: da $(item)hojas de té$() y vuelve a crecer sola. No hace falta romperla ni replantar."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "brewingteatales:tea_seed",
+      "text": "También aparecen en los cofres de las casas de aldea, y las venden el maestro del té y el vendedor ambulante."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Growing Tea",
+  "icon": "brewingteatales:tea_seed",
+  "category": "brewingteatales:growing",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Plant $(item)tea seeds$() on farmland. When the plant is ripe, right-click it: it drops $(item)tea leaves$() and grows back on its own. No breaking, no replanting."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "brewingteatales:tea_seed",
+      "text": "They also turn up in village house chests, and the tea master and the wandering trader sell them."
+    }
+  ]
+}

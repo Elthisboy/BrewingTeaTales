@@ -27,14 +27,14 @@ final class GalleryScript {
     }
 
     private static final List<Shot> SHOTS = List.of(
-            new Shot("01-tea_corner", 207.5, T + 1.1, 199.6, 0F, 14F, 10500),
+            new Shot("01-tea_corner", 207.5, T + 1.1, 200.7, 0F, 15F, 6000),
             new Shot("02-kettle_hearth", 244.1, T + 0.6, 202.2, -14F, 16F, 6000),
-            new Shot("03-infusion_table", 284.5, T + 1.0, 202.2, 0F, 24F, 6000),
-            new Shot("04-drinks", 325.0, T + 2.3, 199.3, 0F, 28F, 6000),
+            new Shot("03-infusion_table", 284.5, T + 1.0, 202.0, 0F, 35F, 6000),
+            new Shot("04-drinks", 325.0, T + 4.2, 200.3, 0F, 39F, 6000),
             new Shot("05-plantation", 366.5, T + 2.2, 197.5, 8F, 22F, 1800),
-            new Shot("06-teacups", 405.0, T + 1.7, 200.4, 0F, 28F, 6000),
-            new Shot("07-tea_tray", 444.5, T + 1.5, 201.9, 0F, 37F, 6000),
-            new Shot("08-tea_master", 483.6, T + 0.5, 200.9, -8F, 6F, 6000));
+            new Shot("06-teacups", 405.0, T + 3.2, 200.6, 0F, 35F, 6000),
+            new Shot("07-tea_tray", 444.5, T + 1.4, 202.2, 0F, 41F, 6000),
+            new Shot("08-tea_master", 484.9, T + 0.5, 200.2, 0F, 12F, 6000));
 
     private final MinecraftServer server;
     private int ticks;
@@ -48,6 +48,7 @@ final class GalleryScript {
         ticks++;
         mc.options.hideGui = true;
         mc.options.fov().set(50);
+        mc.options.gamma().set(1.0);
         mc.options.pauseOnLostFocus = false;
         if (ticks == 1) {
             server.execute(() -> {
@@ -148,7 +149,8 @@ final class GalleryScript {
         room(x, 14, 8, "spruce_planks", "white_terracotta", "stripped_spruce_log[axis=x]");
         fill(x, T + 5, 200, x + 14, T + 5, 208, "dark_oak_planks");
         fill(x + 2, T + 4, 201, x + 12, T + 4, 201, "air");
-        // Ventanas con luz de tarde
+        fill(x + 2, T + 4, 203, x + 12, T + 4, 203, "light[level=15]");
+        // Ventanas
         for (int w : new int[]{x + 2, x + 10}) {
             fill(w, T + 2, 208, w + 2, T + 3, 208, "glass_pane[east=true,west=true]");
         }
@@ -218,14 +220,15 @@ final class GalleryScript {
 
     private void drinks() {
         int x = 320;
-        room(x, 10, 6, "spruce_planks", "light_gray_terracotta", "stripped_spruce_log[axis=x]");
+        room(x, 10, 6, "spruce_planks", "green_terracotta", "stripped_oak_log[axis=x]");
         int n = 0;
         for (int row = 0; row < 3; row++) {
-            fill(x + 1, T, 203 + row, x + 9, T + row, 203 + row, "stripped_spruce_log[axis=x]");
+            fill(x + 1, T, 203 + row, x + 9, T + row, 203 + row, "stripped_oak_log[axis=x]");
             for (int i = 0; i < 8 && n < TeaCatalog.DRINKS.size(); i++) {
-                set(x + 1 + i + (row == 2 ? 1 : 0), T + 1 + row, 203 + row, drink(TeaCatalog.DRINKS.get(n++), "north"));
+                set(x + 1 + i, T + 1 + row, 203 + row, drink(TeaCatalog.DRINKS.get(n++), "north"));
             }
         }
+        set(x + 8, T + 3, 205, mod("kettle") + "[contents=hot]");
     }
 
     private void plantation() {
@@ -262,12 +265,17 @@ final class GalleryScript {
     private void teacups() {
         int x = 400;
         room(x, 10, 6, "spruce_planks", "white_terracotta", "stripped_spruce_log[axis=x]");
-        fill(x + 1, T, 204, x + 9, T, 204, "stripped_oak_log[axis=x]");
-        fill(x + 1, T, 205, x + 9, T + 1, 205, "stripped_oak_log[axis=x]");
+        // Seis, seis y cuatro con una planta a cada lado
+        for (int row = 0; row < 3; row++) {
+            fill(x + 1, T, 203 + row, x + 9, T + row, 203 + row, "stripped_oak_log[axis=x]");
+        }
         for (int i = 0; i < 16; i++) {
-            set(x + 1 + i % 8 + (i / 8), T + 1 + i / 8, 204 + i / 8,
+            int row = i / 6;
+            set(x + 2 + i % 6 + (row == 2 ? 1 : 0), T + 1 + row, 203 + row,
                     mod(TeacupBlock.id(TeacupBlock.COLORS.get(i))) + "[facing=north,cups=" + (4 - i % 4) + "]");
         }
+        set(x + 2, T + 3, 205, "potted_fern");
+        set(x + 7, T + 3, 205, "potted_azure_bluet");
     }
 
     private void trays() {
@@ -294,8 +302,6 @@ final class GalleryScript {
         set(x + 7, T, 203, "spruce_planks");
         set(x + 6, T + 1, 203, mod("lime_teacup") + "[cups=3,facing=north]");
         set(x + 7, T + 1, 203, drink("yerba_mate_tea", "north"));
-        set(x + 2, T + 4, 203, "spruce_planks");
-        set(x + 2, T + 3, 203, "lantern[hanging=true]");
         run("summon villager " + (x + 4.9) + " " + T + " 203.4 {NoAI:1b,Silent:1b,Rotation:[165f,5f],"
                 + "VillagerData:{profession:\"brewingteatales:tea_master\",level:3,type:\"minecraft:plains\"}}");
     }

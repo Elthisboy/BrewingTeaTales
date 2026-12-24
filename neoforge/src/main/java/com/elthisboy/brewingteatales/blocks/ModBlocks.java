@@ -10,7 +10,6 @@ import com.elthisboy.brewingteatales.content.TeaCatalog;
 import com.elthisboy.brewingteatales.items.ModItems;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
@@ -91,8 +90,8 @@ public final class ModBlocks {
         return BlockBehaviour.Properties.of().setId(blockKey(id))
                 .strength(0.35F)
                 .noOcclusion()
-                .sound(SoundType.GLASS)
-                .pushReaction(PushReaction.DESTROY);
+                .sound(com.elthisboy.brewingteatales.compat.Mc.GLASS_SOUND)
+                .pushReaction(com.elthisboy.brewingteatales.compat.Mc.PUSH_BREAKS);
     }
 
     public static void register(IEventBus modEventBus) {

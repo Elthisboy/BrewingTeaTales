@@ -19,7 +19,7 @@ import java.util.List;
  * El recipiente que devuelve sale de la propia pila: la misma bebida puede
  * estar servida en el vaso de vidrio o en la taza de ceramica.
  */
-public class DrinkableItem extends Item implements Drinkable, Consumable.OverrideConsumeSound {
+public class DrinkableItem extends Item implements Drinkable, com.elthisboy.brewingteatales.compat.SipSound {
 
     private final DrinkDef drink;
 

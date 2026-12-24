@@ -85,3 +85,7 @@ tasks.named('sourcesJar', Jar) {
     from(configurations.commonResources)
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
+
+// Lo que cambia en NeoForge entre versiones de 26.x.
+sourceSets.main.java.srcDir("src/compat/${compat_dir}/java")
+sourceSets.main.resources.srcDir("src/compat/${compat_dir}/resources")

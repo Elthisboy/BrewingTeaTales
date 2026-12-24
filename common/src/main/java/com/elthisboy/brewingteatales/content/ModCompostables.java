@@ -16,6 +16,18 @@ public final class ModCompostables {
     private ModCompostables() {
     }
 
+    /** Registra la tabla en la compostera; en el hilo principal, con los items ya registrados. */
+    public static void register() {
+        CHANCES.forEach((path, chance) -> com.elthisboy.brewingteatales.compat.Mc.addCompostable(
+                net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(
+                        com.elthisboy.brewingteatales.BrewingTeaTales.id(path)), chance));
+    }
+
+    /** Probabilidad de un item del mod, o null si no se composta. */
+    public static Float chanceOf(String path) {
+        return CHANCES.get(path);
+    }
+
     /** Path del item dentro del mod, y su chance. */
     public static final Map<String, Float> CHANCES = build();
 

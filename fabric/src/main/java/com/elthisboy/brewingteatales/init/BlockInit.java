@@ -16,7 +16,6 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 
@@ -106,8 +105,8 @@ public final class BlockInit {
         return BlockBehaviour.Properties.of().setId(blockKey(id))
                 .strength(0.35F)
                 .noOcclusion()
-                .sound(SoundType.GLASS)
-                .pushReaction(PushReaction.DESTROY);
+                .sound(com.elthisboy.brewingteatales.compat.Mc.GLASS_SOUND)
+                .pushReaction(com.elthisboy.brewingteatales.compat.Mc.PUSH_BREAKS);
     }
 
     private static <T extends Block> T register(String name, java.util.function.Function<Identifier, T> factory) {

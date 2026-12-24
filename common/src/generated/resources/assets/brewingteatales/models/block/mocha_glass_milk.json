@@ -2,7 +2,7 @@
   "parent": "brewingteatales:block/cup_milk",
   "render_type": "minecraft:translucent",
   "textures": {
-    "bag": "minecraft:item/cocoa_beans",
+    "bag": "brewingteatales:block/starter/cocoa_beans",
     "cup": "brewingteatales:block/glass_mug_block",
     "particle": "brewingteatales:block/glass_mug_block"
   }

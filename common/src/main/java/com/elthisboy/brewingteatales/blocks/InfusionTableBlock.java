@@ -52,7 +52,7 @@ import java.util.Optional;
  */
 public class InfusionTableBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<InfusionTableBlock> CODEC = simpleCodec(InfusionTableBlock::new);
+    public static final MapCodec<InfusionTableBlock> CODEC = com.elthisboy.brewingteatales.compat.Mc.blockCodec(InfusionTableBlock::new);
 
     /**
      * Lo que se puede infusionar: las bebidas calientes sin leche.
@@ -102,7 +102,7 @@ public class InfusionTableBlock extends HorizontalDirectionalBlock {
         return tea == 0 ? Optional.empty() : Brewing.byId(TEAS.get(tea - 1));
     }
 
-    @Override
+    // Sin @Override: 26.3 ya no tiene codec() en los bloques (ver compat.Mc)
     public MapCodec<? extends HorizontalDirectionalBlock> codec() {
         return CODEC;
     }
@@ -162,8 +162,8 @@ public class InfusionTableBlock extends HorizontalDirectionalBlock {
         }
         if (state.getValue(CUPS) == 0) {
             if (level.isClientSide()) {
-                player.displayClientMessage(
-                        Component.translatable("message." + BrewingTeaTales.MOD_ID + ".needs_hot_water"), true);
+                com.elthisboy.brewingteatales.compat.Mc.overlay(player, 
+                        Component.translatable("message." + BrewingTeaTales.MOD_ID + ".needs_hot_water"));
             }
             return InteractionResult.CONSUME;
         }
@@ -217,7 +217,7 @@ public class InfusionTableBlock extends HorizontalDirectionalBlock {
             return InteractionResult.SUCCESS;
         }
         if (level.isClientSide()) {
-            player.displayClientMessage(CupInfo.lines(state).get(0), true);
+            com.elthisboy.brewingteatales.compat.Mc.overlay(player, CupInfo.lines(state).get(0));
         }
         return InteractionResult.SUCCESS;
     }

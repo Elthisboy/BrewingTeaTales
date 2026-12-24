@@ -2,7 +2,7 @@
   "parent": "brewingteatales:block/cup_milk",
   "render_type": "minecraft:translucent",
   "textures": {
-    "bag": "minecraft:item/pumpkin_pie",
+    "bag": "brewingteatales:block/starter/pumpkin_pie",
     "cup": "brewingteatales:block/mug_block",
     "particle": "brewingteatales:block/mug_block"
   }

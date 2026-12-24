@@ -3,12 +3,12 @@ package com.elthisboy.brewingteatales.recipe;
 import com.elthisboy.brewingteatales.content.ModComponents;
 import com.elthisboy.brewingteatales.content.Sweetener;
 import com.elthisboy.brewingteatales.items.Drinkable;
-import net.minecraft.core.HolderLookup;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -31,8 +31,9 @@ public class SweetenRecipe extends CustomRecipe {
     /** Lo completa el loader al registrar. */
     public static RecipeSerializer<SweetenRecipe> SERIALIZER;
 
-    public SweetenRecipe(CraftingBookCategory category) {
-        super(category);
+    /** Receta sin datos: el serializador siempre devuelve la misma. */
+    public static RecipeSerializer<SweetenRecipe> createSerializer() {
+        return new RecipeSerializer<>(MapCodec.unit(SweetenRecipe::new), StreamCodec.unit(new SweetenRecipe()));
     }
 
     /** La bebida que hay en la mesa, o null si no hay exactamente una sin endulzar. */
@@ -91,7 +92,7 @@ public class SweetenRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
+    public ItemStack assemble(CraftingInput input) {
         ItemStack drink = findDrink(input);
         Sweetener sweetener = findSweetener(input);
         if (drink == null || sweetener == null) {

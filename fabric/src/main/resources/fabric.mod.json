@@ -20,9 +20,6 @@
 		"main": [
 			"com.elthisboy.brewingteatales.BrewingTeaTalesFabric"
 		],
-		"client": [
-			"com.elthisboy.brewingteatales.BrewingTeaTalesClient"
-		],
 		"jade": [
 			"com.elthisboy.brewingteatales.compat.JadePlugin"
 		],

@@ -23,7 +23,7 @@ import java.util.List;
  * apoyarse en la taza de la que salio. Al colocarlo, {@code CupBlock} lo
  * reconoce y deja el bloque ya con agua.
  */
-public class WaterCupItem extends CupBlockItem implements Drinkable, net.minecraft.world.item.component.Consumable.OverrideConsumeSound {
+public class WaterCupItem extends CupBlockItem implements Drinkable, com.elthisboy.brewingteatales.compat.SipSound {
 
     private final Cup cup;
 

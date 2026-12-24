@@ -10,7 +10,7 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Items;
 
@@ -83,7 +83,7 @@ public class SweetenCategory implements IRecipeCategory<CupRecipes.Sweetening> {
     }
 
     @Override
-    public void draw(CupRecipes.Sweetening sweetening, IRecipeSlotsView slots, GuiGraphics graphics,
+    public void draw(CupRecipes.Sweetening sweetening, IRecipeSlotsView slots, GuiGraphicsExtractor graphics,
                      double mouseX, double mouseY) {
         arrow.draw(graphics, ARROW_X, ROW);
     }

@@ -19,7 +19,7 @@ import org.jetbrains.annotations.Nullable;
  */
 public class TeaStandBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<TeaStandBlock> CODEC = simpleCodec(TeaStandBlock::new);
+    public static final MapCodec<TeaStandBlock> CODEC = com.elthisboy.brewingteatales.compat.Mc.blockCodec(TeaStandBlock::new);
 
     private static final VoxelShape SHAPE = Block.box(1.0D, 0.0D, 1.0D, 15.0D, 14.0D, 15.0D);
 
@@ -28,7 +28,7 @@ public class TeaStandBlock extends HorizontalDirectionalBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
+    // Sin @Override: 26.3 ya no tiene codec() en los bloques (ver compat.Mc)
     public MapCodec<? extends HorizontalDirectionalBlock> codec() {
         return CODEC;
     }

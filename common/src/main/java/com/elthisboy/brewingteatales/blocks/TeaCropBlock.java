@@ -75,7 +75,7 @@ public class TeaCropBlock extends CropBlock {
             return InteractionResult.SUCCESS;
         }
 
-        int count = MIN_LEAVES + level.random.nextInt(MAX_LEAVES - MIN_LEAVES + 1);
+        int count = MIN_LEAVES + level.getRandom().nextInt(MAX_LEAVES - MIN_LEAVES + 1);
         popResource(level, pos, new ItemStack(leaves.get(), count));
 
         level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F);

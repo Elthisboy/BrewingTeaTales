@@ -79,8 +79,8 @@ public final class ModRegistries {
     public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, BrewingTeaTales.MOD_ID);
 
-    public static final Supplier<CustomRecipe.Serializer<SweetenRecipe>> SWEETEN =
-            RECIPE_SERIALIZERS.register("sweeten", () -> new CustomRecipe.Serializer<>(SweetenRecipe::new));
+    public static final Supplier<RecipeSerializer<SweetenRecipe>> SWEETEN =
+            RECIPE_SERIALIZERS.register("sweeten", SweetenRecipe::createSerializer);
 
     // -------------------------------------------------------------------------
     // Aldeano
@@ -104,7 +104,8 @@ public final class ModRegistries {
                             holder -> holder.is(ModVillagers.TEA_MASTER_POI),
                             ImmutableSet.of(),
                             ImmutableSet.of(),
-                            SoundEvents.VILLAGER_WORK_FARMER));
+                            SoundEvents.VILLAGER_WORK_FARMER,
+                            ModVillagers.tradeSets()));
 
     // -------------------------------------------------------------------------
 

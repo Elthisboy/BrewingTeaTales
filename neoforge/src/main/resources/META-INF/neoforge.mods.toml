@@ -1,5 +1,5 @@
 modLoader = "javafml"
-loaderVersion = "${neoforge_loader_version_range}"
+loaderVersion = "${neoforge_loader_range}"
 license = "${license}"
 issueTrackerURL = "https://github.com/Elthisboy/BrewingTeaTales/issues"
 
@@ -9,7 +9,7 @@ version = "${version}"
 displayName = "${mod_name}"
 authors = "${mod_author}"
 description = '''${description}'''
-logoFile = "assets/brewingteatales/icon.png"
+${neoforge_icon_key} = "assets/brewingteatales/icon.png"
 displayURL = "https://modrinth.com/mod/brewingteatales"
 
 [[dependencies.${mod_id}]]

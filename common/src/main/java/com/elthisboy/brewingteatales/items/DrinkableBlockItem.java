@@ -25,7 +25,7 @@ import java.util.List;
  * A diferencia de las tazas vacias, esta si pide agacharse para colocarla:
  * tomarla es lo que uno quiere hacer casi siempre.
  */
-public class DrinkableBlockItem extends CupBlockItem implements Drinkable, Consumable.OverrideConsumeSound {
+public class DrinkableBlockItem extends CupBlockItem implements Drinkable, com.elthisboy.brewingteatales.compat.SipSound {
 
     private final DrinkDef drink;
 
@@ -44,8 +44,8 @@ public class DrinkableBlockItem extends CupBlockItem implements Drinkable, Consu
         if (context.getItemInHand().has(com.elthisboy.brewingteatales.content.ModComponents.steep)) {
             // La taza apoyada no guarda el reposo: antes que perderlo, no se apoya
             if (context.getLevel().isClientSide()) {
-                player.displayClientMessage(Component.translatable("message."
-                        + com.elthisboy.brewingteatales.BrewingTeaTales.MOD_ID + ".steeped_drink"), true);
+                com.elthisboy.brewingteatales.compat.Mc.overlay(player, Component.translatable("message."
+                        + com.elthisboy.brewingteatales.BrewingTeaTales.MOD_ID + ".steeped_drink"));
             }
             return InteractionResult.FAIL;
         }

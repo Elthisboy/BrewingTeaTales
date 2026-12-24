@@ -2,7 +2,7 @@
   "parent": "brewingteatales:block/cup_ingredient",
   "render_type": "minecraft:translucent",
   "textures": {
-    "bag": "brewingteatales:item/tapioca_pearl",
+    "bag": "brewingteatales:block/starter/tapioca_pearl",
     "cup": "brewingteatales:block/glass_mug_block",
     "particle": "brewingteatales:block/glass_mug_block"
   }

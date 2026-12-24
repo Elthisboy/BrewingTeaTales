@@ -1,7 +1,7 @@
 plugins {
     id 'java'
     id 'idea'
-    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
+    id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
     id 'net.neoforged.moddev' version "${moddevgradle_version}" apply false
 }
 
@@ -60,7 +60,8 @@ subprojects {
                 license                      : license,
                 description                  : rootProject.description,
                 neoforge_version             : neoforge_version,
-                neoforge_loader_version_range: neoforge_loader_version_range,
+                neoforge_loader_range        : neoforge_loader_range,
+                neoforge_icon_key            : neoforge_icon_key,
                 credits                      : credits,
                 java_version                 : java_version,
         ]

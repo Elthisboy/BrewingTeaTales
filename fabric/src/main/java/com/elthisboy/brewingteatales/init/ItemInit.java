@@ -187,7 +187,9 @@ public final class ItemInit {
     }
 
     private static Item.Properties props(Identifier id) {
-        return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id));
+        return com.elthisboy.brewingteatales.compat.Mc.compostable(
+                new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)),
+                com.elthisboy.brewingteatales.content.ModCompostables.chanceOf(id.getPath()));
     }
 
     private static <T extends Item> T register(String name, java.util.function.Function<Identifier, T> factory) {

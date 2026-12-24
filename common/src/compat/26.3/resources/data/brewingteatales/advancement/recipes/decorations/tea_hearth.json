@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_kettle": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:kettle"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "brewingteatales:tea_hearth"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_kettle"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "brewingteatales:tea_hearth"
+    ]
+  }
+}

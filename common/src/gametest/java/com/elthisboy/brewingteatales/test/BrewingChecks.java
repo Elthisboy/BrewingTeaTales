@@ -14,7 +14,6 @@ import com.elthisboy.brewingteatales.content.FoodDef;
 import com.elthisboy.brewingteatales.content.ModComponents;
 import com.elthisboy.brewingteatales.content.Steep;
 import com.elthisboy.brewingteatales.content.TeaCatalog;
-import com.elthisboy.brewingteatales.village.TeaTrades;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -164,19 +163,24 @@ public final class BrewingChecks {
     }
 
     private static void trades(Check check, net.minecraft.server.level.ServerLevel level) {
-        var table = TeaTrades.teaMaster();
-        List<String> sold = new ArrayList<>();
-        for (var listings : table.values()) {
-            for (var listing : listings) {
-                var offer = listing.getOffer(level, null, net.minecraft.util.RandomSource.create());
-                if (offer != null) {
-                    sold.add(BuiltInRegistries.ITEM.getKey(offer.getResult().getItem()).getPath());
-                }
-            }
+        var registry = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.VILLAGER_TRADE);
+        List<String> ids = registry.keySet().stream()
+                .filter(id -> id.getNamespace().equals(BrewingTeaTales.MOD_ID)).map(Identifier::getPath).toList();
+        check.accept("trades are data: 17 tea master + 6 wandering trader", ids.size() == 23, ids.size() + " " + ids);
+        var wandering = registry.get(net.minecraft.resources.ResourceKey.create(
+                net.minecraft.core.registries.Registries.VILLAGER_TRADE, BrewingTeaTales.id("wandering_trader/macaron")));
+        check.accept("wandering trader trade has the macaron", wandering.isPresent(), "");
+        var tag = registry.get(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.VILLAGER_TRADE,
+                Identifier.withDefaultNamespace("wandering_trader/uncommon")));
+        check.accept("wandering trader pool includes our trades",
+                tag.isPresent() && tag.get().stream().anyMatch(h -> h.unwrapKey().orElseThrow().identifier().getNamespace().equals(BrewingTeaTales.MOD_ID)), "");
+        boolean levels = true;
+        for (int lvl = 1; lvl <= 5; lvl++) {
+            levels &= level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.TRADE_SET)
+                    .get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.TRADE_SET,
+                            BrewingTeaTales.id("tea_master/level_" + lvl))).isPresent();
         }
-        List<String> want = List.of("bag_jasmine_tea", "bag_mint_tea", "bag_rooibos_tea", "bag_yerba_mate_tea", "scone");
-        List<String> missing = want.stream().filter(w -> !sold.contains(w)).toList();
-        check.accept("tea master sells the new bags and scones", missing.isEmpty(), missing.toString());
+        check.accept("tea master has a trade set per level", levels, "");
     }
 
     /** Taza -> starter -> (leche) -> agua hirviendo, como lo hace un jugador. */
@@ -212,7 +216,7 @@ public final class BrewingChecks {
             ItemStack drinkStack = stack(drink.id());
             drinkStack.getItem().finishUsingItem(drinkStack, level, player);
             for (MobEffectInstance wanted : drink.food().effects()) {
-                if (!wanted.getEffect().value().isInstantenous() && !player.hasEffect(wanted.getEffect())) {
+                if (!com.elthisboy.brewingteatales.compat.Mc.isInstant(wanted.getEffect().value()) && !player.hasEffect(wanted.getEffect())) {
                     bad.add(drink.id() + ":" + wanted.getDescriptionId());
                 }
             }

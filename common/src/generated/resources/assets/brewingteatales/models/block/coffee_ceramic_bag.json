@@ -2,7 +2,7 @@
   "parent": "brewingteatales:block/cup_ingredient",
   "render_type": "minecraft:translucent",
   "textures": {
-    "bag": "brewingteatales:item/ground_coffee",
+    "bag": "brewingteatales:block/starter/ground_coffee",
     "cup": "brewingteatales:block/mug_block",
     "particle": "brewingteatales:block/mug_block"
   }

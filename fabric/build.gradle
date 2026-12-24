@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom-remap'
+    id 'net.fabricmc.fabric-loom'
 }
 
 // Prueba en el juego, solo desarrollo: ./gradlew :fabric:runClientTest
@@ -51,15 +51,14 @@ configurations {
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
-    mappings loom.officialMojangMappings()
 
-    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    implementation "net.fabricmc:fabric-loader:${findProperty('fabric_loader_dev_version') ?: fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 
-    // Opcionales: modCompileOnly para que Loom remapee su API.
-    modCompileOnly "maven.modrinth:jade:${jade_fabric_version}+fabric"
-    modCompileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-    modCompileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
+    // Opcionales: compileOnly para que Loom remapee su API.
+    compileOnly "maven.modrinth:jade:${jade_fabric_version}+fabric"
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
 
     compileOnly project(':common')
     commonJava project(path: ':common', configuration: 'commonJava')
@@ -79,3 +78,6 @@ tasks.named('sourcesJar', Jar) {
     from(configurations.commonResources)
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
+
+// Lo que cambia en Fabric entre versiones de 26.x.
+sourceSets.main.java.srcDir("src/compat/${compat_dir}/java")

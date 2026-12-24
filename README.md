@@ -1,6 +1,6 @@
 # Brewing Tea Tales
 
-Prepare for tea time! Tes, lattes y facturas para Minecraft 1.21.11, en Fabric y
+Prepare for tea time! Tes, lattes y facturas para Minecraft 26.1 a 26.4, en Fabric y
 NeoForge desde el mismo codigo.
 
 - [Modrinth](https://modrinth.com/mod/brewingteatales)
@@ -17,7 +17,8 @@ NeoForge desde el mismo codigo.
 ## Compilar
 
 ```bash
-./gradlew build
+./gradlew build             # 26.2
+./gradlew build -Pmc=26.4   # 26.1, 26.2, 26.3 o 26.4
 ```
 
 Deja los dos jars en `fabric/build/libs/` y `neoforge/build/libs/`.

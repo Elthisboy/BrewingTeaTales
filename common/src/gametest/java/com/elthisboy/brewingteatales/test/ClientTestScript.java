@@ -7,18 +7,13 @@ import com.elthisboy.brewingteatales.content.TeaCatalog;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.client.resources.language.I18n;
+import com.elthisboy.brewingteatales.compat.Mc;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.Difficulty;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.gamerules.GameRules;
-import net.minecraft.world.flag.FeatureFlags;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
-import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
@@ -55,12 +50,12 @@ public final class ClientTestScript {
 
     public void tick(Minecraft mc) {
         if (mc.level == null || mc.player == null || mc.getSingleplayerServer() == null) {
-            if (!opened && mc.screen instanceof TitleScreen) {
+            if (!opened && Mc.screen(mc) instanceof TitleScreen) {
                 opened = true;
                 openOrCreate(mc);
             }
             if (++waiting % 100 == 0 && waiting >= 3600) {
-                check("game reaches the world", false, String.valueOf(mc.screen));
+                check("game reaches the world", false, String.valueOf(Mc.screen(mc)));
                 finish(mc);
             }
             return;
@@ -68,13 +63,13 @@ public final class ClientTestScript {
         ticks++;
         // Sin foco la ventana abre el menu de pausa y tapa las capturas.
         mc.options.pauseOnLostFocus = false;
-        if (mc.screen != null && ticks > 20 && ticks != 70) {
-            mc.setScreen(null);
+        if (Mc.screen(mc) != null && ticks > 20 && ticks != 70) {
+            Mc.closeScreen(mc);
         }
         MinecraftServer server = mc.getSingleplayerServer();
         switch (ticks) {
             case 60 -> server.execute(() -> {
-                for (String command : List.of("time set noon", "gamerule doDaylightCycle false",
+                for (String command : List.of("time set noon", "gamerule advance_time false",
                         "weather clear", "gamemode creative @a", "fill -3 99 -3 20 99 14 minecraft:grass_block",
                         "fill -3 100 -3 20 110 14 minecraft:air")) {
                     run(server, command);
@@ -113,7 +108,7 @@ public final class ClientTestScript {
             if (mc.getModelManager().getItemModel(new ItemStack(item).get(net.minecraft.core.component.DataComponents.ITEM_MODEL)) == missing) {
                 noModel.add(key.getPath());
             }
-            if (!I18n.exists(item.getDescriptionId())) {
+            if (!Mc.hasLang(item.getDescriptionId())) {
                 noName.add(key.getPath());
             }
         }
@@ -122,7 +117,7 @@ public final class ClientTestScript {
             if (!key.getNamespace().equals(BrewingTeaTales.MOD_ID)) {
                 continue;
             }
-            if (mc.getBlockRenderer().getBlockModelShaper().getBlockModel(block.defaultBlockState()) == missing) {
+            if (Mc.isMissingBlockModel(mc, block.defaultBlockState())) {
                 noModel.add("block:" + key.getPath());
             }
         }
@@ -130,14 +125,14 @@ public final class ClientTestScript {
         check("every item has an English name", noName.isEmpty(), noName.toString());
         List<String> noLore = new ArrayList<>();
         for (DrinkDef drink : TeaCatalog.DRINKS) {
-            if (!I18n.exists("tooltip." + BrewingTeaTales.MOD_ID + "." + drink.id())
-                    && !I18n.exists("item." + BrewingTeaTales.MOD_ID + "." + drink.id() + ".lore")) {
+            if (!Mc.hasLang("tooltip." + BrewingTeaTales.MOD_ID + "." + drink.id())
+                    && !Mc.hasLang("item." + BrewingTeaTales.MOD_ID + "." + drink.id() + ".lore")) {
                 noLore.add(drink.id());
             }
         }
         BrewingTeaTales.LOGGER.info("[brewing-test] drinks without lore key (informational): {}", noLore);
         for (FoodDef pastry : TeaCatalog.PASTRIES) {
-            if (!I18n.exists("item." + BrewingTeaTales.MOD_ID + "." + pastry.id())) {
+            if (!Mc.hasLang("item." + BrewingTeaTales.MOD_ID + "." + pastry.id())) {
                 check("pastry name " + pastry.id(), false, "missing");
             }
         }
@@ -148,11 +143,7 @@ public final class ClientTestScript {
             mc.createWorldOpenFlows().openWorld(WORLD, () -> { });
             return;
         }
-        GameRules rules = new GameRules(FeatureFlags.DEFAULT_FLAGS);
-        rules.set(GameRules.ADVANCE_TIME, false, null);
-        rules.set(GameRules.SPAWN_MOBS, false, null);
-        LevelSettings settings = new LevelSettings(WORLD, GameType.CREATIVE, false, Difficulty.PEACEFUL, true,
-                rules, WorldDataConfiguration.DEFAULT);
+        LevelSettings settings = Mc.levelSettings(WORLD);
         mc.createWorldOpenFlows().createFreshLevel(WORLD, settings, new WorldOptions(0L, false, false),
                 registries -> registries.lookupOrThrow(Registries.WORLD_PRESET)
                         .getOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),
@@ -165,7 +156,7 @@ public final class ClientTestScript {
     }
 
     private void shot(Minecraft mc, String name) {
-        Screenshot.grab(mc.gameDirectory, "brewingteatales_" + prefix + name + ".png", mc.getMainRenderTarget(), 1, msg -> { });
+        Screenshot.grab(mc.gameDirectory, "brewingteatales_" + prefix + name + ".png", Mc.mainRenderTarget(mc), 1, msg -> { });
     }
 
     private void finish(Minecraft mc) {

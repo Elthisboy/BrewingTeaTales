@@ -40,7 +40,7 @@ public final class Cups {
                 continue;
             }
             if (!player.getInventory().add(stack)) {
-                player.drop(stack, false);
+                com.elthisboy.brewingteatales.compat.Mc.drop(player, stack);
             }
         }
 

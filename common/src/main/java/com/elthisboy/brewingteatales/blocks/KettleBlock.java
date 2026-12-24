@@ -51,7 +51,7 @@ import java.util.Map;
  */
 public class KettleBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<KettleBlock> CODEC = simpleCodec(KettleBlock::new);
+    public static final MapCodec<KettleBlock> CODEC = com.elthisboy.brewingteatales.compat.Mc.blockCodec(KettleBlock::new);
 
     public static final EnumProperty<KettleContents> CONTENTS = EnumProperty.create("contents", KettleContents.class);
 
@@ -91,7 +91,7 @@ public class KettleBlock extends HorizontalDirectionalBlock {
                 .setValue(SERVINGS, MAX_SERVINGS));
     }
 
-    @Override
+    // Sin @Override: 26.3 ya no tiene codec() en los bloques (ver compat.Mc)
     public MapCodec<? extends HorizontalDirectionalBlock> codec() {
         return CODEC;
     }

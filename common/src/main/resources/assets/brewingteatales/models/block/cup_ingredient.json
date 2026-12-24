@@ -5,7 +5,7 @@
   "textures": {
     "cup": "brewingteatales:block/mug_block",
     "particle": "brewingteatales:block/mug_block",
-    "bag": "brewingteatales:item/tapioca_pearl"
+    "bag": "brewingteatales:block/starter/tapioca_pearl"
   },
   "elements": [
     {

@@ -111,7 +111,7 @@ public final class Drinking {
             return empty;
         }
         if (!player.getInventory().add(empty)) {
-            player.drop(empty, false);
+            com.elthisboy.brewingteatales.compat.Mc.drop(player, empty);
         }
         return result;
     }

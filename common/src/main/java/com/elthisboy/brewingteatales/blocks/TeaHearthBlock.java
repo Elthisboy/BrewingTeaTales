@@ -33,7 +33,7 @@ import org.jetbrains.annotations.Nullable;
  */
 public class TeaHearthBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<TeaHearthBlock> CODEC = simpleCodec(TeaHearthBlock::new);
+    public static final MapCodec<TeaHearthBlock> CODEC = com.elthisboy.brewingteatales.compat.Mc.blockCodec(TeaHearthBlock::new);
 
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
@@ -51,7 +51,7 @@ public class TeaHearthBlock extends HorizontalDirectionalBlock {
         return state.getValue(LIT) ? LIGHT : 0;
     }
 
-    @Override
+    // Sin @Override: 26.3 ya no tiene codec() en los bloques (ver compat.Mc)
     public MapCodec<? extends HorizontalDirectionalBlock> codec() {
         return CODEC;
     }

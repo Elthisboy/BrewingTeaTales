@@ -181,7 +181,9 @@ public final class ModItems {
     }
 
     private static Item.Properties props(Identifier id) {
-        return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id));
+        return com.elthisboy.brewingteatales.compat.Mc.compostable(
+                new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)),
+                com.elthisboy.brewingteatales.content.ModCompostables.chanceOf(id.getPath()));
     }
 
     public static void register(IEventBus modEventBus) {

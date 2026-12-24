@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_kettle_water": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:kettle_water"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "brewingteatales:kettle_hot_from_smoking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_kettle_water"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "brewingteatales:kettle_hot_from_smoking"
+    ]
+  }
+}

@@ -3,11 +3,6 @@ package com.elthisboy.brewingteatales.loot;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.storage.loot.LootPool;
-import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 import java.util.Set;
 
@@ -34,10 +29,6 @@ public final class VillageLoot {
 
     /** Una de cada tres casas, con dos a cuatro semillas. */
     public static LootPool.Builder pool(ItemLike seed) {
-        return LootPool.lootPool()
-                .setRolls(ConstantValue.exactly(1.0F))
-                .when(LootItemRandomChanceCondition.randomChance(0.35F))
-                .add(LootItem.lootTableItem(seed)
-                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 4.0F))));
+        return com.elthisboy.brewingteatales.compat.Mc.seedPool(seed, 0.35F);
     }
 }

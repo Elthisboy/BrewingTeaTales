@@ -6,10 +6,7 @@ import com.elthisboy.brewingteatales.content.Sweetener;
 import com.elthisboy.brewingteatales.recipe.SweetenRecipe;
 import com.elthisboy.brewingteatales.sound.ModSounds;
 import com.elthisboy.brewingteatales.village.ModVillagers;
-import com.elthisboy.brewingteatales.village.TeaTrades;
 import com.google.common.collect.ImmutableSet;
-import net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper;
-import net.fabricmc.fabric.api.object.builder.v1.world.poi.PointOfInterestHelper;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -17,9 +14,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
-import net.minecraft.world.item.crafting.CustomRecipe;
-
-import java.util.List;
 
 /**
  * Todo lo que no son bloques ni items: sonidos, data components, el serializer
@@ -76,7 +70,7 @@ public final class RegistryInit {
         SweetenRecipe.SERIALIZER = Registry.register(
                 BuiltInRegistries.RECIPE_SERIALIZER,
                 BrewingTeaTales.id("sweeten"),
-                new CustomRecipe.Serializer<>(SweetenRecipe::new));
+                SweetenRecipe.createSerializer());
     }
 
     // -------------------------------------------------------------------------
@@ -84,7 +78,7 @@ public final class RegistryInit {
     // -------------------------------------------------------------------------
 
     static {
-        PointOfInterestHelper.register(
+        com.elthisboy.brewingteatales.compat.FabricCompat.registerPoi(
                 ModVillagers.TEA_MASTER_POI.identifier(), 1, 1, BlockInit.TEA_STAND);
 
         ModVillagers.teaMaster = Registry.register(
@@ -96,19 +90,8 @@ public final class RegistryInit {
                         holder -> holder.is(ModVillagers.TEA_MASTER_POI),
                         ImmutableSet.of(),
                         ImmutableSet.of(),
-                        SoundEvents.VILLAGER_WORK_FARMER));
-    }
-
-    /** Los trueques se cargan aparte porque piden que los items ya existan. */
-    public static void registerTrades() {
-        TeaTrades.teaMaster().forEach((level, listings) ->
-                TradeOfferHelper.registerVillagerOffers(ModVillagers.TEA_MASTER_PROFESSION, level,
-                        factories -> factories.addAll(List.of(listings))));
-
-        // Nivel 1: lo que el wandering trader trae siempre que puede
-        TradeOfferHelper.registerWanderingTraderOffers(builder ->
-                builder.addOffersToPool(TradeOfferHelper.WanderingTraderOffersBuilder.SELL_SPECIAL_ITEMS_POOL,
-                        TeaTrades.wanderingTrader().toArray(new net.minecraft.world.entity.npc.villager.VillagerTrades.ItemListing[0])));
+                        SoundEvents.VILLAGER_WORK_FARMER,
+                        ModVillagers.tradeSets()));
     }
 
     /** Fuerza la carga de la clase, y con ella el registro. */

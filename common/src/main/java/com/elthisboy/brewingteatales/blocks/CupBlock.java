@@ -50,9 +50,7 @@ import java.util.Optional;
  */
 public class CupBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<CupBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance
-            .group(propertiesCodec(), Cup.CODEC.fieldOf("cup").forGetter(block -> block.cup))
-            .apply(instance, CupBlock::new));
+    public static final MapCodec<CupBlock> CODEC = com.elthisboy.brewingteatales.compat.Mc.unusedCodec();
 
     /**
      * La caja de la taza, ajustada al dibujo: el cuerpo mas el asa del lado que
@@ -110,7 +108,7 @@ public class CupBlock extends HorizontalDirectionalBlock {
         return cup;
     }
 
-    @Override
+    // Sin @Override: 26.3 ya no tiene codec() en los bloques (ver compat.Mc)
     public MapCodec<? extends HorizontalDirectionalBlock> codec() {
         return CODEC;
     }
@@ -169,8 +167,7 @@ public class CupBlock extends HorizontalDirectionalBlock {
      */
     private static InteractionResult refuse(Level level, Player player) {
         if (level.isClientSide()) {
-            player.displayClientMessage(
-                    Component.translatable("message." + BrewingTeaTales.MOD_ID + ".cold_only"), true);
+            com.elthisboy.brewingteatales.compat.Mc.overlay(player, Component.translatable("message." + BrewingTeaTales.MOD_ID + ".cold_only"));
         }
         return InteractionResult.CONSUME;
     }

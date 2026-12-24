@@ -50,9 +50,7 @@ import org.jetbrains.annotations.Nullable;
  */
 public class DrinkCupBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<DrinkCupBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance
-            .group(propertiesCodec(), Codec.STRING.fieldOf("drink").forGetter(block -> block.drink.id()))
-            .apply(instance, (properties, id) -> new DrinkCupBlock(properties, TeaCatalog.byId(id))));
+    public static final MapCodec<DrinkCupBlock> CODEC = com.elthisboy.brewingteatales.compat.Mc.unusedCodec();
 
     /** En que recipiente esta servida. */
     public static final EnumProperty<Cup> CUP = EnumProperty.create("cup", Cup.class);
@@ -96,7 +94,7 @@ public class DrinkCupBlock extends HorizontalDirectionalBlock {
         return drink;
     }
 
-    @Override
+    // Sin @Override: 26.3 ya no tiene codec() en los bloques (ver compat.Mc)
     public MapCodec<? extends HorizontalDirectionalBlock> codec() {
         return CODEC;
     }
@@ -196,7 +194,7 @@ public class DrinkCupBlock extends HorizontalDirectionalBlock {
             } else {
                 stack.consume(1, player);
             }
-            level.playSound(null, pos, SoundEvents.HONEY_BLOCK_PLACE, SoundSource.BLOCKS, 0.7F, 1.3F);
+            level.playSound(null, pos, com.elthisboy.brewingteatales.compat.Mc.honeyPlace(), SoundSource.BLOCKS, 0.7F, 1.3F);
         }
         return InteractionResult.SUCCESS;
     }
@@ -223,8 +221,7 @@ public class DrinkCupBlock extends HorizontalDirectionalBlock {
         if (Brewing.needsMilk(drink) && !state.getValue(MILK)) {
             // Le falta la leche. Sin avisar, el jugador cree que esta roto.
             if (level.isClientSide()) {
-                player.displayClientMessage(
-                        Component.translatable("message." + BrewingTeaTales.MOD_ID + ".needs_milk"), true);
+                com.elthisboy.brewingteatales.compat.Mc.overlay(player, Component.translatable("message." + BrewingTeaTales.MOD_ID + ".needs_milk"));
             }
             return InteractionResult.CONSUME;
         }
@@ -246,7 +243,7 @@ public class DrinkCupBlock extends HorizontalDirectionalBlock {
             kettle.setCount(0);
             ItemStack empty = new ItemStack(Brewing.emptyKettle());
             if (!player.getInventory().add(empty)) {
-                player.drop(empty, false);
+                com.elthisboy.brewingteatales.compat.Mc.drop(player, empty);
             }
         } else {
             kettle.setDamageValue(kettle.getDamageValue() + 1);

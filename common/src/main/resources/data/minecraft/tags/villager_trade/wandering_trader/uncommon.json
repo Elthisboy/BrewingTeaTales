@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "brewingteatales:wandering_trader/tea_seed",
+    "brewingteatales:wandering_trader/coffee_beans",
+    "brewingteatales:wandering_trader/bag_jasmine_tea",
+    "brewingteatales:wandering_trader/bag_puerh_tea",
+    "brewingteatales:wandering_trader/macaron",
+    "brewingteatales:wandering_trader/ground_coffee"
+  ]
+}

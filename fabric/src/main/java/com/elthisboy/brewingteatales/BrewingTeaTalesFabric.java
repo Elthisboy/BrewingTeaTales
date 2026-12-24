@@ -28,7 +28,7 @@ public class BrewingTeaTalesFabric implements ModInitializer {
 
     private void registerCompostables() {
         ModCompostables.CHANCES.forEach((path, chance) -> {
-            Item item = BuiltInRegistries.ITEM.get(BrewingTeaTales.id(path));
+            Item item = BuiltInRegistries.ITEM.getValue(BrewingTeaTales.id(path));
             CompostingChanceRegistry.INSTANCE.add(item, chance);
         });
     }
@@ -36,7 +36,7 @@ public class BrewingTeaTalesFabric implements ModInitializer {
     /** Semillas de te en los cofres de las casas de aldea. */
     private void registerVillageLoot() {
         LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
-            if (source.isBuiltin() && VillageLoot.TARGETS.contains(key.location())) {
+            if (source.isBuiltin() && VillageLoot.TARGETS.contains(key.identifier())) {
                 tableBuilder.withPool(VillageLoot.pool(ItemInit.TEA_SEED));
             }
         });

@@ -8,7 +8,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.level.Level;
 
 import java.util.List;
@@ -19,7 +19,7 @@ import java.util.List;
  * El recipiente que devuelve sale de la propia pila: la misma bebida puede
  * estar servida en el vaso de vidrio o en la taza de ceramica.
  */
-public class DrinkableItem extends Item implements Drinkable {
+public class DrinkableItem extends Item implements Drinkable, Consumable.OverrideConsumeSound {
 
     private final DrinkDef drink;
 
@@ -38,12 +38,7 @@ public class DrinkableItem extends Item implements Drinkable {
     }
 
     @Override
-    public UseAnim getUseAnimation(ItemStack stack) {
-        return UseAnim.DRINK;
-    }
-
-    @Override
-    public SoundEvent getEatingSound() {
+    public SoundEvent getConsumeSound(ItemStack stack) {
         return Drinking.sipSound();
     }
 
@@ -53,7 +48,9 @@ public class DrinkableItem extends Item implements Drinkable {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, TooltipContext context,
+                                net.minecraft.world.item.component.TooltipDisplay display,
+                                java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
         Drinking.appendTooltip(drink, stack, context, tooltip);
     }
 }

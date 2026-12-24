@@ -1,5 +1,6 @@
 {
   "parent": "brewingteatales:block/cup_filled",
+  "render_type": "minecraft:translucent",
   "textures": {
     "cup": "brewingteatales:block/yerba_mate_tea_ceramic",
     "particle": "brewingteatales:block/yerba_mate_tea_ceramic"

@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "minecraft:brick"
-    },
-    "C": {
-      "tag": "minecraft:coals"
-    },
-    "I": {
-      "item": "minecraft:iron_ingot"
-    }
+    "B": "minecraft:brick",
+    "C": "#minecraft:coals",
+    "I": "minecraft:iron_ingot"
   },
   "pattern": [
     "BIB",

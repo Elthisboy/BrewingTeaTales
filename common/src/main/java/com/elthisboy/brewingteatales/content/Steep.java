@@ -7,8 +7,10 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Cuanto se dejo reposar un te en la mesa de infusion.
@@ -57,18 +59,15 @@ public enum Steep implements StringRepresentable {
 
     /** Marca una bebida recien servida y le ajusta los efectos. */
     public ItemStack applyTo(ItemStack drink) {
-        FoodProperties food = drink.get(DataComponents.FOOD);
-        if (food == null) {
+        if (!drink.has(DataComponents.FOOD)) {
             return drink;
         }
-        // Con el Builder y no con new PossibleEffect: ver Sweetener
-        FoodProperties.Builder effects = new FoodProperties.Builder();
-        for (FoodProperties.PossibleEffect possible : food.effects()) {
-            effects.effect(stretch(possible.effect()), possible.probability());
+        List<MobEffectInstance> effects = new ArrayList<>();
+        for (MobEffectInstance effect : Meals.effectsOf(drink)) {
+            effects.add(stretch(effect));
         }
         drink.set(ModComponents.steep, this);
-        drink.set(DataComponents.FOOD, new FoodProperties(food.nutrition(), food.saturation(), food.canAlwaysEat(),
-                food.eatSeconds(), food.usingConvertsTo(), effects.build().effects()));
+        Meals.setEffects(drink, effects);
         return drink;
     }
 }

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "brewingteatales:bag_black_tea"
-    },
-    {
-      "item": "minecraft:gray_dye"
-    }
+    "brewingteatales:bag_black_tea",
+    "minecraft:gray_dye"
   ],
   "result": {
     "count": 1,

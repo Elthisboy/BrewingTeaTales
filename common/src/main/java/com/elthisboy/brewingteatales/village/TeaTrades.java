@@ -7,7 +7,7 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.world.entity.npc.villager.VillagerTrades;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -31,7 +31,7 @@ public final class TeaTrades {
 
     /** Un item del mod, buscado por su path. */
     private static Item item(String path) {
-        return BuiltInRegistries.ITEM.get(BrewingTeaTales.id(path));
+        return BuiltInRegistries.ITEM.getValue(BrewingTeaTales.id(path));
     }
 
     /** Las cinco tandas del tea master, una por nivel de oficio. */
@@ -106,7 +106,7 @@ public final class TeaTrades {
             implements VillagerTrades.ItemListing {
 
         @Override
-        public MerchantOffer getOffer(Entity trader, RandomSource random) {
+        public MerchantOffer getOffer(net.minecraft.server.level.ServerLevel level, Entity trader, RandomSource random) {
             return new MerchantOffer(new ItemCost(wanted, count),
                     new ItemStack(Items.EMERALD, emeralds), maxUses, xp, 0.05F);
         }
@@ -116,7 +116,7 @@ public final class TeaTrades {
             implements VillagerTrades.ItemListing {
 
         @Override
-        public MerchantOffer getOffer(Entity trader, RandomSource random) {
+        public MerchantOffer getOffer(net.minecraft.server.level.ServerLevel level, Entity trader, RandomSource random) {
             return new MerchantOffer(new ItemCost(Items.EMERALD, emeralds),
                     new ItemStack(offered, count), maxUses, xp, 0.05F);
         }

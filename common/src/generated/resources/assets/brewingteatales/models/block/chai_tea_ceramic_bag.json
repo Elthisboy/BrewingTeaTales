@@ -1,5 +1,6 @@
 {
   "parent": "brewingteatales:block/cup_bag",
+  "render_type": "minecraft:translucent",
   "textures": {
     "bag": "brewingteatales:item/bag_chai_tea",
     "cup": "brewingteatales:block/mug_block",

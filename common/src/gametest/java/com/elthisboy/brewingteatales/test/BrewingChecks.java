@@ -18,7 +18,7 @@ import com.elthisboy.brewingteatales.village.TeaTrades;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,7 +26,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -50,18 +49,18 @@ public final class BrewingChecks {
     }
 
     private static Item item(String path) {
-        return BuiltInRegistries.ITEM.get(BrewingTeaTales.id(path));
+        return BuiltInRegistries.ITEM.getValue(BrewingTeaTales.id(path));
     }
 
     private static Block block(String path) {
-        return BuiltInRegistries.BLOCK.get(BrewingTeaTales.id(path));
+        return BuiltInRegistries.BLOCK.getValue(BrewingTeaTales.id(path));
     }
 
     private static ItemStack stack(String path) {
         return new ItemStack(item(path));
     }
 
-    private static net.minecraft.world.ItemInteractionResult use(ServerLevel level, ServerPlayer player, BlockPos pos, ItemStack stack) {
+    private static net.minecraft.world.InteractionResult use(ServerLevel level, ServerPlayer player, BlockPos pos, ItemStack stack) {
         player.setItemInHand(InteractionHand.MAIN_HAND, stack);
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
         return level.getBlockState(pos).useItemOn(stack, level, player, InteractionHand.MAIN_HAND, hit);
@@ -75,7 +74,7 @@ public final class BrewingChecks {
         registry(check);
         starters(check);
         recipes(server, check);
-        trades(check);
+        trades(check, server.overworld());
         for (DrinkDef drink : TeaCatalog.DRINKS) {
             brew(level, player, drink, check);
         }
@@ -156,20 +155,20 @@ public final class BrewingChecks {
             }
         }
         for (String id : ids) {
-            ResourceLocation key = BrewingTeaTales.id(id);
-            if (server.getRecipeManager().byKey(key).isEmpty()) {
+            Identifier key = BrewingTeaTales.id(id);
+            if (server.getRecipeManager().byKey(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, key)).isEmpty()) {
                 missing.add(id);
             }
         }
         check.accept("crafting recipes exist (bags, ground coffee, pastries)", missing.isEmpty(), missing.toString());
     }
 
-    private static void trades(Check check) {
+    private static void trades(Check check, net.minecraft.server.level.ServerLevel level) {
         var table = TeaTrades.teaMaster();
         List<String> sold = new ArrayList<>();
         for (var listings : table.values()) {
             for (var listing : listings) {
-                var offer = listing.getOffer(null, net.minecraft.util.RandomSource.create());
+                var offer = listing.getOffer(level, null, net.minecraft.util.RandomSource.create());
                 if (offer != null) {
                     sold.add(BuiltInRegistries.ITEM.getKey(offer.getResult().getItem()).getPath());
                 }
@@ -212,9 +211,7 @@ public final class BrewingChecks {
             player.removeAllEffects();
             ItemStack drinkStack = stack(drink.id());
             drinkStack.getItem().finishUsingItem(drinkStack, level, player);
-            FoodProperties food = drink.food();
-            for (FoodProperties.PossibleEffect possible : food.effects()) {
-                MobEffectInstance wanted = possible.effect();
+            for (MobEffectInstance wanted : drink.food().effects()) {
                 if (!wanted.getEffect().value().isInstantenous() && !player.hasEffect(wanted.getEffect())) {
                     bad.add(drink.id() + ":" + wanted.getDescriptionId());
                 }
@@ -343,7 +340,7 @@ public final class BrewingChecks {
         List<Integer> signals = new ArrayList<>();
         ItemStack last = ItemStack.EMPTY;
         for (Steep steep : Steep.values()) {
-            signals.add(now.get().getAnalogOutputSignal(level, at));
+            signals.add(now.get().getAnalogOutputSignal(level, at, Direction.NORTH));
             player.getInventory().clearContent();
             use(level, player, at, stack("mug"));
             for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
@@ -380,8 +377,8 @@ public final class BrewingChecks {
 
     /** Cuanto dura el primer efecto de esta bebida. */
     private static int durationOf(ItemStack drink) {
-        var food = drink.get(net.minecraft.core.component.DataComponents.FOOD);
-        return food == null || food.effects().isEmpty() ? 0 : food.effects().get(0).effect().getDuration();
+        var effects = com.elthisboy.brewingteatales.content.Meals.effectsOf(drink);
+        return effects.isEmpty() ? 0 : effects.get(0).getDuration();
     }
 
     private static void pastries(ServerLevel level, ServerPlayer player, Check check) {

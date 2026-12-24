@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "brewingteatales:bag_empty"
-    },
-    {
-      "item": "brewingteatales:tea_leaves"
-    }
+    "brewingteatales:bag_empty",
+    "brewingteatales:tea_leaves"
   ],
   "result": {
     "count": 1,

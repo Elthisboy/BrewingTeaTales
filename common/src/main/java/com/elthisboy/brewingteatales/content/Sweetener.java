@@ -55,46 +55,24 @@ public enum Sweetener implements StringRepresentable {
         return this != NONE;
     }
 
-    /** La comida que resulta de agregarle esto a una bebida. */
-    public FoodProperties apply(FoodProperties base) {
-        return switch (this) {
-            case NONE -> base;
-            case HONEY -> new FoodProperties(
-                    base.nutrition() + 2,
-                    base.saturation() + 1.2F,
-                    base.canAlwaysEat(),
-                    base.eatSeconds(),
-                    base.usingConvertsTo(),
-                    base.effects());
-            case SUGAR -> new FoodProperties(
-                    base.nutrition(),
-                    base.saturation(),
-                    base.canAlwaysEat(),
-                    base.eatSeconds(),
-                    base.usingConvertsTo(),
-                    concentrate(base.effects()));
-        };
-    }
-
-    /**
-     * Un nivel mas, la mitad de tiempo.
-     *
-     * La lista se arma con el Builder y no con {@code new PossibleEffect(...)}
-     * a proposito: NeoForge parchea ese record para que el efecto llegue por un
-     * Supplier, asi que el constructor no tiene la misma firma que en vanilla y
-     * el modulo common no compilaria contra los dos. El Builder si es igual.
-     */
-    private static List<FoodProperties.PossibleEffect> concentrate(List<FoodProperties.PossibleEffect> effects) {
-        FoodProperties.Builder builder = new FoodProperties.Builder();
-        for (FoodProperties.PossibleEffect possible : effects) {
-            MobEffectInstance effect = possible.effect();
-            builder.effect(
-                    new MobEffectInstance(
-                            effect.getEffect(),
-                            Math.max(1, effect.getDuration() / 2),
-                            effect.getAmplifier() + 1),
-                    possible.probability());
+    /** Aplica este endulzante a una pila de bebida: nutricion (miel) o efectos (azucar). */
+    public void applyTo(net.minecraft.world.item.ItemStack stack) {
+        FoodProperties base = stack.get(net.minecraft.core.component.DataComponents.FOOD);
+        if (base == null || this == NONE) {
+            return;
         }
-        return builder.build().effects();
+        switch (this) {
+            case HONEY -> stack.set(net.minecraft.core.component.DataComponents.FOOD,
+                    new FoodProperties(base.nutrition() + 2, base.saturation() + 1.2F, base.canAlwaysEat()));
+            case SUGAR -> {
+                List<MobEffectInstance> boosted = new java.util.ArrayList<>();
+                for (MobEffectInstance effect : Meals.effectsOf(stack)) {
+                    boosted.add(new MobEffectInstance(effect.getEffect(),
+                            Math.max(1, effect.getDuration() / 2), effect.getAmplifier() + 1));
+                }
+                Meals.setEffects(stack, boosted);
+            }
+            default -> { }
+        }
     }
 }

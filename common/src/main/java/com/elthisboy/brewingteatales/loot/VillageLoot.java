@@ -1,6 +1,6 @@
 package com.elthisboy.brewingteatales.loot;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -25,12 +25,12 @@ public final class VillageLoot {
     }
 
     /** Las casas de aldea donde puede aparecer. */
-    public static final Set<ResourceLocation> TARGETS = Set.of(
-            ResourceLocation.withDefaultNamespace("chests/village/village_plains_house"),
-            ResourceLocation.withDefaultNamespace("chests/village/village_savanna_house"),
-            ResourceLocation.withDefaultNamespace("chests/village/village_taiga_house"),
-            ResourceLocation.withDefaultNamespace("chests/village/village_snowy_house"),
-            ResourceLocation.withDefaultNamespace("chests/village/village_desert_house"));
+    public static final Set<Identifier> TARGETS = Set.of(
+            Identifier.withDefaultNamespace("chests/village/village_plains_house"),
+            Identifier.withDefaultNamespace("chests/village/village_savanna_house"),
+            Identifier.withDefaultNamespace("chests/village/village_taiga_house"),
+            Identifier.withDefaultNamespace("chests/village/village_snowy_house"),
+            Identifier.withDefaultNamespace("chests/village/village_desert_house"));
 
     /** Una de cada tres casas, con dos a cuatro semillas. */
     public static LootPool.Builder pool(ItemLike seed) {

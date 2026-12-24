@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "item": "brewingteatales:mug"
-    },
-    "S": {
-      "item": "minecraft:white_wool"
-    },
-    "W": {
-      "tag": "minecraft:planks"
-    }
+    "C": "brewingteatales:mug",
+    "S": "minecraft:white_wool",
+    "W": "#minecraft:planks"
   },
   "pattern": [
     " C ",

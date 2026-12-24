@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "brewingteatales:bag_tea"
-    },
-    {
-      "item": "brewingteatales:matcha_powder"
-    }
+    "brewingteatales:bag_tea",
+    "brewingteatales:matcha_powder"
   ],
   "result": {
     "count": 1,

@@ -1,6 +1,5 @@
 package com.elthisboy.brewingteatales.content;
 
-import net.minecraft.world.food.FoodProperties;
 
 /**
  * Una bebida del mod. Es la unica descripcion que existe de cada te o latte:
@@ -20,7 +19,7 @@ public record DrinkDef(
         String name,
         String nameEs,
         Cup cup,
-        FoodProperties food,
+        Meal food,
         boolean hasBag,
         boolean placeable
 ) {

@@ -10,7 +10,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -25,7 +25,7 @@ import java.util.List;
  * A diferencia de las tazas vacias, esta si pide agacharse para colocarla:
  * tomarla es lo que uno quiere hacer casi siempre.
  */
-public class DrinkableBlockItem extends CupBlockItem implements Drinkable {
+public class DrinkableBlockItem extends CupBlockItem implements Drinkable, Consumable.OverrideConsumeSound {
 
     private final DrinkDef drink;
 
@@ -62,12 +62,7 @@ public class DrinkableBlockItem extends CupBlockItem implements Drinkable {
     }
 
     @Override
-    public UseAnim getUseAnimation(ItemStack stack) {
-        return UseAnim.DRINK;
-    }
-
-    @Override
-    public SoundEvent getEatingSound() {
+    public SoundEvent getConsumeSound(ItemStack stack) {
         return Drinking.sipSound();
     }
 
@@ -77,7 +72,9 @@ public class DrinkableBlockItem extends CupBlockItem implements Drinkable {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, TooltipContext context,
+                                net.minecraft.world.item.component.TooltipDisplay display,
+                                java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
         Drinking.appendTooltip(drink, stack, context, tooltip);
     }
 }

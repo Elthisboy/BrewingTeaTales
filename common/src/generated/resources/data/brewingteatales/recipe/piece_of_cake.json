@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:cake"
-    }
+    "minecraft:cake"
   ],
   "result": {
     "count": 6,

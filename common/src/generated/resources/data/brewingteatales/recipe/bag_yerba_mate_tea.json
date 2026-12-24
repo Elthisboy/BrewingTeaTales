@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "brewingteatales:bag_tea"
-    },
-    {
-      "item": "minecraft:lime_dye"
-    }
+    "brewingteatales:bag_tea",
+    "minecraft:lime_dye"
   ],
   "result": {
     "count": 1,

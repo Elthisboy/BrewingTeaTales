@@ -1,27 +1,5 @@
 plugins {
-    id 'multiloader-loader'
-    id 'fabric-loom'
-}
-
-dependencies {
-    minecraft "com.mojang:minecraft:${minecraft_version}"
-    // Mojang mappings + nombres de parametro de Parchment. Es lo que permite
-    // que este modulo lea las mismas clases que common y neoforge.
-    mappings loom.layered {
-        officialMojangMappings()
-        parchment("org.parchmentmc.data:parchment-${parchment_minecraft}:${parchment_version}@zip")
-    }
-    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
-
-    // Compatibilidad. Va con modCompileOnly y no con compileOnly: son jars de
-    // mod publicados contra intermediary, asi que loom tiene que remapearlos a
-    // mojmap antes de que este modulo los pueda leer.
-    modCompileOnly "maven.modrinth:jade:${jade_version}+fabric"
-
-    // JEI lo pone multiloader-common: es el mismo artefacto para los tres
-    // modulos. Ojo con `jei-*-fabric-api`, que no hace falta y ademas arrastra
-    // la API mapeada a intermediary (`class_2561` en vez de `Component`).
+    id 'net.fabricmc.fabric-loom-remap'
 }
 
 // Prueba en el juego, solo desarrollo: ./gradlew :fabric:runClientTest
@@ -42,10 +20,6 @@ loom {
             sourceSet sourceSets.gametest
         }
     }
-    def aw = project(':common').file("src/main/resources/${mod_id}.accesswidener")
-    if (aw.exists()) {
-        accessWidenerPath.set(aw)
-    }
     runs {
         clientTest {
             client()
@@ -55,27 +29,53 @@ loom {
         }
         client {
             client()
-            setConfigName('Fabric Client')
-            ideConfigGenerated(true)
-            runDir('runs/client')
+            ideConfigGenerated true
+            runDir 'run'
         }
         server {
             server()
-            setConfigName('Fabric Server')
-            ideConfigGenerated(true)
-            runDir('runs/server')
+            ideConfigGenerated true
+            runDir 'run-server'
         }
     }
 }
 
-// El datagen corre desde Fabric pero escribe en common, para que los dos
-// loaders consuman exactamente los mismos datos generados.
-//   ./gradlew :fabric:runDatagen
-fabricApi {
-    configureDataGeneration {
-        outputDirectory = project(':common').file('src/generated/resources')
-        // Ese directorio ya entra al jar via la configuracion commonResources,
-        // asi que loom no debe agregarlo tambien como recursos de este modulo.
-        addToResources = false
+configurations {
+    commonJava {
+        canBeResolved = true
     }
+    commonResources {
+        canBeResolved = true
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+    // Opcionales: modCompileOnly para que Loom remapee su API.
+    modCompileOnly "maven.modrinth:jade:${jade_fabric_version}+fabric"
+    modCompileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    modCompileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
+
+    compileOnly project(':common')
+    commonJava project(path: ':common', configuration: 'commonJava')
+    commonResources project(path: ':common', configuration: 'commonResources')
+}
+
+tasks.named('compileJava', JavaCompile) {
+    source(configurations.commonJava)
+}
+
+tasks.named('processResources', ProcessResources) {
+    from configurations.commonResources
+}
+
+tasks.named('sourcesJar', Jar) {
+    from(configurations.commonJava)
+    from(configurations.commonResources)
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }

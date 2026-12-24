@@ -2,7 +2,7 @@ package com.elthisboy.brewingteatales.content;
 
 import com.elthisboy.brewingteatales.BrewingTeaTales;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -53,7 +53,7 @@ public final class Brewing {
      * de una bebida sin bolsita.
      */
     public static Optional<DrinkDef> fromStarter(ItemStack stack) {
-        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        Identifier id = BuiltInRegistries.ITEM.getKey(stack.getItem());
 
         // Primero las que no salen de bolsita: su ingrediente puede ser de
         // vanilla, asi que se compara el id entero.
@@ -114,7 +114,7 @@ public final class Brewing {
         if (starter == null) {
             return item(drink.bagId());
         }
-        return BuiltInRegistries.ITEM.get(ResourceLocation.parse(starter.itemId()));
+        return BuiltInRegistries.ITEM.getValue(Identifier.parse(starter.itemId()));
     }
 
     /** El item de una bebida ya preparada. */
@@ -167,6 +167,6 @@ public final class Brewing {
     }
 
     private static Item item(String path) {
-        return BuiltInRegistries.ITEM.get(BrewingTeaTales.id(path));
+        return BuiltInRegistries.ITEM.getValue(BrewingTeaTales.id(path));
     }
 }

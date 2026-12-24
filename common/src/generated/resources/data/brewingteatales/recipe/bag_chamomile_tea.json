@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "brewingteatales:bag_tea"
-    },
-    {
-      "item": "minecraft:oxeye_daisy"
-    }
+    "brewingteatales:bag_tea",
+    "minecraft:oxeye_daisy"
   ],
   "result": {
     "count": 1,

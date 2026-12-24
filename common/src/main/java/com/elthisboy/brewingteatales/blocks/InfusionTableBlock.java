@@ -19,7 +19,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
@@ -129,19 +128,19 @@ public class InfusionTableBlock extends HorizontalDirectionalBlock {
     // -------------------------------------------------------------------------
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
         if (stack.getItem() instanceof KettleFilledItem && stack.isDamageableItem()) {
             // Con el te ya puesto no se agrega agua: lo aguaria
             if (state.getValue(TEA) != 0 || state.getValue(CUPS) == MAX_CUPS) {
-                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+                return InteractionResult.TRY_WITH_EMPTY_HAND;
             }
             if (!level.isClientSide()) {
                 level.setBlockAndUpdate(pos, state.setValue(CUPS, state.getValue(CUPS) + 1));
                 DrinkCupBlock.spendServing(stack, player);
                 level.playSound(null, pos, Drinking.pourSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
             }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+            return InteractionResult.SUCCESS;
         }
 
         if (state.getValue(TEA) == 0) {
@@ -152,21 +151,21 @@ public class InfusionTableBlock extends HorizontalDirectionalBlock {
                 return serve(stack, cup, state, level, pos, player, hand);
             }
         }
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
     /** El saquito: pone a correr el tiempo. */
-    private ItemInteractionResult addTea(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player) {
+    private InteractionResult addTea(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player) {
         int tea = Brewing.fromStarter(stack).map(drink -> TEAS.indexOf(drink.id()) + 1).orElse(0);
         if (tea == 0) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         if (state.getValue(CUPS) == 0) {
             if (level.isClientSide()) {
                 player.displayClientMessage(
                         Component.translatable("message." + BrewingTeaTales.MOD_ID + ".needs_hot_water"), true);
             }
-            return ItemInteractionResult.CONSUME;
+            return InteractionResult.CONSUME;
         }
         if (level instanceof ServerLevel server) {
             // Si quedo un aviso de la infusion anterior, esta no lo hereda
@@ -176,15 +175,15 @@ public class InfusionTableBlock extends HorizontalDirectionalBlock {
             stack.consume(1, player);
             level.playSound(null, pos, Drinking.pourSound(), SoundSource.BLOCKS, 0.7F, 1.4F);
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
     /** Llena una taza vacia. Con la ultima, la tetera queda limpia. */
-    private ItemInteractionResult serve(ItemStack mug, Cup cup, BlockState state, Level level, BlockPos pos,
+    private InteractionResult serve(ItemStack mug, Cup cup, BlockState state, Level level, BlockPos pos,
                                         Player player, InteractionHand hand) {
         Optional<DrinkDef> tea = teaIn(state);
         if (tea.isEmpty()) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         if (!level.isClientSide()) {
             ItemStack drink = state.getValue(STEEP).applyTo(Drinking.serve(tea.get(), cup));
@@ -193,7 +192,7 @@ public class InfusionTableBlock extends HorizontalDirectionalBlock {
             level.setBlockAndUpdate(pos, left > 0 ? state.setValue(CUPS, left) : emptied(state));
             level.playSound(null, pos, Drinking.pourSound(), SoundSource.BLOCKS, 1.0F, 1.1F);
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
     private static BlockState emptied(BlockState state) {
@@ -215,12 +214,12 @@ public class InfusionTableBlock extends HorizontalDirectionalBlock {
                 level.setBlockAndUpdate(pos, emptied(state));
                 level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.7F, 1.4F);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide());
+            return InteractionResult.SUCCESS;
         }
         if (level.isClientSide()) {
             player.displayClientMessage(CupInfo.lines(state).get(0), true);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
     // -------------------------------------------------------------------------
@@ -248,7 +247,7 @@ public class InfusionTableBlock extends HorizontalDirectionalBlock {
 
     /** Cero sin te; despues 5, 10 y 15 segun cuanto reposo. */
     @Override
-    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction side) {
         return state.getValue(TEA) == 0 ? 0 : state.getValue(STEEP).signal();
     }
 

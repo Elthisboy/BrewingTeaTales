@@ -13,11 +13,11 @@ import net.fabricmc.fabric.api.object.builder.v1.world.poi.PointOfInterestHelper
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.entity.npc.VillagerProfession;
-import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
+import net.minecraft.world.entity.npc.villager.VillagerProfession;
+import net.minecraft.world.item.crafting.CustomRecipe;
 
 import java.util.List;
 
@@ -43,7 +43,7 @@ public final class RegistryInit {
     }
 
     private static SoundEvent registerSound(String name) {
-        ResourceLocation id = BrewingTeaTales.id(name);
+        Identifier id = BrewingTeaTales.id(name);
         return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
     }
 
@@ -76,7 +76,7 @@ public final class RegistryInit {
         SweetenRecipe.SERIALIZER = Registry.register(
                 BuiltInRegistries.RECIPE_SERIALIZER,
                 BrewingTeaTales.id("sweeten"),
-                new SimpleCraftingRecipeSerializer<>(SweetenRecipe::new));
+                new CustomRecipe.Serializer<>(SweetenRecipe::new));
     }
 
     // -------------------------------------------------------------------------
@@ -85,13 +85,13 @@ public final class RegistryInit {
 
     static {
         PointOfInterestHelper.register(
-                ModVillagers.TEA_MASTER_POI.location(), 1, 1, BlockInit.TEA_STAND);
+                ModVillagers.TEA_MASTER_POI.identifier(), 1, 1, BlockInit.TEA_STAND);
 
         ModVillagers.teaMaster = Registry.register(
                 BuiltInRegistries.VILLAGER_PROFESSION,
-                ModVillagers.TEA_MASTER_PROFESSION.location(),
+                ModVillagers.TEA_MASTER_PROFESSION.identifier(),
                 new VillagerProfession(
-                        ModVillagers.TEA_MASTER,
+                        net.minecraft.network.chat.Component.translatable("entity.minecraft.villager." + ModVillagers.TEA_MASTER),
                         holder -> holder.is(ModVillagers.TEA_MASTER_POI),
                         holder -> holder.is(ModVillagers.TEA_MASTER_POI),
                         ImmutableSet.of(),
@@ -102,12 +102,13 @@ public final class RegistryInit {
     /** Los trueques se cargan aparte porque piden que los items ya existan. */
     public static void registerTrades() {
         TeaTrades.teaMaster().forEach((level, listings) ->
-                TradeOfferHelper.registerVillagerOffers(ModVillagers.teaMaster, level,
+                TradeOfferHelper.registerVillagerOffers(ModVillagers.TEA_MASTER_PROFESSION, level,
                         factories -> factories.addAll(List.of(listings))));
 
         // Nivel 1: lo que el wandering trader trae siempre que puede
-        TradeOfferHelper.registerWanderingTraderOffers(1,
-                factories -> factories.addAll(TeaTrades.wanderingTrader()));
+        TradeOfferHelper.registerWanderingTraderOffers(builder ->
+                builder.addOffersToPool(TradeOfferHelper.WanderingTraderOffersBuilder.SELL_SPECIAL_ITEMS_POOL,
+                        TeaTrades.wanderingTrader().toArray(new net.minecraft.world.entity.npc.villager.VillagerTrades.ItemListing[0])));
     }
 
     /** Fuerza la carga de la clase, y con ella el registro. */

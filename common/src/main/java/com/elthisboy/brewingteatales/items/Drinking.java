@@ -45,19 +45,18 @@ public final class Drinking {
     public static ItemStack serve(DrinkDef drink, Cup cup) {
         ItemStack stack = new ItemStack(Brewing.drinkItem(drink));
         if (cup != drink.cup()) {
-            stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(1));
+            stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(List.of(), List.of(true), List.of(), List.of()));
         }
         return stack;
     }
 
     /** Aplica un endulzante a una bebida ya servida. */
     public static ItemStack sweeten(ItemStack drink, Sweetener sweetener) {
-        FoodProperties food = drink.get(net.minecraft.core.component.DataComponents.FOOD);
-        if (!sweetener.isSome() || food == null) {
+        if (!sweetener.isSome() || !drink.has(net.minecraft.core.component.DataComponents.FOOD)) {
             return drink;
         }
         drink.set(ModComponents.sweetener, sweetener);
-        drink.set(net.minecraft.core.component.DataComponents.FOOD, sweetener.apply(food));
+        sweetener.applyTo(drink);
         return drink;
     }
 
@@ -103,7 +102,7 @@ public final class Drinking {
      * @param result lo que devolvio {@code super.finishUsingItem}
      */
     public static ItemStack returnContainer(ItemStack result, Level level, LivingEntity user, Item container) {
-        if (level.isClientSide || !(user instanceof Player player) || player.getAbilities().instabuild) {
+        if (level.isClientSide() || !(user instanceof Player player) || player.getAbilities().instabuild) {
             return result;
         }
 
@@ -142,22 +141,18 @@ public final class Drinking {
      * catalogo, asi que un te endulzado muestra los valores ya cambiados.
      */
     public static void appendTooltip(DrinkDef drink, ItemStack stack, Item.TooltipContext context,
-                                     List<Component> tooltip) {
-        tooltip.add(Component.translatable(loreKey(drink))
+                                     java.util.function.Consumer<Component> tooltip) {
+        tooltip.accept(Component.translatable(loreKey(drink))
                 .withStyle(net.minecraft.ChatFormatting.DARK_GRAY, net.minecraft.ChatFormatting.ITALIC));
 
-        FoodProperties food = stack.get(DataComponents.FOOD);
-        if (food == null || food.effects().isEmpty()) {
+        List<net.minecraft.world.effect.MobEffectInstance> effects = com.elthisboy.brewingteatales.content.Meals.effectsOf(stack);
+        if (effects.isEmpty()) {
             return;
         }
 
-        List<net.minecraft.world.effect.MobEffectInstance> effects = new ArrayList<>();
-        for (FoodProperties.PossibleEffect possible : food.effects()) {
-            effects.add(possible.effect());
-        }
 
-        tooltip.add(Component.empty());
-        PotionContents.addPotionTooltip(effects, tooltip::add, 1.0F, context.tickRate());
+        tooltip.accept(Component.empty());
+        PotionContents.addPotionTooltip(effects, tooltip, 1.0F, context.tickRate());
     }
 
     /** Clave de traduccion de la linea de sabor de una bebida. */
@@ -167,7 +162,7 @@ public final class Drinking {
 
     /** El sorbo propio del mod, o el de vanilla si el loader todavia no registro. */
     public static SoundEvent sipSound() {
-        return ModSounds.sip != null ? ModSounds.sip : SoundEvents.GENERIC_DRINK;
+        return ModSounds.sip != null ? ModSounds.sip : SoundEvents.GENERIC_DRINK.value();
     }
 
     /** El sonido de servir, o el de llenar una botella si todavia no registro. */

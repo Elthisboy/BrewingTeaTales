@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "brewingteatales:bag_tea"
-    },
-    {
-      "item": "minecraft:lily_of_the_valley"
-    }
+    "brewingteatales:bag_tea",
+    "minecraft:lily_of_the_valley"
   ],
   "result": {
     "count": 1,

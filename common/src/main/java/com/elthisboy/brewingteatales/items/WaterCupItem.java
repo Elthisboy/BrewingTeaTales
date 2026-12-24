@@ -10,7 +10,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -24,7 +23,7 @@ import java.util.List;
  * apoyarse en la taza de la que salio. Al colocarlo, {@code CupBlock} lo
  * reconoce y deja el bloque ya con agua.
  */
-public class WaterCupItem extends CupBlockItem implements Drinkable {
+public class WaterCupItem extends CupBlockItem implements Drinkable, net.minecraft.world.item.component.Consumable.OverrideConsumeSound {
 
     private final Cup cup;
 
@@ -58,17 +57,14 @@ public class WaterCupItem extends CupBlockItem implements Drinkable {
     }
 
     @Override
-    public UseAnim getUseAnimation(ItemStack stack) {
-        return UseAnim.DRINK;
-    }
-
-    @Override
-    public SoundEvent getEatingSound() {
+    public SoundEvent getConsumeSound(ItemStack stack) {
         return Drinking.sipSound();
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, TooltipContext context,
+                                net.minecraft.world.item.component.TooltipDisplay display,
+                                java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
         Drinking.appendTooltip(TeaCatalog.WATER_DRINK, stack, context, tooltip);
     }
 }

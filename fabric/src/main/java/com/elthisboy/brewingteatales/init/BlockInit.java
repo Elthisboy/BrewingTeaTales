@@ -1,5 +1,8 @@
 package com.elthisboy.brewingteatales.init;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.Identifier;
 import com.elthisboy.brewingteatales.BrewingTeaTales;
 import com.elthisboy.brewingteatales.blocks.CupBlock;
 import com.elthisboy.brewingteatales.blocks.DrinkCupBlock;
@@ -33,41 +36,41 @@ public final class BlockInit {
     private static final Map<String, Block> DRINK_BLOCKS = new LinkedHashMap<>();
 
     public static final Block TEA_CROP = register("tea_crop",
-            new TeaCropBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT),
+            id -> new TeaCropBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).setId(blockKey(id)),
                     () -> ItemInit.TEA_SEED, () -> ItemInit.TEA_LEAVES));
 
     /** El cafeto: sus granos son la semilla y la cosecha a la vez. */
     public static final Block COFFEE_CROP = register("coffee_crop",
-            new TeaCropBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT),
+            id -> new TeaCropBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).setId(blockKey(id)),
                     () -> ItemInit.COFFEE_BEANS, () -> ItemInit.COFFEE_BEANS));
 
-    public static final Block MUG_BLOCK = register("mug_block", new CupBlock(cupProperties(), Cup.CERAMIC));
+    public static final Block MUG_BLOCK = register("mug_block", id -> new CupBlock(cupProperties(id), Cup.CERAMIC));
 
-    public static final Block GLASS_MUG_BLOCK = register("glass_mug_block", new CupBlock(cupProperties(), Cup.GLASS));
+    public static final Block GLASS_MUG_BLOCK = register("glass_mug_block", id -> new CupBlock(cupProperties(id), Cup.GLASS));
 
     /** El vaso alto: donde empieza y termina el cafe helado. */
-    public static final Block TALL_GLASS_BLOCK = register("tall_glass_block", new CupBlock(cupProperties(), Cup.TALL_GLASS));
+    public static final Block TALL_GLASS_BLOCK = register("tall_glass_block", id -> new CupBlock(cupProperties(id), Cup.TALL_GLASS));
 
     /** El camino tematico para preparar te: varias tazas de una sola infusion. */
     public static final Block KETTLE = register("kettle",
-            new KettleBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON).noOcclusion()));
+            id -> new KettleBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON).setId(blockKey(id)).noOcclusion()));
 
     /** El lugar de trabajo del aldeano tea master. */
     public static final Block TEA_STAND = register("tea_stand",
-            new TeaStandBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion()));
+            id -> new TeaStandBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).setId(blockKey(id)).noOcclusion()));
 
     /** Donde el te reposa: ver InfusionTableBlock. */
     public static final Block INFUSION_TABLE = register("infusion_table",
-            new com.elthisboy.brewingteatales.blocks.InfusionTableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion()));
+            id -> new com.elthisboy.brewingteatales.blocks.InfusionTableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).setId(blockKey(id)).noOcclusion()));
 
     /** El fogon: hierve la tetera que tenga encima. */
     public static final Block TEA_HEARTH = register("tea_hearth",
-            new com.elthisboy.brewingteatales.blocks.TeaHearthBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).noOcclusion().lightLevel(com.elthisboy.brewingteatales.blocks.TeaHearthBlock::light)));
+            id -> new com.elthisboy.brewingteatales.blocks.TeaHearthBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).setId(blockKey(id)).noOcclusion().lightLevel(com.elthisboy.brewingteatales.blocks.TeaHearthBlock::light)));
 
     static {
         for (DrinkDef drink : TeaCatalog.DRINKS) {
             if (drink.placeable()) {
-                DRINK_BLOCKS.put(drink.id(), register(drink.blockId(), new DrinkCupBlock(cupProperties(), drink)));
+                DRINK_BLOCKS.put(drink.id(), register(drink.blockId(), id -> new DrinkCupBlock(cupProperties(id), drink)));
             }
         }
     }
@@ -95,16 +98,21 @@ public final class BlockInit {
         return List.copyOf(ALL);
     }
 
-    private static BlockBehaviour.Properties cupProperties() {
-        return BlockBehaviour.Properties.of()
+    private static ResourceKey<Block> blockKey(Identifier id) {
+        return ResourceKey.create(Registries.BLOCK, id);
+    }
+
+    private static BlockBehaviour.Properties cupProperties(Identifier id) {
+        return BlockBehaviour.Properties.of().setId(blockKey(id))
                 .strength(0.35F)
                 .noOcclusion()
                 .sound(SoundType.GLASS)
                 .pushReaction(PushReaction.DESTROY);
     }
 
-    private static <T extends Block> T register(String name, T block) {
-        T registered = Registry.register(BuiltInRegistries.BLOCK, BrewingTeaTales.id(name), block);
+    private static <T extends Block> T register(String name, java.util.function.Function<Identifier, T> factory) {
+        Identifier id = BrewingTeaTales.id(name);
+        T registered = Registry.register(BuiltInRegistries.BLOCK, id, factory.apply(id));
         ALL.add(registered);
         return registered;
     }

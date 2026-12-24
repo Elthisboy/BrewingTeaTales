@@ -71,7 +71,7 @@ public class TeaCropBlock extends CropBlock {
             // Todavia verde: que siga el flujo normal (bonemeal, colocar, etc.)
             return InteractionResult.PASS;
         }
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             return InteractionResult.SUCCESS;
         }
 

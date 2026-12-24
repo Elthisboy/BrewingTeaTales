@@ -44,7 +44,7 @@ public class BrewingTeaTalesNeoForge {
 
     private static void registerCompostables() {
         ModCompostables.CHANCES.forEach((path, chance) -> {
-            Item item = BuiltInRegistries.ITEM.get(BrewingTeaTales.id(path));
+            Item item = BuiltInRegistries.ITEM.getValue(BrewingTeaTales.id(path));
             ComposterBlock.COMPOSTABLES.put(item, chance.floatValue());
         });
     }
@@ -54,7 +54,7 @@ public class BrewingTeaTalesNeoForge {
             return;
         }
         TeaTrades.teaMaster().forEach((level, listings) ->
-                event.getTrades().get(level.intValue()).addAll(List.of(listings)));
+                event.getTrades().get(level).addAll(List.of(listings)));
     }
 
     private static void wandererTrades(WandererTradesEvent event) {

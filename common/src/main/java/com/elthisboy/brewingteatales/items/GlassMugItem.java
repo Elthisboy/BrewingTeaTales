@@ -1,11 +1,11 @@
 package com.elthisboy.brewingteatales.items;
 
+import net.minecraft.world.InteractionResult;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -44,27 +44,27 @@ public class GlassMugItem extends CupBlockItem {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         HitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
 
         if (hit.getType() != HitResult.Type.BLOCK) {
-            return InteractionResultHolder.pass(stack);
+            return InteractionResult.PASS;
         }
 
         BlockPos pos = ((BlockHitResult) hit).getBlockPos();
         if (!level.mayInteract(player, pos)) {
-            return InteractionResultHolder.pass(stack);
+            return InteractionResult.PASS;
         }
 
         BlockState state = level.getBlockState(pos);
         boolean fromCauldron = state.is(Blocks.WATER_CAULDRON);
 
         if (!fromCauldron && !level.getFluidState(pos).is(FluidTags.WATER)) {
-            return InteractionResultHolder.pass(stack);
+            return InteractionResult.PASS;
         }
 
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             if (fromCauldron) {
                 LayeredCauldronBlock.lowerFillLevel(state, level, pos);
             }
@@ -74,8 +74,7 @@ public class GlassMugItem extends CupBlockItem {
         }
 
         // Maneja pilas de mas de uno: consume una y busca lugar para la llena
-        return InteractionResultHolder.sidedSuccess(
-                ItemUtils.createFilledResult(stack, player, new ItemStack(filled.get())),
-                level.isClientSide());
+        player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(filled.get())));
+        return InteractionResult.SUCCESS;
     }
 }

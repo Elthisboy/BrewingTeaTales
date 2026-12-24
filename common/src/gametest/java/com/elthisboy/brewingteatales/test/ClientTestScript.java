@@ -14,7 +14,8 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
@@ -103,13 +104,13 @@ public final class ClientTestScript {
     private void clientChecks(Minecraft mc) {
         List<String> noModel = new ArrayList<>();
         List<String> noName = new ArrayList<>();
-        var missing = mc.getModelManager().getMissingModel();
+        var missing = mc.getModelManager().getItemModel(BrewingTeaTales.id("__no_such_model__"));
         for (Item item : BuiltInRegistries.ITEM) {
             var key = BuiltInRegistries.ITEM.getKey(item);
             if (!key.getNamespace().equals(BrewingTeaTales.MOD_ID)) {
                 continue;
             }
-            if (mc.getItemRenderer().getItemModelShaper().getItemModel(new ItemStack(item)) == missing) {
+            if (mc.getModelManager().getItemModel(new ItemStack(item).get(net.minecraft.core.component.DataComponents.ITEM_MODEL)) == missing) {
                 noModel.add(key.getPath());
             }
             if (!I18n.exists(item.getDescriptionId())) {
@@ -147,14 +148,14 @@ public final class ClientTestScript {
             mc.createWorldOpenFlows().openWorld(WORLD, () -> { });
             return;
         }
-        GameRules rules = new GameRules();
-        rules.getRule(GameRules.RULE_DAYLIGHT).set(false, null);
-        rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, null);
+        GameRules rules = new GameRules(FeatureFlags.DEFAULT_FLAGS);
+        rules.set(GameRules.ADVANCE_TIME, false, null);
+        rules.set(GameRules.SPAWN_MOBS, false, null);
         LevelSettings settings = new LevelSettings(WORLD, GameType.CREATIVE, false, Difficulty.PEACEFUL, true,
                 rules, WorldDataConfiguration.DEFAULT);
         mc.createWorldOpenFlows().createFreshLevel(WORLD, settings, new WorldOptions(0L, false, false),
-                registries -> registries.registryOrThrow(Registries.WORLD_PRESET)
-                        .getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),
+                registries -> registries.lookupOrThrow(Registries.WORLD_PRESET)
+                        .getOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),
                 new TitleScreen());
     }
 
@@ -164,7 +165,7 @@ public final class ClientTestScript {
     }
 
     private void shot(Minecraft mc, String name) {
-        Screenshot.grab(mc.gameDirectory, "brewingteatales_" + prefix + name + ".png", mc.getMainRenderTarget(), msg -> { });
+        Screenshot.grab(mc.gameDirectory, "brewingteatales_" + prefix + name + ".png", mc.getMainRenderTarget(), 1, msg -> { });
     }
 
     private void finish(Minecraft mc) {

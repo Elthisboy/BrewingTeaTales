@@ -1,6 +1,6 @@
 # Brewing Tea Tales
 
-Prepare for tea time! Tes, lattes y facturas para Minecraft 1.21.1, en Fabric y
+Prepare for tea time! Tes, lattes y facturas para Minecraft 1.21.11, en Fabric y
 NeoForge desde el mismo codigo.
 
 - [Modrinth](https://modrinth.com/mod/brewingteatales)
@@ -27,11 +27,13 @@ Deja los dos jars en `fabric/build/libs/` y `neoforge/build/libs/`.
 ```bash
 ./gradlew :fabric:runClient    # probar en Fabric
 ./gradlew :neoforge:runClient  # probar en NeoForge
-./gradlew :fabric:runDatagen   # regenerar recetas, tags, lang y modelos
 ```
 
 La estructura del repo y como agregar contenido estan en
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+En esta rama no hay datagen: los recursos de `common/src/generated` se editan a
+mano o se traen de `release/1.21.x`.
 
 ## Licencia
 

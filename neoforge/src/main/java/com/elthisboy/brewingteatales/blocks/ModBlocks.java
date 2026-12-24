@@ -1,5 +1,8 @@
 package com.elthisboy.brewingteatales.blocks;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.Identifier;
 import com.elthisboy.brewingteatales.BrewingTeaTales;
 import com.elthisboy.brewingteatales.content.Cup;
 import com.elthisboy.brewingteatales.content.DrinkDef;
@@ -26,39 +29,39 @@ public final class ModBlocks {
             DeferredRegister.createBlocks(BrewingTeaTales.MOD_ID);
 
     public static final DeferredBlock<Block> TEA_CROP = BLOCKS.register("tea_crop",
-            () -> new TeaCropBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT),
+            id -> new TeaCropBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).setId(blockKey(id)),
                     () -> ModItems.TEA_SEED.get(), () -> ModItems.TEA_LEAVES.get()));
 
     /** El cafeto: sus granos son la semilla y la cosecha a la vez. */
     public static final DeferredBlock<Block> COFFEE_CROP = BLOCKS.register("coffee_crop",
-            () -> new TeaCropBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT),
+            id -> new TeaCropBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).setId(blockKey(id)),
                     () -> ModItems.COFFEE_BEANS.get(), () -> ModItems.COFFEE_BEANS.get()));
 
     public static final DeferredBlock<Block> MUG_BLOCK = BLOCKS.register("mug_block",
-            () -> new CupBlock(cupProperties(), Cup.CERAMIC));
+            id -> new CupBlock(cupProperties(id), Cup.CERAMIC));
 
     public static final DeferredBlock<Block> GLASS_MUG_BLOCK = BLOCKS.register("glass_mug_block",
-            () -> new CupBlock(cupProperties(), Cup.GLASS));
+            id -> new CupBlock(cupProperties(id), Cup.GLASS));
 
     /** El vaso alto: donde empieza y termina el cafe helado. */
     public static final DeferredBlock<Block> TALL_GLASS_BLOCK = BLOCKS.register("tall_glass_block",
-            () -> new CupBlock(cupProperties(), Cup.TALL_GLASS));
+            id -> new CupBlock(cupProperties(id), Cup.TALL_GLASS));
 
     /** El camino tematico para preparar te: varias tazas de una sola infusion. */
     public static final DeferredBlock<Block> KETTLE = BLOCKS.register("kettle",
-            () -> new KettleBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON).noOcclusion()));
+            id -> new KettleBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON).setId(blockKey(id)).noOcclusion()));
 
     /** El lugar de trabajo del aldeano tea master. */
     public static final DeferredBlock<Block> TEA_STAND = BLOCKS.register("tea_stand",
-            () -> new TeaStandBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion()));
+            id -> new TeaStandBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).setId(blockKey(id)).noOcclusion()));
 
     /** Donde el te reposa: ver InfusionTableBlock. */
     public static final DeferredBlock<Block> INFUSION_TABLE = BLOCKS.register("infusion_table",
-            () -> new com.elthisboy.brewingteatales.blocks.InfusionTableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion()));
+            id -> new com.elthisboy.brewingteatales.blocks.InfusionTableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).setId(blockKey(id)).noOcclusion()));
 
     /** El fogon: hierve la tetera que tenga encima. */
     public static final DeferredBlock<Block> TEA_HEARTH = BLOCKS.register("tea_hearth",
-            () -> new com.elthisboy.brewingteatales.blocks.TeaHearthBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).noOcclusion().lightLevel(com.elthisboy.brewingteatales.blocks.TeaHearthBlock::light)));
+            id -> new com.elthisboy.brewingteatales.blocks.TeaHearthBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).setId(blockKey(id)).noOcclusion().lightLevel(com.elthisboy.brewingteatales.blocks.TeaHearthBlock::light)));
 
     /** Un bloque decorativo por cada bebida que se pueda apoyar. */
     private static final Map<String, DeferredBlock<Block>> DRINK_BLOCKS = new LinkedHashMap<>();
@@ -67,7 +70,7 @@ public final class ModBlocks {
         for (DrinkDef drink : TeaCatalog.DRINKS) {
             if (drink.placeable()) {
                 DRINK_BLOCKS.put(drink.id(), BLOCKS.register(drink.blockId(),
-                        () -> new DrinkCupBlock(cupProperties(), drink)));
+                        id -> new DrinkCupBlock(cupProperties(id), drink)));
             }
         }
     }
@@ -80,8 +83,12 @@ public final class ModBlocks {
         return block;
     }
 
-    private static BlockBehaviour.Properties cupProperties() {
-        return BlockBehaviour.Properties.of()
+    private static ResourceKey<Block> blockKey(Identifier id) {
+        return ResourceKey.create(Registries.BLOCK, id);
+    }
+
+    private static BlockBehaviour.Properties cupProperties(Identifier id) {
+        return BlockBehaviour.Properties.of().setId(blockKey(id))
                 .strength(0.35F)
                 .noOcclusion()
                 .sound(SoundType.GLASS)

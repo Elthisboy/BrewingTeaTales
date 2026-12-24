@@ -1,5 +1,6 @@
 package com.elthisboy.brewingteatales.items;
 
+import net.minecraft.world.InteractionResult;
 import com.elthisboy.brewingteatales.BrewingTeaTales;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -8,7 +9,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -50,33 +50,35 @@ public class KettleItem extends CupBlockItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("item." + BrewingTeaTales.MOD_ID + ".kettle.lore")
+    public void appendHoverText(ItemStack stack, TooltipContext context,
+                                net.minecraft.world.item.component.TooltipDisplay display,
+                                java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
+        tooltip.accept(Component.translatable("item." + BrewingTeaTales.MOD_ID + ".kettle.lore")
                 .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         HitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
 
         if (hit.getType() != HitResult.Type.BLOCK) {
-            return InteractionResultHolder.pass(stack);
+            return InteractionResult.PASS;
         }
 
         BlockPos pos = ((BlockHitResult) hit).getBlockPos();
         if (!level.mayInteract(player, pos)) {
-            return InteractionResultHolder.pass(stack);
+            return InteractionResult.PASS;
         }
 
         BlockState state = level.getBlockState(pos);
         boolean fromCauldron = state.is(Blocks.WATER_CAULDRON);
 
         if (!fromCauldron && !level.getFluidState(pos).is(FluidTags.WATER)) {
-            return InteractionResultHolder.pass(stack);
+            return InteractionResult.PASS;
         }
 
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             if (fromCauldron) {
                 LayeredCauldronBlock.lowerFillLevel(state, level, pos);
             }
@@ -85,8 +87,7 @@ public class KettleItem extends CupBlockItem {
             player.awardStat(Stats.ITEM_USED.get(this));
         }
 
-        return InteractionResultHolder.sidedSuccess(
-                ItemUtils.createFilledResult(stack, player, new ItemStack(filled.get())),
-                level.isClientSide());
+        player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(filled.get())));
+        return InteractionResult.SUCCESS;
     }
 }

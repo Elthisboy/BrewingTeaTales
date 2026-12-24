@@ -1,5 +1,6 @@
 {
   "parent": "brewingteatales:block/cup_empty",
+  "render_type": "minecraft:translucent",
   "textures": {
     "cup": "brewingteatales:block/mug_block",
     "particle": "brewingteatales:block/mug_block"

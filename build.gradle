@@ -1,6 +1,91 @@
 plugins {
-    // https://fabricmc.net/develop/
-    id 'fabric-loom' version '1.9.2' apply false
-    // https://projects.neoforged.net/neoforged/moddevgradle
-    id 'net.neoforged.moddev' version '2.0.78' apply false
+    id 'java'
+    id 'idea'
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
+    id 'net.neoforged.moddev' version "${moddevgradle_version}" apply false
+}
+
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'idea'
+
+    base {
+        archivesName = "${archives_base_name}-${project.name}-${minecraft_version}"
+    }
+
+    java {
+        toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
+        withSourcesJar()
+    }
+
+    repositories {
+        mavenCentral()
+        maven {
+            name = 'BlameJared (JEI)'
+            url = 'https://maven.blamejared.com/'
+            content {
+                includeGroup 'mezz.jei'
+                includeGroupAndSubgroups 'net.mezzdev'
+            }
+        }
+        exclusiveContent {
+            forRepository {
+                maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' }
+            }
+            filter { includeGroup 'maven.modrinth' }
+        }
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = java_version as int
+        options.compilerArgs << '-Xmaxerrs' << '1000'
+    }
+
+    tasks.withType(ProcessResources).configureEach {
+        filteringCharset = 'UTF-8'
+        // Dos raices de recursos (hecho a mano y datagen): gana la primera.
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+        exclude('.cache/**')
+
+        def props = [
+                version                      : rootProject.version,
+                group                        : rootProject.group,
+                minecraft_version            : minecraft_version,
+                minecraft_version_range      : minecraft_version_range,
+                fabric_loader_version        : fabric_loader_version,
+                mod_name                     : mod_name,
+                mod_author                   : mod_author,
+                mod_id                       : mod_id,
+                license                      : license,
+                description                  : rootProject.description,
+                neoforge_version             : neoforge_version,
+                neoforge_loader_version_range: neoforge_loader_version_range,
+                credits                      : credits,
+                java_version                 : java_version,
+        ]
+        inputs.properties props
+        filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/neoforge.mods.toml', '*.mixins.json']) {
+            expand props
+        }
+    }
+
+    jar {
+        from(rootProject.file('LICENSE')) {
+            rename { "${it}_${mod_name}" }
+        }
+        manifest {
+            attributes([
+                    'Specification-Title'   : mod_name,
+                    'Specification-Version' : rootProject.version,
+                    'Implementation-Title'  : mod_name,
+                    'Implementation-Version': rootProject.version,
+            ])
+        }
+    }
+}
+
+allprojects {
+    version = rootProject.property('version')
+    group = rootProject.property('group')
 }

@@ -63,13 +63,15 @@ public class KettleFilledItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, TooltipContext context,
+                                net.minecraft.world.item.component.TooltipDisplay display,
+                                java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
         if (countsServings) {
-            tooltip.add(Component.translatable("item." + BrewingTeaTales.MOD_ID + ".kettle.servings",
+            tooltip.accept(Component.translatable("item." + BrewingTeaTales.MOD_ID + ".kettle.servings",
                             servingsLeft(stack), stack.getMaxDamage())
                     .withStyle(ChatFormatting.GRAY));
         }
-        tooltip.add(Component.translatable("item." + BrewingTeaTales.MOD_ID + "." + loreKey + ".lore")
+        tooltip.accept(Component.translatable("item." + BrewingTeaTales.MOD_ID + "." + loreKey + ".lore")
                 .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
     }
 }

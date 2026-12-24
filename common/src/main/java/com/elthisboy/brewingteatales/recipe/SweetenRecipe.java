@@ -98,20 +98,14 @@ public class SweetenRecipe extends CustomRecipe {
             return ItemStack.EMPTY;
         }
 
-        FoodProperties food = drink.get(DataComponents.FOOD);
-        if (food == null) {
+        if (!drink.has(DataComponents.FOOD)) {
             return ItemStack.EMPTY;
         }
 
         ItemStack result = drink.copyWithCount(1);
         result.set(ModComponents.sweetener, sweetener);
-        result.set(DataComponents.FOOD, sweetener.apply(food));
+        sweetener.applyTo(result);
         return result;
-    }
-
-    @Override
-    public boolean canCraftInDimensions(int width, int height) {
-        return width * height >= 2;
     }
 
     @Override

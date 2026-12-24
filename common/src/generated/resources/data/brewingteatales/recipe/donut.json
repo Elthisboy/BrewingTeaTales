@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "E": {
-      "item": "minecraft:egg"
-    },
-    "M": {
-      "item": "minecraft:milk_bucket"
-    },
-    "P": {
-      "item": "minecraft:pink_dye"
-    },
-    "S": {
-      "item": "minecraft:sugar"
-    },
-    "W": {
-      "item": "minecraft:wheat"
-    }
+    "E": "minecraft:egg",
+    "M": "minecraft:milk_bucket",
+    "P": "minecraft:pink_dye",
+    "S": "minecraft:sugar",
+    "W": "minecraft:wheat"
   },
   "pattern": [
     "EWP",

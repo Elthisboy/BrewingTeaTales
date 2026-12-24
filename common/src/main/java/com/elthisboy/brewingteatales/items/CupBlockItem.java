@@ -26,12 +26,6 @@ public class CupBlockItem extends BlockItem {
         super(block, properties);
     }
 
-    @Override
-    public String getDescriptionId() {
-        // Sin esto tomaria el nombre del bloque en vez del suyo
-        return this.getOrCreateDescriptionId();
-    }
-
     /** Si este recipiente se llena apuntandole al agua. */
     protected boolean fillsWithWater() {
         return false;

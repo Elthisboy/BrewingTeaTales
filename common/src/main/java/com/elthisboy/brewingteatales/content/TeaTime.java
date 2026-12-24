@@ -34,7 +34,7 @@ public final class TeaTime {
     }
 
     private static void mark(Level level, LivingEntity user, Map<UUID, Long> mine, Map<UUID, Long> other) {
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             return;
         }
         long now = level.getGameTime();

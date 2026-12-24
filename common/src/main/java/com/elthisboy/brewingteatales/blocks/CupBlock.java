@@ -17,7 +17,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
@@ -145,7 +144,7 @@ public class CupBlock extends HorizontalDirectionalBlock {
      * ya tenga se traslada a la taza de la bebida cuando aparece la bolsita.
      */
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
         if (stack.getItem() instanceof KettleFilledItem && stack.isDamageableItem() && !state.getValue(WATER)) {
             // El vaso alto no lleva agua de la tetera: es para bebidas frias.
@@ -168,47 +167,47 @@ public class CupBlock extends HorizontalDirectionalBlock {
      * Devuelve {@code CONSUME} y no {@code PASS} para que el click no siga de
      * largo y termine apoyando el item contra la taza.
      */
-    private static ItemInteractionResult refuse(Level level, Player player) {
-        if (level.isClientSide) {
+    private static InteractionResult refuse(Level level, Player player) {
+        if (level.isClientSide()) {
             player.displayClientMessage(
                     Component.translatable("message." + BrewingTeaTales.MOD_ID + ".cold_only"), true);
         }
-        return ItemInteractionResult.CONSUME;
+        return InteractionResult.CONSUME;
     }
 
     /** El agua de la tetera, incluso antes de saber que te va a ser. */
-    private ItemInteractionResult addWater(ItemStack kettle, BlockState state, Level level, BlockPos pos,
+    private InteractionResult addWater(ItemStack kettle, BlockState state, Level level, BlockPos pos,
                                            Player player) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             Cups.update(level, pos, state.setValue(WATER, true));
             DrinkCupBlock.spendServing(kettle, player);
             level.playSound(null, pos, Drinking.pourSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
-    private ItemInteractionResult addMilk(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    private InteractionResult addMilk(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                           Player player, InteractionHand hand) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             Cups.update(level, pos, state.setValue(MILK, true));
             player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET)));
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.8F, 1.2F);
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     /** La bolsita o el ingrediente: recien ahi se sabe que bebida es. */
-    private ItemInteractionResult addStarter(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    private InteractionResult addStarter(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                              Player player) {
         Optional<DrinkDef> starter = Brewing.fromStarter(stack);
         if (starter.isEmpty()) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
 
         DrinkDef drink = starter.get();
-        Block drinkBlock = BuiltInRegistries.BLOCK.get(BrewingTeaTales.id(drink.blockId()));
+        Block drinkBlock = BuiltInRegistries.BLOCK.getValue(BrewingTeaTales.id(drink.blockId()));
         if (!(drinkBlock instanceof DrinkCupBlock)) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         // El cafe helado solo se hace en vaso alto, y en el vaso alto no se
         // hace ninguna otra cosa. Sin avisar, el jugador prueba tres veces y
@@ -221,7 +220,7 @@ public class CupBlock extends HorizontalDirectionalBlock {
         boolean milk = state.getValue(MILK);
         boolean ready = state.getValue(WATER) && (milk || !Brewing.needsMilk(drink));
 
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             level.setBlockAndUpdate(pos, drinkBlock.defaultBlockState()
                     .setValue(FACING, state.getValue(FACING))
                     .setValue(DrinkCupBlock.CUP, cup)
@@ -230,7 +229,7 @@ public class CupBlock extends HorizontalDirectionalBlock {
             stack.consume(1, player);
             level.playSound(null, pos, Drinking.pourSound(), SoundSource.BLOCKS, 0.7F, 1.4F);
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     /**

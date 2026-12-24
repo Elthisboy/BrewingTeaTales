@@ -9,7 +9,7 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -30,10 +30,10 @@ import net.minecraft.world.item.ItemStack;
 @JeiPlugin
 public class JeiPluginImpl implements IModPlugin {
 
-    private static final ResourceLocation UID = BrewingTeaTales.id("jei");
+    private static final Identifier UID = BrewingTeaTales.id("jei");
 
     @Override
-    public ResourceLocation getPluginUid() {
+    public Identifier getPluginUid() {
         return UID;
     }
 

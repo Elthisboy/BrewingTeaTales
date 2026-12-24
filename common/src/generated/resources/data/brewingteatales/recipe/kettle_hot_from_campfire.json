@@ -3,9 +3,7 @@
   "category": "food",
   "cookingtime": 600,
   "experience": 0.0,
-  "ingredient": {
-    "item": "brewingteatales:kettle_water"
-  },
+  "ingredient": "brewingteatales:kettle_water",
   "result": {
     "id": "brewingteatales:kettle_hot"
   }

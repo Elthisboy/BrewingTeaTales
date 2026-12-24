@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-24T03:32:20.6035183	Brewing Tea Tales/Block Loot Tables
+// 1.21.1	2026-12-14T23:24:46.8310156	Brewing Tea Tales/Block Loot Tables
 9a1ca791dfb5f8bde3aa310e3578796bb265ab54 data\brewingteatales\loot_table\blocks\mint_tea_block.json
 135cc3bfc68c42fc0cfdace2b1223cf61e0939b5 data\brewingteatales\loot_table\blocks\mocha_block.json
 4bf5daa45e45bd288239536e600d5f0ca0cf4615 data\brewingteatales\loot_table\blocks\matcha_tea_block.json
@@ -19,11 +19,9 @@ cbe6f6e8aca4452dc9ee13ac5c4a57218fb6afaf data\brewingteatales\loot_table\blocks\
 c4c50ab6afff681469908924bff4b8f884d51ea6 data\brewingteatales\loot_table\blocks\green_tea_block.json
 0b7183079e75815f4264fc21451232fc059f67cf data\brewingteatales\loot_table\blocks\earl_grey_tea_block.json
 817cd956865e1c491ccef1d89a6aa52d47612e29 data\brewingteatales\loot_table\blocks\kettle.json
-2d226f64486f258295ae4747a71af07b70ebe86f data\brewingteatales\loot_table\blocks\infusion_table.json
 fd1475e876c8155c492306cbaedaad77a817d860 data\brewingteatales\loot_table\blocks\chamomile_tea_block.json
 d9e089b05bc1e870db439c76ad1b39b615c89662 data\brewingteatales\loot_table\blocks\chai_tea_block.json
 012cc261d3bda27073b25d5facdae70d3cacb700 data\brewingteatales\loot_table\blocks\butterfly_pea_tea_block.json
-e79d7bdd454c9d0c5b27ff52f3b034ea062f8c14 data\brewingteatales\loot_table\blocks\tea_hearth.json
 691b4294b182fd8d29407945ea12cfc88e79743c data\brewingteatales\loot_table\blocks\boba_tea_block.json
 2adf0559ae9a18bc2b772e7afc78226bbdcf384a data\brewingteatales\loot_table\blocks\chai_latte_block.json
 f8448e2c08c03bf6c53ffe5acef8c31303990200 data\brewingteatales\loot_table\blocks\tea_block.json

@@ -38,25 +38,22 @@ public final class TeaCatalog {
                 .alwaysEdible();
     }
 
-    private static FoodProperties build(FoodProperties.Builder builder, MobEffectInstance... effects) {
-        for (MobEffectInstance effect : effects) {
-            builder.effect(effect, 1.0F);
-        }
-        return builder.build();
+    private static Meal build(FoodProperties.Builder builder, MobEffectInstance... effects) {
+        return new Meal(builder.build(), List.of(effects));
     }
 
     /** Base de los tes: livianos, se toman en cualquier momento. */
-    private static FoodProperties teaFood(MobEffectInstance... effects) {
+    private static Meal teaFood(MobEffectInstance... effects) {
         return build(profile(2, 0.1F), effects);
     }
 
     /** Base de las bebidas con leche: alimentan como una comida. */
-    private static FoodProperties creamyFood(MobEffectInstance... effects) {
+    private static Meal creamyFood(MobEffectInstance... effects) {
         return build(profile(4, 0.3F), effects);
     }
 
     /** Agua sola: no alimenta pero se puede tomar con el hambre llena. */
-    public static final FoodProperties WATER = profile(0, 0.0F).build();
+    public static final Meal WATER = new Meal(profile(0, 0.0F).build(), List.of());
 
     /**
      * El vaso con agua. No esta en {@link #DRINKS} porque no se prepara ni se
@@ -70,7 +67,7 @@ public final class TeaCatalog {
     // -------------------------------------------------------------------------
 
     /** Te con bolsita, servido en vaso de vidrio. El caso normal. */
-    private static DrinkDef tea(String id, String name, String nameEs, FoodProperties food) {
+    private static DrinkDef tea(String id, String name, String nameEs, Meal food) {
         return new DrinkDef(id, name, nameEs, Cup.GLASS, food, true, true);
     }
 
@@ -84,7 +81,7 @@ public final class TeaCatalog {
             teaFood(new MobEffectInstance(MobEffects.REGENERATION, SHORT, 0)));
 
     public static final DrinkDef CHAI_TEA = tea("chai_tea", "Chai Tea", "Té chai",
-            teaFood(new MobEffectInstance(MobEffects.DAMAGE_BOOST, MEDIUM, 0)));
+            teaFood(new MobEffectInstance(MobEffects.STRENGTH, MEDIUM, 0)));
 
     public static final DrinkDef EARL_GREY_TEA = tea("earl_grey_tea", "Earl Grey Tea", "Té Earl Grey",
             teaFood(new MobEffectInstance(MobEffects.NIGHT_VISION, LONG, 0)));
@@ -93,20 +90,20 @@ public final class TeaCatalog {
             teaFood(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, LONG, 0)));
 
     public static final DrinkDef BLACK_TEA = tea("black_tea", "Black Tea", "Té negro",
-            teaFood(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, LONG, 0)));
+            teaFood(new MobEffectInstance(MobEffects.RESISTANCE, LONG, 0)));
 
     public static final DrinkDef CINNAMON_TEA = tea("cinnamon_tea", "Cinnamon Tea", "Té de canela",
-            teaFood(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, MEDIUM, 0)));
+            teaFood(new MobEffectInstance(MobEffects.SPEED, MEDIUM, 0)));
 
     public static final DrinkDef HIBISCUS_FLOWER_TEA = tea("hibiscus_flower_tea", "Hibiscus Flower Tea", "Té de hibisco",
-            teaFood(new MobEffectInstance(MobEffects.HEAL, 1, 0)));
+            teaFood(new MobEffectInstance(MobEffects.INSTANT_HEALTH, 1, 0)));
 
     public static final DrinkDef BUTTERFLY_PEA_TEA = tea("butterfly_pea_tea", "Butterfly Pea Tea", "Té de flor de mariposa",
             teaFood(new MobEffectInstance(MobEffects.SLOW_FALLING, MEDIUM, 0)));
 
     public static final DrinkDef GALAXY_TEA = tea("galaxy_tea", "Galaxy Tea", "Té galaxia",
-            teaFood(new MobEffectInstance(MobEffects.JUMP, LONG, 1),
-                    new MobEffectInstance(MobEffects.DIG_SPEED, LONG, 0),
+            teaFood(new MobEffectInstance(MobEffects.JUMP_BOOST, LONG, 1),
+                    new MobEffectInstance(MobEffects.HASTE, LONG, 0),
                     new MobEffectInstance(MobEffects.HEALTH_BOOST, LONG, 1)));
 
     public static final DrinkDef JASMINE_TEA = tea("jasmine_tea", "Jasmine Tea", "Té de jazmín",
@@ -119,7 +116,7 @@ public final class TeaCatalog {
             teaFood(new MobEffectInstance(MobEffects.ABSORPTION, LONG, 0)));
 
     public static final DrinkDef YERBA_MATE_TEA = tea("yerba_mate_tea", "Yerba Mate Tea", "Té de yerba mate",
-            teaFood(new MobEffectInstance(MobEffects.DIG_SPEED, LONG, 0),
+            teaFood(new MobEffectInstance(MobEffects.HASTE, LONG, 0),
                     new MobEffectInstance(MobEffects.SATURATION, 1, 0)));
 
     public static final DrinkDef PUERH_TEA = tea("puerh_tea", "Pu-erh Tea", "Té pu-erh",
@@ -138,25 +135,25 @@ public final class TeaCatalog {
     // Lattes: taza de ceramica, sin bolsita
     // -------------------------------------------------------------------------
 
-    private static DrinkDef latte(String id, String name, String nameEs, FoodProperties food) {
+    private static DrinkDef latte(String id, String name, String nameEs, Meal food) {
         return new DrinkDef(id, name, nameEs, Cup.CERAMIC, food, false, true);
     }
 
     public static final DrinkDef MATCHA_LATTE = latte("matcha_latte", "Matcha Latte", "Latte de matcha",
             creamyFood(new MobEffectInstance(MobEffects.REGENERATION, SHORT, 0),
-                    new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, LONG, 0)));
+                    new MobEffectInstance(MobEffects.RESISTANCE, LONG, 0)));
 
     public static final DrinkDef CHAI_LATTE = latte("chai_latte", "Chai Latte", "Latte de chai",
-            creamyFood(new MobEffectInstance(MobEffects.DAMAGE_BOOST, LONG, 0),
-                    new MobEffectInstance(MobEffects.MOVEMENT_SPEED, MEDIUM, 0)));
+            creamyFood(new MobEffectInstance(MobEffects.STRENGTH, LONG, 0),
+                    new MobEffectInstance(MobEffects.SPEED, MEDIUM, 0)));
 
     public static final DrinkDef MOCHA = latte("mocha", "Mocha", "Moca",
-            creamyFood(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, MEDIUM, 0),
+            creamyFood(new MobEffectInstance(MobEffects.SPEED, MEDIUM, 0),
                     new MobEffectInstance(MobEffects.ABSORPTION, LONG, 0)));
 
     public static final DrinkDef PUMPKIN_SPICE_LATTE = latte("pumpkin_spice_latte", "Pumpkin Spice Latte",
             "Latte de calabaza y especias",
-            creamyFood(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, LONG, 0),
+            creamyFood(new MobEffectInstance(MobEffects.RESISTANCE, LONG, 0),
                     new MobEffectInstance(MobEffects.HEALTH_BOOST, LONG, 0)));
 
     public static final List<DrinkDef> LATTES = List.of(MATCHA_LATTE, CHAI_LATTE, MOCHA, PUMPKIN_SPICE_LATTE);
@@ -167,13 +164,13 @@ public final class TeaCatalog {
 
     /** La unica bebida fria: va en vaso alto y se termina con hielo, no con la tetera. */
     public static final DrinkDef ICED_COFFEE = new DrinkDef("iced_coffee", "Iced Coffee", "Café helado", Cup.TALL_GLASS,
-            creamyFood(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, MEDIUM, 1),
-                    new MobEffectInstance(MobEffects.DIG_SPEED, MEDIUM, 0)), false, true);
+            creamyFood(new MobEffectInstance(MobEffects.SPEED, MEDIUM, 1),
+                    new MobEffectInstance(MobEffects.HASTE, MEDIUM, 0)), false, true);
 
     /** El cafe de la taza: granos molidos y agua hirviendo, sin leche. */
     public static final DrinkDef COFFEE = new DrinkDef("coffee", "Coffee", "Café", Cup.CERAMIC,
-            teaFood(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, LONG, 0),
-                    new MobEffectInstance(MobEffects.DIG_SPEED, MEDIUM, 0)), false, true);
+            teaFood(new MobEffectInstance(MobEffects.SPEED, LONG, 0),
+                    new MobEffectInstance(MobEffects.HASTE, MEDIUM, 0)), false, true);
 
     public static final List<DrinkDef> COFFEES = List.of(COFFEE, ICED_COFFEE);
 

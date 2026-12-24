@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "minecraft:bucket"
-    },
-    "C": {
-      "item": "minecraft:copper_ingot"
-    }
+    "B": "minecraft:bucket",
+    "C": "minecraft:copper_ingot"
   },
   "pattern": [
     " C ",

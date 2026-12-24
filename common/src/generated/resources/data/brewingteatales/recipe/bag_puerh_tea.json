@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "brewingteatales:bag_black_tea"
-    },
-    {
-      "item": "minecraft:brown_mushroom"
-    }
+    "brewingteatales:bag_black_tea",
+    "minecraft:brown_mushroom"
   ],
   "result": {
     "count": 1,

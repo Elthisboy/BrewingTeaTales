@@ -23,9 +23,6 @@
 		"client": [
 			"com.elthisboy.brewingteatales.BrewingTeaTalesClient"
 		],
-		"fabric-datagen": [
-			"com.elthisboy.brewingteatales.BrewingTeaTalesDataGenerator"
-		],
 		"jade": [
 			"com.elthisboy.brewingteatales.compat.JadePlugin"
 		],

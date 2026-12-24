@@ -1,13 +1,5 @@
 {
   "parent": "minecraft:item/generated",
-  "overrides": [
-    {
-      "model": "brewingteatales:item/matcha_tea_alt",
-      "predicate": {
-        "custom_model_data": 1
-      }
-    }
-  ],
   "textures": {
     "layer0": "brewingteatales:item/matcha_tea"
   }

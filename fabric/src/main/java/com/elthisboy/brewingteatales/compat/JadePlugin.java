@@ -3,7 +3,7 @@ package com.elthisboy.brewingteatales.compat;
 import com.elthisboy.brewingteatales.BrewingTeaTales;
 import com.elthisboy.brewingteatales.blocks.CupBlock;
 import com.elthisboy.brewingteatales.blocks.DrinkCupBlock;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.ITooltip;
@@ -43,7 +43,7 @@ public class JadePlugin implements IWailaPlugin {
     public enum CupProvider implements IBlockComponentProvider {
         INSTANCE;
 
-        private static final ResourceLocation UID = BrewingTeaTales.id("cup");
+        private static final Identifier UID = BrewingTeaTales.id("cup");
 
         @Override
         public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
@@ -51,7 +51,7 @@ public class JadePlugin implements IWailaPlugin {
         }
 
         @Override
-        public ResourceLocation getUid() {
+        public Identifier getUid() {
             return UID;
         }
     }

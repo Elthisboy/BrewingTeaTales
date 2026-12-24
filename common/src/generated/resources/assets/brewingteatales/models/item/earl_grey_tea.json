@@ -1,13 +1,5 @@
 {
   "parent": "minecraft:item/generated",
-  "overrides": [
-    {
-      "model": "brewingteatales:item/earl_grey_tea_alt",
-      "predicate": {
-        "custom_model_data": 1
-      }
-    }
-  ],
   "textures": {
     "layer0": "brewingteatales:item/earl_grey_tea"
   }

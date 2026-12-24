@@ -1,6 +1,5 @@
-// 1.21.1	2026-12-24T03:32:20.60852	Brewing Tea Tales/Recipes
+// 1.21.1	2026-12-14T23:24:46.8340141	Brewing Tea Tales/Recipes
 41210368137ea8ffff987ca73b83912b84054283 data\brewingteatales\recipe\kettle.json
-4ae0194f469ce8c3170bd76b6429de6eff7d8f9d data\brewingteatales\recipe\infusion_table.json
 72c863d22ae87a1cbefd4e45a8b7a4fae894974a data\brewingteatales\advancement\recipes\food\bag_green_tea.json
 f0c12021bf5103d89fb7a342b593e34c8215f81e data\brewingteatales\advancement\recipes\food\bag_mint_tea.json
 0195e7152b58eb27c91edad056707aabfa0bc82b data\brewingteatales\advancement\recipes\food\ground_coffee.json
@@ -29,7 +28,6 @@ b10656666f16afa3834a2433c39a74c0bd67dff1 data\brewingteatales\advancement\recipe
 d6567a5127097429206b335c14897d4bed7be2df data\brewingteatales\advancement\recipes\food\tall_glass.json
 a6afe37b2e663d8e59ed81a1fd0e1072ca5ae2b4 data\brewingteatales\advancement\recipes\food\donut.json
 ff8eb285af16a7919035cd07307cb753a9b69f12 data\brewingteatales\advancement\recipes\food\bag_black_tea.json
-7f96931729e78f19653e95d028f148202a8b05aa data\brewingteatales\recipe\tea_hearth.json
 955d84afa7a35a493af973f53520058d192ed565 data\brewingteatales\advancement\recipes\food\macaron.json
 77153e0e1bd4d1d97317666d7d5d9682b565b862 data\brewingteatales\advancement\recipes\food\bag_cinnamon_tea.json
 9040a52e644f5add9a82bca6953dcade0c1c71d9 data\brewingteatales\advancement\recipes\food\bag_butterfly_pea_tea.json
@@ -45,8 +43,6 @@ dc0f629c76c60c5cb016204744a2aa67cec69c12 data\brewingteatales\recipe\tea_seed.js
 0e809f6169b2bda074485c1567968e1b043c6d06 data\brewingteatales\recipe\kettle_hot_from_smoking.json
 cec36d7df6cc6baadd3339bd6ddac2da40d2c0d5 data\brewingteatales\recipe\glass_mug.json
 76ce734044053dd5e35ec53645250d2b84c61070 data\brewingteatales\recipe\donut.json
-50779f4d1a7e46bb412257c96c0b662454bab70f data\brewingteatales\advancement\recipes\decorations\tea_hearth.json
-0855c57a99b3ed4df3c9050fde265b60b57a02a2 data\brewingteatales\advancement\recipes\decorations\infusion_table.json
 dfb7134c6edc30480a979677ca9c01167d7d46a7 data\brewingteatales\recipe\tapioca_pearl.json
 cadebb1dab7cd8c07a05670f8e7beb3daca5461e data\brewingteatales\recipe\croissant.json
 c1511eaf669211bda15b766289f7bba272141103 data\brewingteatales\recipe\scone.json

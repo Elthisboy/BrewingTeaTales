@@ -20,7 +20,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
@@ -133,7 +132,7 @@ public class DrinkCupBlock extends HorizontalDirectionalBlock {
     // -------------------------------------------------------------------------
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
         if (state.getValue(FILLED)) {
             // Ya servida, lo unico que le queda es endulzarla
@@ -150,12 +149,12 @@ public class DrinkCupBlock extends HorizontalDirectionalBlock {
             if (stack.is(Items.ICE) && !state.getValue(ICE)) {
                 return addIce(stack, state, level, pos, player);
             }
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         if (stack.getItem() instanceof KettleFilledItem && stack.isDamageableItem()) {
             return pourFrom(stack, state, level, pos, player);
         }
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
     /**
@@ -169,26 +168,26 @@ public class DrinkCupBlock extends HorizontalDirectionalBlock {
     }
 
     /** Le pone el hielo. Si con eso ya esta completa, queda servida. */
-    private ItemInteractionResult addIce(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    private InteractionResult addIce(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                          Player player) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             BlockState next = state.setValue(ICE, true);
             Cups.update(level, pos, next.setValue(FILLED, coldIsReady(next)));
             stack.consume(1, player);
             level.playSound(null, pos, SoundEvents.CHISELED_BOOKSHELF_PICKUP, SoundSource.BLOCKS, 0.8F, 1.6F);
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     /** Miel o azucar sobre la taza ya servida. Una sola vez. */
-    private ItemInteractionResult sweeten(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    private InteractionResult sweeten(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                           Player player, InteractionHand hand) {
         Sweetener sweetener = Drinking.sweetenerOf(stack);
         if (!sweetener.isSome() || state.getValue(SWEETENER).isSome()) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
 
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             Cups.update(level, pos, state.setValue(SWEETENER, sweetener));
             // La miel deja el frasco vacio, como en cualquier receta
             if (stack.is(Items.HONEY_BOTTLE)) {
@@ -199,12 +198,12 @@ public class DrinkCupBlock extends HorizontalDirectionalBlock {
             }
             level.playSound(null, pos, SoundEvents.HONEY_BLOCK_PLACE, SoundSource.BLOCKS, 0.7F, 1.3F);
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
-    private ItemInteractionResult addMilk(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    private InteractionResult addMilk(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                           Player player, InteractionHand hand) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             BlockState next = state.setValue(MILK, true);
             // En una fria la leche puede ser lo ultimo que le faltaba; en una
             // caliente el que la sirve es siempre el agua de la tetera.
@@ -215,27 +214,27 @@ public class DrinkCupBlock extends HorizontalDirectionalBlock {
             player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET)));
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.8F, 1.2F);
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     /** Servirle el agua de la tetera hirviendo. Gasta una taza de la tetera. */
-    private ItemInteractionResult pourFrom(ItemStack kettle, BlockState state, Level level, BlockPos pos,
+    private InteractionResult pourFrom(ItemStack kettle, BlockState state, Level level, BlockPos pos,
                                            Player player) {
         if (Brewing.needsMilk(drink) && !state.getValue(MILK)) {
             // Le falta la leche. Sin avisar, el jugador cree que esta roto.
-            if (level.isClientSide) {
+            if (level.isClientSide()) {
                 player.displayClientMessage(
                         Component.translatable("message." + BrewingTeaTales.MOD_ID + ".needs_milk"), true);
             }
-            return ItemInteractionResult.CONSUME;
+            return InteractionResult.CONSUME;
         }
 
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             Cups.update(level, pos, state.setValue(FILLED, true));
             spendServing(kettle, player);
             level.playSound(null, pos, Drinking.pourSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     /** Baja una taza de la tetera; si era la ultima, queda vacia. */

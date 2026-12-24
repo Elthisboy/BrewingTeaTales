@@ -1,5 +1,6 @@
 {
   "parent": "brewingteatales:block/tall_glass_milk",
+  "render_type": "minecraft:translucent",
   "textures": {
     "bag": "brewingteatales:item/coffee_beans",
     "cup": "brewingteatales:block/tall_glass_block",

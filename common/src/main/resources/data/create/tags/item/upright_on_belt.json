@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "#brewingteatales:tea_items",
+    "#brewingteatales:paintable_cups",
+    "brewingteatales:water_mug",
+    "brewingteatales:kettle",
+    "brewingteatales:kettle_water",
+    "brewingteatales:kettle_hot"
+  ]
+}

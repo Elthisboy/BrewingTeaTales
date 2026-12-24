@@ -72,6 +72,13 @@ public final class ModRegistries {
                             .networkSynchronized(com.elthisboy.brewingteatales.content.Steep.STREAM_CODEC)
                             .build());
 
+    public static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, BrewingTeaTales.MOD_ID);
+
+    public static final Supplier<net.minecraft.world.level.block.entity.BlockEntityType<com.elthisboy.brewingteatales.blocks.TeaTrayBlockEntity>> TEA_TRAY =
+            BLOCK_ENTITIES.register("tea_tray", () -> new net.minecraft.world.level.block.entity.BlockEntityType<>(
+                    com.elthisboy.brewingteatales.blocks.TeaTrayBlockEntity::new, Set.of(ModBlocks.TEA_TRAY.get())));
+
     // -------------------------------------------------------------------------
     // Recetas
     // -------------------------------------------------------------------------
@@ -111,6 +118,7 @@ public final class ModRegistries {
     public static void register(IEventBus modEventBus) {
         SOUNDS.register(modEventBus);
         COMPONENTS.register(modEventBus);
+        BLOCK_ENTITIES.register(modEventBus);
         RECIPE_SERIALIZERS.register(modEventBus);
         POI_TYPES.register(modEventBus);
         PROFESSIONS.register(modEventBus);
@@ -122,6 +130,7 @@ public final class ModRegistries {
         ModSounds.pour = POUR.get();
         ModComponents.sweetener = SWEETENER.get();
         ModComponents.steep = STEEP.get();
+        com.elthisboy.brewingteatales.blocks.TeaTrayBlockEntity.type = TEA_TRAY.get();
         SweetenRecipe.SERIALIZER = SWEETEN.get();
         ModVillagers.teaMaster = TEA_MASTER.get();
     }

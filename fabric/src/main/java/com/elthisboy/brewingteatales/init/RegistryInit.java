@@ -59,6 +59,11 @@ public final class RegistryInit {
                         .persistent(Sweetener.CODEC)
                         .networkSynchronized(Sweetener.STREAM_CODEC)
                         .build());
+        com.elthisboy.brewingteatales.blocks.TeaTrayBlockEntity.type = Registry.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE, BrewingTeaTales.id("tea_tray"),
+                net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder
+                        .create(com.elthisboy.brewingteatales.blocks.TeaTrayBlockEntity::new, BlockInit.TEA_TRAY).build());
+
         ModComponents.steep = Registry.register(
                 BuiltInRegistries.DATA_COMPONENT_TYPE,
                 BrewingTeaTales.id(ModComponents.STEEP),

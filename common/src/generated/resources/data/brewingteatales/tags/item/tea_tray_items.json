@@ -1,0 +1,30 @@
+{
+  "values": [
+    "#brewingteatales:tea_items",
+    "#brewingteatales:food_items",
+    "brewingteatales:water_mug",
+    "minecraft:cookie",
+    "minecraft:pumpkin_pie",
+    "minecraft:cake",
+    "minecraft:bread",
+    "minecraft:sweet_berries",
+    "minecraft:honey_bottle",
+    "minecraft:sugar",
+    "brewingteatales:white_teacup",
+    "brewingteatales:orange_teacup",
+    "brewingteatales:magenta_teacup",
+    "brewingteatales:light_blue_teacup",
+    "brewingteatales:yellow_teacup",
+    "brewingteatales:lime_teacup",
+    "brewingteatales:pink_teacup",
+    "brewingteatales:gray_teacup",
+    "brewingteatales:light_gray_teacup",
+    "brewingteatales:cyan_teacup",
+    "brewingteatales:purple_teacup",
+    "brewingteatales:blue_teacup",
+    "brewingteatales:brown_teacup",
+    "brewingteatales:green_teacup",
+    "brewingteatales:red_teacup",
+    "brewingteatales:black_teacup"
+  ]
+}

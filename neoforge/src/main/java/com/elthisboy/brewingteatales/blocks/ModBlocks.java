@@ -55,6 +55,10 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> TEA_STAND = BLOCKS.register("tea_stand",
             id -> new TeaStandBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).setId(blockKey(id)).noOcclusion()));
 
+    /** Lleva tazas y facturas: ver TeaTrayBlock. */
+    public static final DeferredBlock<Block> TEA_TRAY = BLOCKS.register("tea_tray",
+            id -> new com.elthisboy.brewingteatales.blocks.TeaTrayBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).setId(blockKey(id)).noOcclusion()));
+
     /** Donde el te reposa: ver InfusionTableBlock. */
     public static final DeferredBlock<Block> INFUSION_TABLE = BLOCKS.register("infusion_table",
             id -> new com.elthisboy.brewingteatales.blocks.InfusionTableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).setId(blockKey(id)).noOcclusion()));
@@ -62,6 +66,16 @@ public final class ModBlocks {
     /** El fogon: hierve la tetera que tenga encima. */
     public static final DeferredBlock<Block> TEA_HEARTH = BLOCKS.register("tea_hearth",
             id -> new com.elthisboy.brewingteatales.blocks.TeaHearthBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).setId(blockKey(id)).noOcclusion().lightLevel(com.elthisboy.brewingteatales.blocks.TeaHearthBlock::light)));
+
+    /** Las tazas de porcelana, por color. */
+    public static final Map<String, DeferredBlock<Block>> TEACUPS = new LinkedHashMap<>();
+
+    static {
+        for (String color : com.elthisboy.brewingteatales.blocks.TeacupBlock.COLORS) {
+            TEACUPS.put(color, BLOCKS.register(com.elthisboy.brewingteatales.blocks.TeacupBlock.id(color),
+                    id -> new com.elthisboy.brewingteatales.blocks.TeacupBlock(cupProperties(id))));
+        }
+    }
 
     /** Un bloque decorativo por cada bebida que se pueda apoyar. */
     private static final Map<String, DeferredBlock<Block>> DRINK_BLOCKS = new LinkedHashMap<>();

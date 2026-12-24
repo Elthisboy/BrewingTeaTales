@@ -39,5 +39,13 @@
 	"suggests": {
 		"jade": "*",
 		"jei": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"links": {
+				"modmenu.curseforge": "https://www.curseforge.com/minecraft/mc-mods/brewing-tea-tales",
+				"modmenu.modrinth": "https://modrinth.com/mod/brewingteatales"
+			}
+		}
 	}
 }

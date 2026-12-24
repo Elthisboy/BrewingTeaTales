@@ -25,8 +25,14 @@ public class BrewingTeaTalesClient implements ClientModInitializer {
             BlockRenderLayerMap.putBlock(cup, ChunkSectionLayer.TRANSLUCENT);
         }
 
+        for (Block cup : BlockInit.teacups()) {
+            BlockRenderLayerMap.putBlock(cup, ChunkSectionLayer.CUTOUT);
+        }
+        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(
+                com.elthisboy.brewingteatales.blocks.TeaTrayBlockEntity.type, com.elthisboy.brewingteatales.client.TeaTrayRenderer::new);
+
         // El resto solo necesita recortar lo transparente
-        for (Block block : new Block[]{BlockInit.TEA_CROP, BlockInit.COFFEE_CROP, BlockInit.KETTLE, BlockInit.TEA_STAND, BlockInit.TEA_HEARTH, BlockInit.INFUSION_TABLE}) {
+        for (Block block : new Block[]{BlockInit.TEA_CROP, BlockInit.COFFEE_CROP, BlockInit.KETTLE, BlockInit.TEA_STAND, BlockInit.TEA_HEARTH, BlockInit.INFUSION_TABLE, BlockInit.TEA_TRAY}) {
             BlockRenderLayerMap.putBlock(block, ChunkSectionLayer.CUTOUT);
         }
     }

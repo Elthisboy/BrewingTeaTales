@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "teacup",
+  "ingredients": [
+    "#brewingteatales:paintable_cups",
+    "minecraft:yellow_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "brewingteatales:yellow_teacup"
+  }
+}

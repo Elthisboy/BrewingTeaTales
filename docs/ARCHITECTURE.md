@@ -59,6 +59,7 @@ loader. Estan en `RecipeProvider`, una linea por te.
 | Registro | no | `init/` | `blocks/`, `items/` |
 | Creative tab | no | `ItemGroupInit` | `ModCreativeModeTab` |
 | Entrypoint | no | `BrewingTeaTalesFabric` | `BrewingTeaTalesNeoForge` |
+| Cliente (dibujo de la bandeja) | `client/` | `BrewingTeaTalesClient` | `BrewingTeaTalesNeoForgeClient` |
 | Render layers | no | `BrewingTeaTalesClient` | (lo lee del modelo) |
 | Datagen | no | `data/` | no |
 
@@ -192,16 +193,48 @@ misma guarda.
 
 ## La tetera
 
-Son tres items, no un bloque con estado: `kettle`, `kettle_water` y
-`kettle_hot`. Hervir es una **receta de coccion** de vanilla (horno, ahumador y
-fogata), que es lo que permite que no haya ninguna logica de calor propia.
+En la mano son tres items: `kettle`, `kettle_water` y `kettle_hot`. Hervir
+puede ser una **receta de coccion** de vanilla (horno, ahumador y fogata) o
+pasar con la tetera apoyada.
 
 Cuanta agua queda es la **durabilidad** de `kettle_hot`: el jugador ve la barra
 bajar taza a taza sin que haga falta explicarle nada.
 
-`KettleBlock` quedo como decoracion pura, sin block entity. `KettleItem`
+Apoyada, `KettleBlock` guarda todo en el blockstate (`KettleContents`), sin
+block entity: hierve sola en 15 segundos si abajo hay algo del tag
+`heats_kettle` prendido. `TeaHearthBlock` es el fogon del mod. `KettleItem`
 extiende `CupBlockItem`, asi que agachado se apoya y sin agachar se llena — el
 mismo gesto que el vaso de vidrio.
+
+## La mesa de infusion
+
+`InfusionTableBlock` tambien vive en el blockstate: tazas de agua, que hay
+adentro y en que punto esta. `content/Steep` tiene los tres puntos y cuanto
+cambian la duracion de los efectos; el que toca viaja en la bebida servida como
+componente `steep`. Una bebida con ese componente no se apoya como bloque,
+porque el bloque lo perderia.
+
+## Tazas de porcelana y bandeja
+
+`TeacupBlock` es un solo codigo para los dieciseis colores: la lista
+`TeacupBlock.COLORS` da de alta bloques, items, recetas y tags en los dos
+loaders. La cantidad (1 a 4) es una propiedad del bloque, como en las velas.
+
+`TeaTrayBlock` es el unico bloque con block entity (`TeaTrayBlockEntity`),
+porque lleva items enteros con sus componentes. Tres reglas:
+
+- Los lugares se numeran segun el **mundo** (este +1, sur +2), no segun hacia
+  donde mira la bandeja. El click y el dibujo usan la misma cuenta.
+- Levantarla o romperla guarda el contenido en el componente `container` del
+  item, y apoyarla lo devuelve.
+- Que se puede poner lo decide el tag `tea_tray_items`.
+
+`client/TeaTrayRenderer` dibuja las tazas paradas con el modelo de su bloque y
+lo demas acostado. Desde 1.21.4 eso se pide cambiando `item_model` por una
+de las definiciones de `items/tray/`, que apuntan a los modelos de bloque.
+
+Los modelos y texturas de tazas y bandeja los escribe
+`tools/make_teaware.py <carpeta de assets>` `--items`.
 
 ## Recursos
 

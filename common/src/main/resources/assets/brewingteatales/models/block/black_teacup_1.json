@@ -1,0 +1,7 @@
+{
+  "parent": "brewingteatales:block/teacup_1",
+  "textures": {
+    "cup": "brewingteatales:block/teacup_black",
+    "particle": "brewingteatales:block/teacup_black"
+  }
+}

@@ -1,0 +1,75 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.neoforged.moddev'
+}
+
+dependencies {
+    // Compatibilidad. Aca alcanza compileOnly a secas: NeoForge ya usa Mojang
+    // mappings en runtime, asi que el jar publicado se lee tal cual.
+    compileOnly "maven.modrinth:jade:${jade_version}+neoforge"
+
+    // JEI lo pone multiloader-common: es el mismo artefacto para los tres modulos.
+}
+
+// Prueba en el juego, solo desarrollo: ./gradlew :neoforge:runClientTest
+sourceSets {
+    gametest {
+        java.srcDir(project(':common').file('src/gametest/java'))
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+neoForge {
+    version = neoforge_version
+    addModdingDependenciesTo(sourceSets.gametest)
+
+    parchment {
+        minecraftVersion = parchment_minecraft
+        mappingsVersion = parchment_version
+    }
+
+    def at = project(':common').file('src/main/resources/META-INF/accesstransformer.cfg')
+    if (at.exists()) {
+        accessTransformers.from(at.absolutePath)
+    }
+
+    runs {
+        configureEach {
+            systemProperty('neoforge.enabledGameTestNamespaces', mod_id)
+            // Unifica los nombres de run config con los de Fabric
+            ideName = "NeoForge ${it.name.capitalize()} (${project.path})"
+        }
+        clientTest {
+            client()
+            sourceSet = sourceSets.gametest
+            gameDirectory = file('runs/clientTest')
+        }
+        client {
+            client()
+        }
+        server {
+            server()
+        }
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+        brewingteatales_test {
+            sourceSet sourceSets.gametest
+        }
+    }
+}
+
+// La primera vez Minecraft muestra la bienvenida de accesibilidad en vez del menu principal.
+tasks.matching { it.name == 'prepareClientTestRun' }.configureEach {
+    outputs.upToDateWhen { false }
+    doLast {
+        def options = file('runs/clientTest/options.txt')
+        options.parentFile.mkdirs()
+        def fixed = [onboardAccessibility: 'false', joinedFirstServer: 'true', tutorialStep: 'none']
+        def lines = options.exists() ? options.readLines().findAll { l -> !fixed.keySet().any { l.startsWith(it + ':') } } : []
+        options.text = (lines + fixed.collect { k, v -> "${k}:${v}" }).join('\n') + '\n'
+    }
+}

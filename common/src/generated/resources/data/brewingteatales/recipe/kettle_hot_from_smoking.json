@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "brewingteatales:kettle_water"
+  },
+  "result": {
+    "id": "brewingteatales:kettle_hot"
+  }
+}

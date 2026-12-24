@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,milk=false,water=false": {
+      "model": "brewingteatales:block/mug_block",
+      "y": 90
+    },
+    "facing=east,milk=false,water=true": {
+      "model": "brewingteatales:block/mug_block_water",
+      "y": 90
+    },
+    "facing=east,milk=true,water=false": {
+      "model": "brewingteatales:block/mug_block_milk",
+      "y": 90
+    },
+    "facing=east,milk=true,water=true": {
+      "model": "brewingteatales:block/mug_block_both",
+      "y": 90
+    },
+    "facing=north,milk=false,water=false": {
+      "model": "brewingteatales:block/mug_block"
+    },
+    "facing=north,milk=false,water=true": {
+      "model": "brewingteatales:block/mug_block_water"
+    },
+    "facing=north,milk=true,water=false": {
+      "model": "brewingteatales:block/mug_block_milk"
+    },
+    "facing=north,milk=true,water=true": {
+      "model": "brewingteatales:block/mug_block_both"
+    },
+    "facing=south,milk=false,water=false": {
+      "model": "brewingteatales:block/mug_block",
+      "y": 180
+    },
+    "facing=south,milk=false,water=true": {
+      "model": "brewingteatales:block/mug_block_water",
+      "y": 180
+    },
+    "facing=south,milk=true,water=false": {
+      "model": "brewingteatales:block/mug_block_milk",
+      "y": 180
+    },
+    "facing=south,milk=true,water=true": {
+      "model": "brewingteatales:block/mug_block_both",
+      "y": 180
+    },
+    "facing=west,milk=false,water=false": {
+      "model": "brewingteatales:block/mug_block",
+      "y": 270
+    },
+    "facing=west,milk=false,water=true": {
+      "model": "brewingteatales:block/mug_block_water",
+      "y": 270
+    },
+    "facing=west,milk=true,water=false": {
+      "model": "brewingteatales:block/mug_block_milk",
+      "y": 270
+    },
+    "facing=west,milk=true,water=true": {
+      "model": "brewingteatales:block/mug_block_both",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "parent": "brewingteatales:first_tea",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:matcha_latte"
+          },
+          {
+            "items": "brewingteatales:chai_latte"
+          },
+          {
+            "items": "brewingteatales:boba_tea"
+          },
+          {
+            "items": "brewingteatales:mocha"
+          },
+          {
+            "items": "brewingteatales:pumpkin_spice_latte"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.brewingteatales.latte.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "brewingteatales:matcha_latte"
+    },
+    "title": {
+      "translate": "advancements.brewingteatales.latte.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

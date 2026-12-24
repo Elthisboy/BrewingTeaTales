@@ -1,0 +1,364 @@
+{
+  "__comment": "La tetera hirviendo: igual que block/kettle mas el vapor que sale del pico.",
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "pot": "brewingteatales:block/kettle",
+    "particle": "brewingteatales:block/kettle",
+    "steam": "brewingteatales:block/kettle_hot"
+  },
+  "display": {
+    "gui": {
+      "rotation": [30, 225, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.72, 0.72, 0.72]
+    },
+    "ground": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 3, 0],
+      "scale": [0.4, 0.4, 0.4]
+    },
+    "fixed": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.6, 0.6, 0.6]
+    },
+    "thirdperson_righthand": {
+      "rotation": [0, 135, 0],
+      "translation": [0, 3.5, 0],
+      "scale": [0.85, 0.85, 0.85]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [0, 45, 0],
+      "translation": [0, 3.5, 0],
+      "scale": [0.85, 0.85, 0.85]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, 135, 0],
+      "translation": [0, 2, 0],
+      "scale": [1.0, 1.0, 1.0]
+    },
+    "firstperson_lefthand": {
+      "rotation": [0, 45, 0],
+      "translation": [0, 2, 0],
+      "scale": [1.0, 1.0, 1.0]
+    },
+    "head": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 14, 0],
+      "scale": [1.0, 1.0, 1.0]
+    }
+  },
+  "elements": [
+    {
+      "__comment": "cuerpo",
+      "from": [4, 0, 4],
+      "to": [12, 7, 12],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 6, 6],
+          "texture": "#pot"
+        },
+        "south": {
+          "uv": [0, 0, 6, 6],
+          "texture": "#pot"
+        },
+        "west": {
+          "uv": [0, 0, 6, 6],
+          "texture": "#pot"
+        },
+        "east": {
+          "uv": [0, 0, 6, 6],
+          "texture": "#pot"
+        },
+        "up": {
+          "uv": [0, 10, 6, 16],
+          "texture": "#pot"
+        },
+        "down": {
+          "uv": [0, 10, 6, 16],
+          "texture": "#pot"
+        }
+      }
+    },
+    {
+      "__comment": "tapa",
+      "from": [5, 7, 5],
+      "to": [11, 8, 11],
+      "faces": {
+        "north": {
+          "uv": [0, 8, 6, 9],
+          "texture": "#pot"
+        },
+        "south": {
+          "uv": [0, 8, 6, 9],
+          "texture": "#pot"
+        },
+        "west": {
+          "uv": [0, 8, 6, 9],
+          "texture": "#pot"
+        },
+        "east": {
+          "uv": [0, 8, 6, 9],
+          "texture": "#pot"
+        },
+        "up": {
+          "uv": [0, 10, 6, 11],
+          "texture": "#pot"
+        },
+        "down": {
+          "uv": [0, 8, 6, 9],
+          "texture": "#pot"
+        }
+      }
+    },
+    {
+      "__comment": "perilla de la tapa",
+      "from": [7, 8, 7],
+      "to": [9, 9, 9],
+      "faces": {
+        "north": {
+          "uv": [0, 9, 2, 10],
+          "texture": "#pot"
+        },
+        "south": {
+          "uv": [0, 9, 2, 10],
+          "texture": "#pot"
+        },
+        "west": {
+          "uv": [0, 9, 2, 10],
+          "texture": "#pot"
+        },
+        "east": {
+          "uv": [0, 9, 2, 10],
+          "texture": "#pot"
+        },
+        "up": {
+          "uv": [0, 10, 2, 11],
+          "texture": "#pot"
+        },
+        "down": {
+          "uv": [0, 9, 2, 10],
+          "texture": "#pot"
+        }
+      }
+    },
+    {
+      "__comment": "pico",
+      "from": [12, 3, 6.5],
+      "to": [15, 5, 9.5],
+      "faces": {
+        "north": {
+          "uv": [0, 9, 3, 10],
+          "texture": "#pot"
+        },
+        "south": {
+          "uv": [0, 9, 3, 10],
+          "texture": "#pot"
+        },
+        "east": {
+          "uv": [0, 9, 3, 10],
+          "texture": "#pot"
+        },
+        "up": {
+          "uv": [0, 9, 3, 10],
+          "texture": "#pot"
+        },
+        "down": {
+          "uv": [0, 9, 3, 10],
+          "texture": "#pot"
+        },
+        "west": {
+          "uv": [0, 9, 3, 10],
+          "texture": "#pot"
+        }
+      }
+    },
+    {
+      "__comment": "asa: brazo de abajo",
+      "from": [2.5, 3, 6.5],
+      "to": [4, 4, 9.5],
+      "faces": {
+        "north": {
+          "uv": [0, 9, 2, 10],
+          "texture": "#pot"
+        },
+        "south": {
+          "uv": [0, 9, 2, 10],
+          "texture": "#pot"
+        },
+        "up": {
+          "uv": [0, 9, 2, 10],
+          "texture": "#pot"
+        },
+        "down": {
+          "uv": [0, 9, 2, 10],
+          "texture": "#pot"
+        },
+        "west": {
+          "uv": [0, 9, 2, 10],
+          "texture": "#pot"
+        },
+        "east": {
+          "uv": [0, 9, 2, 10],
+          "texture": "#pot"
+        }
+      }
+    },
+    {
+      "__comment": "asa: barra de afuera",
+      "from": [1.5, 4, 6.5],
+      "to": [2.5, 7, 9.5],
+      "faces": {
+        "north": {
+          "uv": [0, 9, 1, 10],
+          "texture": "#pot"
+        },
+        "south": {
+          "uv": [0, 9, 1, 10],
+          "texture": "#pot"
+        },
+        "west": {
+          "uv": [0, 9, 3, 10],
+          "texture": "#pot"
+        },
+        "east": {
+          "uv": [4, 9, 5, 10],
+          "texture": "#pot"
+        },
+        "up": {
+          "uv": [0, 9, 1, 10],
+          "texture": "#pot"
+        },
+        "down": {
+          "uv": [0, 9, 1, 10],
+          "texture": "#pot"
+        }
+      }
+    },
+    {
+      "__comment": "asa: brazo de arriba",
+      "from": [2.5, 7, 6.5],
+      "to": [4, 8, 9.5],
+      "faces": {
+        "north": {
+          "uv": [0, 9, 2, 10],
+          "texture": "#pot"
+        },
+        "south": {
+          "uv": [0, 9, 2, 10],
+          "texture": "#pot"
+        },
+        "up": {
+          "uv": [0, 9, 2, 10],
+          "texture": "#pot"
+        },
+        "down": {
+          "uv": [0, 9, 2, 10],
+          "texture": "#pot"
+        },
+        "west": {
+          "uv": [0, 9, 2, 10],
+          "texture": "#pot"
+        },
+        "east": {
+          "uv": [0, 9, 2, 10],
+          "texture": "#pot"
+        }
+      }
+    },
+    {
+      "__comment": "vapor",
+      "from": [12.5, 14.0, 7.5],
+      "to": [14.5, 15.0, 9.5],
+      "faces": {
+        "north": {
+          "uv": [14, 0, 16, 2],
+          "texture": "#steam"
+        },
+        "south": {
+          "uv": [14, 0, 16, 2],
+          "texture": "#steam"
+        },
+        "west": {
+          "uv": [14, 0, 16, 2],
+          "texture": "#steam"
+        },
+        "east": {
+          "uv": [14, 0, 16, 2],
+          "texture": "#steam"
+        },
+        "up": {
+          "uv": [14, 0, 16, 2],
+          "texture": "#steam"
+        },
+        "down": {
+          "uv": [14, 0, 16, 2],
+          "texture": "#steam"
+        }
+      }
+    },
+    {
+      "__comment": "vapor",
+      "from": [13.5, 15.5, 7.0],
+      "to": [15.5, 16.5, 9.0],
+      "faces": {
+        "north": {
+          "uv": [14, 0, 16, 2],
+          "texture": "#steam"
+        },
+        "south": {
+          "uv": [14, 0, 16, 2],
+          "texture": "#steam"
+        },
+        "west": {
+          "uv": [14, 0, 16, 2],
+          "texture": "#steam"
+        },
+        "east": {
+          "uv": [14, 0, 16, 2],
+          "texture": "#steam"
+        },
+        "up": {
+          "uv": [14, 0, 16, 2],
+          "texture": "#steam"
+        },
+        "down": {
+          "uv": [14, 0, 16, 2],
+          "texture": "#steam"
+        }
+      }
+    },
+    {
+      "__comment": "vapor",
+      "from": [12.0, 17.0, 8.0],
+      "to": [13.5, 18.0, 9.5],
+      "faces": {
+        "north": {
+          "uv": [14, 0, 16, 2],
+          "texture": "#steam"
+        },
+        "south": {
+          "uv": [14, 0, 16, 2],
+          "texture": "#steam"
+        },
+        "west": {
+          "uv": [14, 0, 16, 2],
+          "texture": "#steam"
+        },
+        "east": {
+          "uv": [14, 0, 16, 2],
+          "texture": "#steam"
+        },
+        "up": {
+          "uv": [14, 0, 16, 2],
+          "texture": "#steam"
+        },
+        "down": {
+          "uv": [14, 0, 16, 2],
+          "texture": "#steam"
+        }
+      }
+    }
+  ]
+}

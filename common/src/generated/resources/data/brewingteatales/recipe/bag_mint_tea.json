@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "brewingteatales:bag_tea"
+    },
+    {
+      "item": "minecraft:fern"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "brewingteatales:bag_mint_tea"
+  }
+}

@@ -1,0 +1,752 @@
+{
+  "__comment": "Vaso alto con el grano suelto esperando. Sin tirita: esto no es una bolsita.",
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "cup": "brewingteatales:block/tall_glass_block",
+    "particle": "brewingteatales:block/tall_glass_block"
+  },
+  "elements": [
+    {
+      "__comment": "tramo 1: pared norte",
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        2,
+        7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            14,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "east": {
+          "uv": [
+            5,
+            0,
+            6,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            6,
+            9
+          ],
+          "texture": "#cup"
+        }
+      }
+    },
+    {
+      "__comment": "tramo 1: pared sur",
+      "from": [
+        6,
+        0,
+        9
+      ],
+      "to": [
+        10,
+        2,
+        10
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "north": {
+          "uv": [
+            8,
+            0,
+            14,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "east": {
+          "uv": [
+            5,
+            0,
+            6,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            6,
+            9
+          ],
+          "texture": "#cup"
+        }
+      }
+    },
+    {
+      "__comment": "tramo 1: pared oeste",
+      "from": [
+        6,
+        0,
+        7
+      ],
+      "to": [
+        7,
+        2,
+        9
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            14,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            6,
+            9
+          ],
+          "texture": "#cup"
+        }
+      }
+    },
+    {
+      "__comment": "tramo 1: pared este",
+      "from": [
+        9,
+        0,
+        7
+      ],
+      "to": [
+        10,
+        2,
+        9
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            14,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            6,
+            9
+          ],
+          "texture": "#cup"
+        }
+      }
+    },
+    {
+      "__comment": "tramo 2: pared norte",
+      "from": [
+        5,
+        2,
+        5
+      ],
+      "to": [
+        11,
+        6,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            14,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "east": {
+          "uv": [
+            5,
+            0,
+            6,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            6,
+            9
+          ],
+          "texture": "#cup"
+        },
+        "down": {
+          "uv": [
+            0,
+            10,
+            6,
+            12
+          ],
+          "texture": "#cup"
+        }
+      }
+    },
+    {
+      "__comment": "tramo 2: pared sur",
+      "from": [
+        5,
+        2,
+        10
+      ],
+      "to": [
+        11,
+        6,
+        11
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "north": {
+          "uv": [
+            8,
+            0,
+            14,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "east": {
+          "uv": [
+            5,
+            0,
+            6,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            6,
+            9
+          ],
+          "texture": "#cup"
+        },
+        "down": {
+          "uv": [
+            0,
+            10,
+            6,
+            12
+          ],
+          "texture": "#cup"
+        }
+      }
+    },
+    {
+      "__comment": "tramo 2: pared oeste",
+      "from": [
+        5,
+        2,
+        6
+      ],
+      "to": [
+        6,
+        6,
+        10
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            14,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            6,
+            9
+          ],
+          "texture": "#cup"
+        },
+        "down": {
+          "uv": [
+            0,
+            10,
+            6,
+            12
+          ],
+          "texture": "#cup"
+        }
+      }
+    },
+    {
+      "__comment": "tramo 2: pared este",
+      "from": [
+        10,
+        2,
+        6
+      ],
+      "to": [
+        11,
+        6,
+        10
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            14,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            6,
+            9
+          ],
+          "texture": "#cup"
+        },
+        "down": {
+          "uv": [
+            0,
+            10,
+            6,
+            12
+          ],
+          "texture": "#cup"
+        }
+      }
+    },
+    {
+      "__comment": "tramo 3: pared norte",
+      "from": [
+        4,
+        6,
+        4
+      ],
+      "to": [
+        12,
+        11,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            14,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "east": {
+          "uv": [
+            5,
+            0,
+            6,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            6,
+            9
+          ],
+          "texture": "#cup"
+        },
+        "down": {
+          "uv": [
+            0,
+            10,
+            6,
+            12
+          ],
+          "texture": "#cup"
+        }
+      }
+    },
+    {
+      "__comment": "tramo 3: pared sur",
+      "from": [
+        4,
+        6,
+        11
+      ],
+      "to": [
+        12,
+        11,
+        12
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "north": {
+          "uv": [
+            8,
+            0,
+            14,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "east": {
+          "uv": [
+            5,
+            0,
+            6,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            6,
+            9
+          ],
+          "texture": "#cup"
+        },
+        "down": {
+          "uv": [
+            0,
+            10,
+            6,
+            12
+          ],
+          "texture": "#cup"
+        }
+      }
+    },
+    {
+      "__comment": "tramo 3: pared oeste",
+      "from": [
+        4,
+        6,
+        5
+      ],
+      "to": [
+        5,
+        11,
+        11
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            14,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            6,
+            9
+          ],
+          "texture": "#cup"
+        },
+        "down": {
+          "uv": [
+            0,
+            10,
+            6,
+            12
+          ],
+          "texture": "#cup"
+        }
+      }
+    },
+    {
+      "__comment": "tramo 3: pared este",
+      "from": [
+        11,
+        6,
+        5
+      ],
+      "to": [
+        12,
+        11,
+        11
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            14,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            6,
+            9
+          ],
+          "texture": "#cup"
+        },
+        "down": {
+          "uv": [
+            0,
+            10,
+            6,
+            12
+          ],
+          "texture": "#cup"
+        }
+      }
+    },
+    {
+      "__comment": "base",
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        1,
+        10
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            8,
+            4,
+            14,
+            6
+          ],
+          "texture": "#cup"
+        },
+        "down": {
+          "uv": [
+            0,
+            10,
+            6,
+            14
+          ],
+          "texture": "#cup"
+        }
+      }
+    },
+    {
+      "__comment": "el ingrediente",
+      "from": [
+        6.4,
+        2.05,
+        6.4
+      ],
+      "to": [
+        9.6,
+        2.15,
+        9.6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bag"
+        }
+      }
+    }
+  ]
+}

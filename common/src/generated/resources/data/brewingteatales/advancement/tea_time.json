@@ -1,0 +1,52 @@
+{
+  "parent": "brewingteatales:first_tea",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:croissant"
+          },
+          {
+            "items": "brewingteatales:donut"
+          },
+          {
+            "items": "brewingteatales:brownie"
+          },
+          {
+            "items": "brewingteatales:piece_of_cake"
+          },
+          {
+            "items": "brewingteatales:scone"
+          },
+          {
+            "items": "brewingteatales:macaron"
+          },
+          {
+            "items": "brewingteatales:biscotti"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.brewingteatales.tea_time.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "brewingteatales:croissant"
+    },
+    "title": {
+      "translate": "advancements.brewingteatales.tea_time.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

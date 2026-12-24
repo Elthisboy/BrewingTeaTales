@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "brewingteatales:mug"
+    },
+    "S": {
+      "item": "minecraft:white_wool"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    " C ",
+    "SSS",
+    "W W"
+  ],
+  "result": {
+    "count": 1,
+    "id": "brewingteatales:tea_stand"
+  }
+}

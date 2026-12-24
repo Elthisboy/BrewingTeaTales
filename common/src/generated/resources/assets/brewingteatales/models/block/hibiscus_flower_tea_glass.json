@@ -1,0 +1,7 @@
+{
+  "parent": "brewingteatales:block/cup_filled",
+  "textures": {
+    "cup": "brewingteatales:block/hibiscus_flower_tea_glass",
+    "particle": "brewingteatales:block/hibiscus_flower_tea_glass"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "textures": {
+    "particle": "#sand",
+    "sand": "minecraft:block/sand"
+  },
+  "elements": [
+    {
+      "__comment": "arena",
+      "from": [
+        2.25,
+        11.5,
+        2.25
+      ],
+      "to": [
+        3.75,
+        12.75,
+        3.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sand",
+          "uv": [
+            4,
+            4,
+            6,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#sand",
+          "uv": [
+            4,
+            4,
+            6,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#sand",
+          "uv": [
+            4,
+            4,
+            6,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#sand",
+          "uv": [
+            4,
+            4,
+            6,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#sand",
+          "uv": [
+            4,
+            4,
+            6,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#sand",
+          "uv": [
+            4,
+            4,
+            6,
+            6
+          ]
+        }
+      }
+    }
+  ]
+}

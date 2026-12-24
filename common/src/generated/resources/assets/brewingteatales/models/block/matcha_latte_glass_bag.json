@@ -1,0 +1,8 @@
+{
+  "parent": "brewingteatales:block/cup_ingredient",
+  "textures": {
+    "bag": "brewingteatales:item/matcha_powder",
+    "cup": "brewingteatales:block/glass_mug_block",
+    "particle": "brewingteatales:block/glass_mug_block"
+  }
+}

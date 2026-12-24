@@ -1,0 +1,36 @@
+{
+  "criteria": {
+    "has_seed": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:tea_seed"
+          },
+          {
+            "items": "brewingteatales:tea_leaves"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "description": {
+      "translate": "advancements.brewingteatales.root.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "brewingteatales:tea_leaves"
+    },
+    "title": {
+      "translate": "advancements.brewingteatales.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_seed"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

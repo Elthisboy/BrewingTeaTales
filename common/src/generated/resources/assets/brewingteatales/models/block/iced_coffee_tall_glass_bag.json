@@ -1,0 +1,8 @@
+{
+  "parent": "brewingteatales:block/tall_glass_ingredient",
+  "textures": {
+    "bag": "brewingteatales:item/coffee_beans",
+    "cup": "brewingteatales:block/tall_glass_block",
+    "particle": "brewingteatales:block/tall_glass_block"
+  }
+}

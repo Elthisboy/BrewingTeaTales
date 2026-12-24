@@ -1,0 +1,129 @@
+{
+  "__comment": "El hilo del saquito colgando por el frente",
+  "textures": {
+    "particle": "#pot",
+    "pot": "brewingteatales:block/infusion_pot"
+  },
+  "elements": [
+    {
+      "__comment": "hilo",
+      "from": [
+        8.4,
+        13.5,
+        4.9
+      ],
+      "to": [
+        8.6,
+        16.05,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pot",
+          "uv": [
+            6,
+            12,
+            7,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#pot",
+          "uv": [
+            6,
+            12,
+            7,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#pot",
+          "uv": [
+            6,
+            12,
+            7,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#pot",
+          "uv": [
+            6,
+            12,
+            7,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "__comment": "etiqueta",
+      "from": [
+        7.5,
+        11.75,
+        4.8
+      ],
+      "to": [
+        9.5,
+        13.5,
+        4.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pot",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#pot",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#pot",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#pot",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#pot",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#pot",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        }
+      }
+    }
+  ]
+}

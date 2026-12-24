@@ -1,0 +1,7 @@
+{
+  "parent": "brewingteatales:block/tall_glass_filled",
+  "textures": {
+    "cup": "brewingteatales:block/iced_coffee_tall_glass",
+    "particle": "brewingteatales:block/iced_coffee_tall_glass"
+  }
+}

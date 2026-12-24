@@ -1,0 +1,33 @@
+{
+  "parent": "brewingteatales:root",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:tea_leaves"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.brewingteatales.harvest.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "brewingteatales:tea_leaves"
+    },
+    "title": {
+      "translate": "advancements.brewingteatales.harvest.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

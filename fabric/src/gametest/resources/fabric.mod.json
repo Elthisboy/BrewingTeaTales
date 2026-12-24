@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "brewingteatales_test",
+  "version": "1.0.0",
+  "name": "Brewing Tea Tales in-game test (dev only)",
+  "environment": "*",
+  "entrypoints": {
+    "client": ["com.elthisboy.brewingteatales.test.BrewingFabricSmokeTest"]
+  },
+  "depends": { "brewingteatales": "*" }
+}

@@ -1,0 +1,13 @@
+{
+  "values": [
+    "brewingteatales:tea_hearth",
+    "minecraft:furnace",
+    "minecraft:smoker",
+    "minecraft:blast_furnace",
+    "minecraft:magma_block",
+    {
+      "id": "farmersdelight:stove",
+      "required": false
+    }
+  ]
+}

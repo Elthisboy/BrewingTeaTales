@@ -1,0 +1,717 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion_table"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "tea": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion_tag"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "north",
+            "tea": "0"
+          },
+          {
+            "facing": "north",
+            "steep": "perfect"
+          }
+        ]
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion_timer_perfect"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "tea": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17",
+        "steep": "weak"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion_timer_weak"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "steep": "strong"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion_timer_strong"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion_table",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "tea": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion_tag",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "east",
+            "tea": "0"
+          },
+          {
+            "facing": "east",
+            "steep": "perfect"
+          }
+        ]
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion_timer_perfect",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "tea": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17",
+        "steep": "weak"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion_timer_weak",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "steep": "strong"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion_timer_strong",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion_table",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "tea": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion_tag",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "south",
+            "tea": "0"
+          },
+          {
+            "facing": "south",
+            "steep": "perfect"
+          }
+        ]
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion_timer_perfect",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "tea": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17",
+        "steep": "weak"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion_timer_weak",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "steep": "strong"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion_timer_strong",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion_table",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "tea": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion_tag",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "west",
+            "tea": "0"
+          },
+          {
+            "facing": "west",
+            "steep": "perfect"
+          }
+        ]
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion_timer_perfect",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "tea": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17",
+        "steep": "weak"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion_timer_weak",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "steep": "strong"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion_timer_strong",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tea": "0",
+        "cups": "1"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/water_1"
+      }
+    },
+    {
+      "when": {
+        "tea": "0",
+        "cups": "2"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/water_2"
+      }
+    },
+    {
+      "when": {
+        "tea": "0",
+        "cups": "3"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/water_3"
+      }
+    },
+    {
+      "when": {
+        "tea": "1",
+        "cups": "1"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/tea_1"
+      }
+    },
+    {
+      "when": {
+        "tea": "1",
+        "cups": "2"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/tea_2"
+      }
+    },
+    {
+      "when": {
+        "tea": "1",
+        "cups": "3"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/tea_3"
+      }
+    },
+    {
+      "when": {
+        "tea": "2",
+        "cups": "1"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/green_tea_1"
+      }
+    },
+    {
+      "when": {
+        "tea": "2",
+        "cups": "2"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/green_tea_2"
+      }
+    },
+    {
+      "when": {
+        "tea": "2",
+        "cups": "3"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/green_tea_3"
+      }
+    },
+    {
+      "when": {
+        "tea": "3",
+        "cups": "1"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/matcha_tea_1"
+      }
+    },
+    {
+      "when": {
+        "tea": "3",
+        "cups": "2"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/matcha_tea_2"
+      }
+    },
+    {
+      "when": {
+        "tea": "3",
+        "cups": "3"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/matcha_tea_3"
+      }
+    },
+    {
+      "when": {
+        "tea": "4",
+        "cups": "1"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/chai_tea_1"
+      }
+    },
+    {
+      "when": {
+        "tea": "4",
+        "cups": "2"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/chai_tea_2"
+      }
+    },
+    {
+      "when": {
+        "tea": "4",
+        "cups": "3"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/chai_tea_3"
+      }
+    },
+    {
+      "when": {
+        "tea": "5",
+        "cups": "1"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/earl_grey_tea_1"
+      }
+    },
+    {
+      "when": {
+        "tea": "5",
+        "cups": "2"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/earl_grey_tea_2"
+      }
+    },
+    {
+      "when": {
+        "tea": "5",
+        "cups": "3"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/earl_grey_tea_3"
+      }
+    },
+    {
+      "when": {
+        "tea": "6",
+        "cups": "1"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/chamomile_tea_1"
+      }
+    },
+    {
+      "when": {
+        "tea": "6",
+        "cups": "2"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/chamomile_tea_2"
+      }
+    },
+    {
+      "when": {
+        "tea": "6",
+        "cups": "3"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/chamomile_tea_3"
+      }
+    },
+    {
+      "when": {
+        "tea": "7",
+        "cups": "1"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/black_tea_1"
+      }
+    },
+    {
+      "when": {
+        "tea": "7",
+        "cups": "2"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/black_tea_2"
+      }
+    },
+    {
+      "when": {
+        "tea": "7",
+        "cups": "3"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/black_tea_3"
+      }
+    },
+    {
+      "when": {
+        "tea": "8",
+        "cups": "1"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/cinnamon_tea_1"
+      }
+    },
+    {
+      "when": {
+        "tea": "8",
+        "cups": "2"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/cinnamon_tea_2"
+      }
+    },
+    {
+      "when": {
+        "tea": "8",
+        "cups": "3"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/cinnamon_tea_3"
+      }
+    },
+    {
+      "when": {
+        "tea": "9",
+        "cups": "1"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/hibiscus_flower_tea_1"
+      }
+    },
+    {
+      "when": {
+        "tea": "9",
+        "cups": "2"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/hibiscus_flower_tea_2"
+      }
+    },
+    {
+      "when": {
+        "tea": "9",
+        "cups": "3"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/hibiscus_flower_tea_3"
+      }
+    },
+    {
+      "when": {
+        "tea": "10",
+        "cups": "1"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/butterfly_pea_tea_1"
+      }
+    },
+    {
+      "when": {
+        "tea": "10",
+        "cups": "2"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/butterfly_pea_tea_2"
+      }
+    },
+    {
+      "when": {
+        "tea": "10",
+        "cups": "3"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/butterfly_pea_tea_3"
+      }
+    },
+    {
+      "when": {
+        "tea": "11",
+        "cups": "1"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/galaxy_tea_1"
+      }
+    },
+    {
+      "when": {
+        "tea": "11",
+        "cups": "2"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/galaxy_tea_2"
+      }
+    },
+    {
+      "when": {
+        "tea": "11",
+        "cups": "3"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/galaxy_tea_3"
+      }
+    },
+    {
+      "when": {
+        "tea": "12",
+        "cups": "1"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/jasmine_tea_1"
+      }
+    },
+    {
+      "when": {
+        "tea": "12",
+        "cups": "2"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/jasmine_tea_2"
+      }
+    },
+    {
+      "when": {
+        "tea": "12",
+        "cups": "3"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/jasmine_tea_3"
+      }
+    },
+    {
+      "when": {
+        "tea": "13",
+        "cups": "1"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/mint_tea_1"
+      }
+    },
+    {
+      "when": {
+        "tea": "13",
+        "cups": "2"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/mint_tea_2"
+      }
+    },
+    {
+      "when": {
+        "tea": "13",
+        "cups": "3"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/mint_tea_3"
+      }
+    },
+    {
+      "when": {
+        "tea": "14",
+        "cups": "1"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/rooibos_tea_1"
+      }
+    },
+    {
+      "when": {
+        "tea": "14",
+        "cups": "2"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/rooibos_tea_2"
+      }
+    },
+    {
+      "when": {
+        "tea": "14",
+        "cups": "3"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/rooibos_tea_3"
+      }
+    },
+    {
+      "when": {
+        "tea": "15",
+        "cups": "1"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/yerba_mate_tea_1"
+      }
+    },
+    {
+      "when": {
+        "tea": "15",
+        "cups": "2"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/yerba_mate_tea_2"
+      }
+    },
+    {
+      "when": {
+        "tea": "15",
+        "cups": "3"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/yerba_mate_tea_3"
+      }
+    },
+    {
+      "when": {
+        "tea": "16",
+        "cups": "1"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/puerh_tea_1"
+      }
+    },
+    {
+      "when": {
+        "tea": "16",
+        "cups": "2"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/puerh_tea_2"
+      }
+    },
+    {
+      "when": {
+        "tea": "16",
+        "cups": "3"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/puerh_tea_3"
+      }
+    },
+    {
+      "when": {
+        "tea": "17",
+        "cups": "1"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/coffee_1"
+      }
+    },
+    {
+      "when": {
+        "tea": "17",
+        "cups": "2"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/coffee_2"
+      }
+    },
+    {
+      "when": {
+        "tea": "17",
+        "cups": "3"
+      },
+      "apply": {
+        "model": "brewingteatales:block/infusion/coffee_3"
+      }
+    }
+  ]
+}

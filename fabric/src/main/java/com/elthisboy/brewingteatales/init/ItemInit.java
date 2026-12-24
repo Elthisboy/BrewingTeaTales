@@ -1,0 +1,199 @@
+package com.elthisboy.brewingteatales.init;
+
+import com.elthisboy.brewingteatales.BrewingTeaTales;
+import com.elthisboy.brewingteatales.content.Cup;
+import com.elthisboy.brewingteatales.content.DrinkDef;
+import com.elthisboy.brewingteatales.content.FoodDef;
+import com.elthisboy.brewingteatales.content.TeaCatalog;
+import com.elthisboy.brewingteatales.items.CupBlockItem;
+import com.elthisboy.brewingteatales.items.DrinkableBlockItem;
+import com.elthisboy.brewingteatales.items.DrinkableItem;
+import com.elthisboy.brewingteatales.items.GlassMugItem;
+import com.elthisboy.brewingteatales.items.WaterCupItem;
+import com.elthisboy.brewingteatales.items.KettleFilledItem;
+import com.elthisboy.brewingteatales.items.KettleItem;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemNameBlockItem;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Supplier;
+
+public final class ItemInit {
+
+    private ItemInit() {
+    }
+
+    /** Las bebidas se toman de a una tanda chica, no de a stack completo. */
+    private static final int DRINK_STACK = 16;
+
+    private static final List<Item> ALL = new ArrayList<>();
+    private static final Map<String, Item> DRINKS = new LinkedHashMap<>();
+    private static final Map<String, Item> BAGS = new LinkedHashMap<>();
+    private static final Map<String, Item> PASTRIES = new LinkedHashMap<>();
+
+    // -------------------------------------------------------------------------
+    // Recipientes
+    // -------------------------------------------------------------------------
+
+    public static final Item GLASS_MUG = register("glass_mug",
+            new GlassMugItem(BlockInit.GLASS_MUG_BLOCK, props().stacksTo(DRINK_STACK),
+                    () -> ItemInit.WATER_GLASS_MUG));
+
+    public static final Item MUG = register("mug",
+            new CupBlockItem(BlockInit.MUG_BLOCK, props().stacksTo(DRINK_STACK)));
+
+    /**
+     * El vaso alto. Es un {@link CupBlockItem} pelado y no un {@code GlassMugItem}:
+     * no se llena en el agua, porque la unica bebida que va ahi es fria.
+     */
+    public static final Item TALL_GLASS = register("tall_glass",
+            new CupBlockItem(BlockInit.TALL_GLASS_BLOCK, props().stacksTo(DRINK_STACK)));
+
+    public static final Item WATER_GLASS_MUG = register("water_glass_mug",
+            new WaterCupItem(BlockInit.GLASS_MUG_BLOCK, props().stacksTo(DRINK_STACK).food(TeaCatalog.WATER),
+                    Cup.GLASS));
+
+    public static final Item WATER_MUG = register("water_mug",
+            new WaterCupItem(BlockInit.MUG_BLOCK, props().stacksTo(DRINK_STACK).food(TeaCatalog.WATER),
+                    Cup.CERAMIC));
+
+    // -------------------------------------------------------------------------
+    // Cultivo e ingredientes
+    // -------------------------------------------------------------------------
+
+    public static final Item TEA_SEED = register("tea_seed", new ItemNameBlockItem(BlockInit.TEA_CROP, props()));
+    public static final Item TEA_LEAVES = register("tea_leaves", new Item(props()));
+    public static final Item MATCHA_POWDER = register("matcha_powder", new Item(props()));
+    public static final Item TAPIOCA_PEARL = register("tapioca_pearl", new Item(props()));
+
+    /** Los granos son tambien la semilla del cafeto. */
+    public static final Item COFFEE_BEANS = register("coffee_beans", new ItemNameBlockItem(BlockInit.COFFEE_CROP, props()));
+    public static final Item GROUND_COFFEE = register("ground_coffee", new Item(props()));
+
+    // -------------------------------------------------------------------------
+    // Bolsitas base
+    // -------------------------------------------------------------------------
+
+    public static final Item BAG_EMPTY = register("bag_empty", new Item(props()));
+
+    // -------------------------------------------------------------------------
+    // Mobiliario
+    // -------------------------------------------------------------------------
+
+    /** Cuantas tazas salen de una tetera hervida. */
+    public static final int KETTLE_SERVINGS = 5;
+
+    public static final Item KETTLE = register("kettle",
+            new KettleItem(BlockInit.KETTLE, props().stacksTo(1), () -> ItemInit.KETTLE_WATER));
+
+    public static final Item KETTLE_WATER = register("kettle_water",
+            new KettleFilledItem(props().stacksTo(1), "kettle_water", false));
+
+    /** La barra de durabilidad es cuanta agua le queda. */
+    public static final Item KETTLE_HOT = register("kettle_hot",
+            new KettleFilledItem(props().stacksTo(1).durability(KETTLE_SERVINGS), "kettle_hot", true));
+    public static final Item TEA_STAND = register("tea_stand", new BlockItem(BlockInit.TEA_STAND, props()));
+    public static final Item INFUSION_TABLE = register("infusion_table", new BlockItem(BlockInit.INFUSION_TABLE, props()));
+    public static final Item TEA_HEARTH = register("tea_hearth", new BlockItem(BlockInit.TEA_HEARTH, props()));
+
+    // -------------------------------------------------------------------------
+    // Bebidas y facturas, generadas desde el catalogo
+    // -------------------------------------------------------------------------
+
+    static {
+        for (DrinkDef drink : TeaCatalog.DRINKS) {
+            if (drink.hasBag()) {
+                BAGS.put(drink.id(), register(drink.bagId(), new Item(props())));
+            }
+            DRINKS.put(drink.id(), register(drink.id(), drinkItem(drink)));
+        }
+        for (FoodDef pastry : TeaCatalog.PASTRIES) {
+            PASTRIES.put(pastry.id(), register(pastry.id(), new com.elthisboy.brewingteatales.items.PastryItem(props().stacksTo(DRINK_STACK).food(pastry.food()))));
+        }
+    }
+
+    private static Item drinkItem(DrinkDef drink) {
+        Item.Properties properties = props().stacksTo(DRINK_STACK).food(drink.food());
+
+        return drink.placeable()
+                ? new DrinkableBlockItem(drink, BlockInit.drinkBlock(drink), properties)
+                : new DrinkableItem(drink, properties);
+    }
+
+
+    // -------------------------------------------------------------------------
+    // Consultas
+    // -------------------------------------------------------------------------
+
+    public static Item drink(DrinkDef drink) {
+        return DRINKS.get(drink.id());
+    }
+
+    /** La bolsita comun. La registra el catalogo, como la de cualquier otro te. */
+    public static Item bagTea() {
+        return bag(TeaCatalog.TEA);
+    }
+
+    public static Item bag(DrinkDef drink) {
+        return BAGS.get(drink.id());
+    }
+
+    public static Item pastry(FoodDef pastry) {
+        return PASTRIES.get(pastry.id());
+    }
+
+    /**
+     * El orden en que se ven los items en el menu creativo: primero lo que se
+     * toma, despues las bolsitas, despues los ingredientes y las facturas.
+     */
+    public static List<Item> creativeOrder() {
+        List<Item> order = new ArrayList<>();
+        order.add(GLASS_MUG);
+        order.add(WATER_GLASS_MUG);
+        order.add(WATER_MUG);
+        order.add(MUG);
+        order.add(TALL_GLASS);
+        TeaCatalog.DRINKS.forEach(drink -> order.add(drink(drink)));
+        order.add(BAG_EMPTY);
+        TeaCatalog.DRINKS.stream().filter(DrinkDef::hasBag).forEach(drink -> order.add(bag(drink)));
+        order.add(TEA_SEED);
+        order.add(TEA_LEAVES);
+        order.add(MATCHA_POWDER);
+        order.add(TAPIOCA_PEARL);
+        order.add(COFFEE_BEANS);
+        order.add(GROUND_COFFEE);
+        TeaCatalog.PASTRIES.forEach(pastry -> order.add(pastry(pastry)));
+        order.add(KETTLE);
+        order.add(KETTLE_WATER);
+        order.add(KETTLE_HOT);
+        order.add(TEA_STAND);
+        order.add(TEA_HEARTH);
+        order.add(INFUSION_TABLE);
+        return order;
+    }
+
+    /** Todos los items del mod, en orden de registro. */
+    public static List<Item> all() {
+        return List.copyOf(ALL);
+    }
+
+    private static Item.Properties props() {
+        return new Item.Properties();
+    }
+
+    private static <T extends Item> T register(String name, T item) {
+        T registered = Registry.register(BuiltInRegistries.ITEM, BrewingTeaTales.id(name), item);
+        ALL.add(registered);
+        return registered;
+    }
+
+    /** Fuerza la carga de la clase, y con ella el registro. */
+    public static void load() {
+    }
+}

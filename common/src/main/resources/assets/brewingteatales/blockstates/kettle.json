@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "contents=empty,facing=north": {
+      "model": "brewingteatales:block/kettle"
+    },
+    "contents=empty,facing=east": {
+      "model": "brewingteatales:block/kettle",
+      "y": 90
+    },
+    "contents=empty,facing=south": {
+      "model": "brewingteatales:block/kettle",
+      "y": 180
+    },
+    "contents=empty,facing=west": {
+      "model": "brewingteatales:block/kettle",
+      "y": 270
+    },
+    "contents=water,facing=north": {
+      "model": "brewingteatales:block/kettle_water"
+    },
+    "contents=water,facing=east": {
+      "model": "brewingteatales:block/kettle_water",
+      "y": 90
+    },
+    "contents=water,facing=south": {
+      "model": "brewingteatales:block/kettle_water",
+      "y": 180
+    },
+    "contents=water,facing=west": {
+      "model": "brewingteatales:block/kettle_water",
+      "y": 270
+    },
+    "contents=hot,facing=north": {
+      "model": "brewingteatales:block/kettle_boiling"
+    },
+    "contents=hot,facing=east": {
+      "model": "brewingteatales:block/kettle_boiling",
+      "y": 90
+    },
+    "contents=hot,facing=south": {
+      "model": "brewingteatales:block/kettle_boiling",
+      "y": 180
+    },
+    "contents=hot,facing=west": {
+      "model": "brewingteatales:block/kettle_boiling",
+      "y": 270
+    }
+  }
+}

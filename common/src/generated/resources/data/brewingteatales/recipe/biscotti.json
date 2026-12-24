@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "brewingteatales:coffee_beans"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "brewingteatales:biscotti"
+  }
+}

@@ -1,0 +1,46 @@
+{
+	"schemaVersion": 1,
+	"id": "${mod_id}",
+	"version": "${version}",
+	"name": "${mod_name}",
+	"description": "${description}",
+	"authors": [
+		"El_this_boy",
+		"Anto_niapaz"
+	],
+	"contact": {
+		"homepage": "https://modrinth.com/mod/brewingteatales",
+		"sources": "https://github.com/Elthisboy/BrewingTeaTales",
+		"issues": "https://github.com/Elthisboy/BrewingTeaTales/issues"
+	},
+	"license": "${license}",
+	"icon": "assets/brewingteatales/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.elthisboy.brewingteatales.BrewingTeaTalesFabric"
+		],
+		"client": [
+			"com.elthisboy.brewingteatales.BrewingTeaTalesClient"
+		],
+		"fabric-datagen": [
+			"com.elthisboy.brewingteatales.BrewingTeaTalesDataGenerator"
+		],
+		"jade": [
+			"com.elthisboy.brewingteatales.compat.JadePlugin"
+		],
+		"jei_mod_plugin": [
+			"com.elthisboy.brewingteatales.compat.JeiPluginImpl"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=${fabric_loader_version}",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=${java_version}",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"jade": "*",
+		"jei": "*"
+	}
+}

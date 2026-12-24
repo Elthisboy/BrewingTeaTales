@@ -1,0 +1,31 @@
+{
+  "values": [
+    "brewingteatales:glass_mug",
+    "brewingteatales:water_glass_mug",
+    "brewingteatales:mug",
+    "brewingteatales:tall_glass",
+    "brewingteatales:tea",
+    "brewingteatales:green_tea",
+    "brewingteatales:matcha_tea",
+    "brewingteatales:chai_tea",
+    "brewingteatales:earl_grey_tea",
+    "brewingteatales:chamomile_tea",
+    "brewingteatales:black_tea",
+    "brewingteatales:cinnamon_tea",
+    "brewingteatales:hibiscus_flower_tea",
+    "brewingteatales:butterfly_pea_tea",
+    "brewingteatales:galaxy_tea",
+    "brewingteatales:jasmine_tea",
+    "brewingteatales:mint_tea",
+    "brewingteatales:rooibos_tea",
+    "brewingteatales:yerba_mate_tea",
+    "brewingteatales:puerh_tea",
+    "brewingteatales:boba_tea",
+    "brewingteatales:matcha_latte",
+    "brewingteatales:chai_latte",
+    "brewingteatales:mocha",
+    "brewingteatales:pumpkin_spice_latte",
+    "brewingteatales:coffee",
+    "brewingteatales:iced_coffee"
+  ]
+}

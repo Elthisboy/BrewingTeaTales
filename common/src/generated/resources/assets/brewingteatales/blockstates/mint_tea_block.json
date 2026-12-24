@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "cup=ceramic,facing=east,filled=false,milk=false": {
+      "model": "brewingteatales:block/mint_tea_ceramic_bag",
+      "y": 90
+    },
+    "cup=ceramic,facing=east,filled=false,milk=true": {
+      "model": "brewingteatales:block/mint_tea_ceramic_bag",
+      "y": 90
+    },
+    "cup=ceramic,facing=east,filled=true,milk=false": {
+      "model": "brewingteatales:block/mint_tea_ceramic",
+      "y": 90
+    },
+    "cup=ceramic,facing=east,filled=true,milk=true": {
+      "model": "brewingteatales:block/mint_tea_ceramic",
+      "y": 90
+    },
+    "cup=ceramic,facing=north,filled=false,milk=false": {
+      "model": "brewingteatales:block/mint_tea_ceramic_bag"
+    },
+    "cup=ceramic,facing=north,filled=false,milk=true": {
+      "model": "brewingteatales:block/mint_tea_ceramic_bag"
+    },
+    "cup=ceramic,facing=north,filled=true,milk=false": {
+      "model": "brewingteatales:block/mint_tea_ceramic"
+    },
+    "cup=ceramic,facing=north,filled=true,milk=true": {
+      "model": "brewingteatales:block/mint_tea_ceramic"
+    },
+    "cup=ceramic,facing=south,filled=false,milk=false": {
+      "model": "brewingteatales:block/mint_tea_ceramic_bag",
+      "y": 180
+    },
+    "cup=ceramic,facing=south,filled=false,milk=true": {
+      "model": "brewingteatales:block/mint_tea_ceramic_bag",
+      "y": 180
+    },
+    "cup=ceramic,facing=south,filled=true,milk=false": {
+      "model": "brewingteatales:block/mint_tea_ceramic",
+      "y": 180
+    },
+    "cup=ceramic,facing=south,filled=true,milk=true": {
+      "model": "brewingteatales:block/mint_tea_ceramic",
+      "y": 180
+    },
+    "cup=ceramic,facing=west,filled=false,milk=false": {
+      "model": "brewingteatales:block/mint_tea_ceramic_bag",
+      "y": 270
+    },
+    "cup=ceramic,facing=west,filled=false,milk=true": {
+      "model": "brewingteatales:block/mint_tea_ceramic_bag",
+      "y": 270
+    },
+    "cup=ceramic,facing=west,filled=true,milk=false": {
+      "model": "brewingteatales:block/mint_tea_ceramic",
+      "y": 270
+    },
+    "cup=ceramic,facing=west,filled=true,milk=true": {
+      "model": "brewingteatales:block/mint_tea_ceramic",
+      "y": 270
+    },
+    "cup=glass,facing=east,filled=false,milk=false": {
+      "model": "brewingteatales:block/mint_tea_glass_bag",
+      "y": 90
+    },
+    "cup=glass,facing=east,filled=false,milk=true": {
+      "model": "brewingteatales:block/mint_tea_glass_bag",
+      "y": 90
+    },
+    "cup=glass,facing=east,filled=true,milk=false": {
+      "model": "brewingteatales:block/mint_tea_glass",
+      "y": 90
+    },
+    "cup=glass,facing=east,filled=true,milk=true": {
+      "model": "brewingteatales:block/mint_tea_glass",
+      "y": 90
+    },
+    "cup=glass,facing=north,filled=false,milk=false": {
+      "model": "brewingteatales:block/mint_tea_glass_bag"
+    },
+    "cup=glass,facing=north,filled=false,milk=true": {
+      "model": "brewingteatales:block/mint_tea_glass_bag"
+    },
+    "cup=glass,facing=north,filled=true,milk=false": {
+      "model": "brewingteatales:block/mint_tea_glass"
+    },
+    "cup=glass,facing=north,filled=true,milk=true": {
+      "model": "brewingteatales:block/mint_tea_glass"
+    },
+    "cup=glass,facing=south,filled=false,milk=false": {
+      "model": "brewingteatales:block/mint_tea_glass_bag",
+      "y": 180
+    },
+    "cup=glass,facing=south,filled=false,milk=true": {
+      "model": "brewingteatales:block/mint_tea_glass_bag",
+      "y": 180
+    },
+    "cup=glass,facing=south,filled=true,milk=false": {
+      "model": "brewingteatales:block/mint_tea_glass",
+      "y": 180
+    },
+    "cup=glass,facing=south,filled=true,milk=true": {
+      "model": "brewingteatales:block/mint_tea_glass",
+      "y": 180
+    },
+    "cup=glass,facing=west,filled=false,milk=false": {
+      "model": "brewingteatales:block/mint_tea_glass_bag",
+      "y": 270
+    },
+    "cup=glass,facing=west,filled=false,milk=true": {
+      "model": "brewingteatales:block/mint_tea_glass_bag",
+      "y": 270
+    },
+    "cup=glass,facing=west,filled=true,milk=false": {
+      "model": "brewingteatales:block/mint_tea_glass",
+      "y": 270
+    },
+    "cup=glass,facing=west,filled=true,milk=true": {
+      "model": "brewingteatales:block/mint_tea_glass",
+      "y": 270
+    },
+    "cup=tall_glass,facing=east,filled=false,milk=false": {
+      "model": "brewingteatales:block/mint_tea_glass_bag",
+      "y": 90
+    },
+    "cup=tall_glass,facing=east,filled=false,milk=true": {
+      "model": "brewingteatales:block/mint_tea_glass_bag",
+      "y": 90
+    },
+    "cup=tall_glass,facing=east,filled=true,milk=false": {
+      "model": "brewingteatales:block/mint_tea_glass",
+      "y": 90
+    },
+    "cup=tall_glass,facing=east,filled=true,milk=true": {
+      "model": "brewingteatales:block/mint_tea_glass",
+      "y": 90
+    },
+    "cup=tall_glass,facing=north,filled=false,milk=false": {
+      "model": "brewingteatales:block/mint_tea_glass_bag"
+    },
+    "cup=tall_glass,facing=north,filled=false,milk=true": {
+      "model": "brewingteatales:block/mint_tea_glass_bag"
+    },
+    "cup=tall_glass,facing=north,filled=true,milk=false": {
+      "model": "brewingteatales:block/mint_tea_glass"
+    },
+    "cup=tall_glass,facing=north,filled=true,milk=true": {
+      "model": "brewingteatales:block/mint_tea_glass"
+    },
+    "cup=tall_glass,facing=south,filled=false,milk=false": {
+      "model": "brewingteatales:block/mint_tea_glass_bag",
+      "y": 180
+    },
+    "cup=tall_glass,facing=south,filled=false,milk=true": {
+      "model": "brewingteatales:block/mint_tea_glass_bag",
+      "y": 180
+    },
+    "cup=tall_glass,facing=south,filled=true,milk=false": {
+      "model": "brewingteatales:block/mint_tea_glass",
+      "y": 180
+    },
+    "cup=tall_glass,facing=south,filled=true,milk=true": {
+      "model": "brewingteatales:block/mint_tea_glass",
+      "y": 180
+    },
+    "cup=tall_glass,facing=west,filled=false,milk=false": {
+      "model": "brewingteatales:block/mint_tea_glass_bag",
+      "y": 270
+    },
+    "cup=tall_glass,facing=west,filled=false,milk=true": {
+      "model": "brewingteatales:block/mint_tea_glass_bag",
+      "y": 270
+    },
+    "cup=tall_glass,facing=west,filled=true,milk=false": {
+      "model": "brewingteatales:block/mint_tea_glass",
+      "y": 270
+    },
+    "cup=tall_glass,facing=west,filled=true,milk=true": {
+      "model": "brewingteatales:block/mint_tea_glass",
+      "y": 270
+    }
+  }
+}

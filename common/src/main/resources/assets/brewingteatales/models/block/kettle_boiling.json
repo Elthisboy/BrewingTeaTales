@@ -1,0 +1,9 @@
+{
+  "parent": "brewingteatales:block/kettle_steam",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "pot": "brewingteatales:block/kettle_hot",
+    "particle": "brewingteatales:block/kettle_hot",
+    "steam": "brewingteatales:block/kettle_hot"
+  }
+}

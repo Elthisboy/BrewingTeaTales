@@ -1,0 +1,8 @@
+{
+  "parent": "brewingteatales:block/cup_bag",
+  "textures": {
+    "bag": "brewingteatales:item/bag_puerh_tea",
+    "cup": "brewingteatales:block/mug_block",
+    "particle": "brewingteatales:block/mug_block"
+  }
+}

@@ -1,0 +1,40 @@
+plugins {
+    id 'multiloader-common'
+    id 'net.neoforged.moddev'
+}
+
+neoForge {
+    // Modo "vanilla only": da el jar de Minecraft con Mojang mappings,
+    // sin NeoForge. Es lo que permite que common compile contra vanilla puro.
+    neoFormVersion = neo_form_version
+
+    parchment {
+        minecraftVersion = parchment_minecraft
+        mappingsVersion = parchment_version
+    }
+
+    def at = file('src/main/resources/META-INF/accesstransformer.cfg')
+    if (at.exists()) {
+        accessTransformers.from(at.absolutePath)
+    }
+}
+
+configurations {
+    commonJava {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+    commonResources {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+}
+
+artifacts {
+    commonJava sourceSets.main.java.sourceDirectories.singleFile
+    // Dos directorios: los recursos escritos a mano (modelos, blockstates,
+    // texturas, traducciones) y los que escribe el datagen de Fabric.
+    // Ambos se copian dentro del jar de cada loader.
+    commonResources file('src/main/resources')
+    commonResources file('src/generated/resources')
+}

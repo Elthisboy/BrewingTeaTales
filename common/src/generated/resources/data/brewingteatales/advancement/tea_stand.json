@@ -1,0 +1,33 @@
+{
+  "parent": "brewingteatales:first_tea",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:tea_stand"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.brewingteatales.tea_stand.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "brewingteatales:tea_stand"
+    },
+    "title": {
+      "translate": "advancements.brewingteatales.tea_stand.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

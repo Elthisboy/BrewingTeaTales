@@ -1,0 +1,6 @@
+{
+  "parent": "brewingteatales:block/infusion_liquid_2",
+  "textures": {
+    "liquid": "brewingteatales:block/mint_tea_glass"
+  }
+}

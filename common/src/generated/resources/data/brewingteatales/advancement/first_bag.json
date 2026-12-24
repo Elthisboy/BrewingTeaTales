@@ -1,0 +1,33 @@
+{
+  "parent": "brewingteatales:harvest",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:bag_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.brewingteatales.first_bag.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "brewingteatales:bag_tea"
+    },
+    "title": {
+      "translate": "advancements.brewingteatales.first_bag.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

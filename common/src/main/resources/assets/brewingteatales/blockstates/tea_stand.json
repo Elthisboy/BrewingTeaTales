@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "brewingteatales:block/tea_stand" },
+    "facing=east": { "model": "brewingteatales:block/tea_stand", "y": 90 },
+    "facing=south": { "model": "brewingteatales:block/tea_stand", "y": 180 },
+    "facing=west": { "model": "brewingteatales:block/tea_stand", "y": 270 }
+  }
+}

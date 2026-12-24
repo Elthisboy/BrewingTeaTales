@@ -1,0 +1,55 @@
+# gradle
+
+.gradle/
+build/
+out/
+classes/
+
+# eclipse
+
+*.launch
+
+# idea
+
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# vscode
+
+.settings/
+.vscode/
+bin/
+.classpath
+.project
+
+# macos
+
+*.DS_Store
+
+# fabric
+
+run/
+
+# java
+
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
+
+# multiloader
+runs/
+*/build/
+buildSrc/build/
+
+# Mods de terceros para probar a mano en los runs. No son del proyecto.
+mods fabric/
+mods neoforge/
+
+# test runs (world, logs, options)
+run/
+run-test/
+run-server/
+runs/

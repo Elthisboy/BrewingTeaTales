@@ -1,0 +1,81 @@
+{
+  "parent": "brewingteatales:first_bag",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:tea"
+          },
+          {
+            "items": "brewingteatales:green_tea"
+          },
+          {
+            "items": "brewingteatales:matcha_tea"
+          },
+          {
+            "items": "brewingteatales:chai_tea"
+          },
+          {
+            "items": "brewingteatales:earl_grey_tea"
+          },
+          {
+            "items": "brewingteatales:chamomile_tea"
+          },
+          {
+            "items": "brewingteatales:black_tea"
+          },
+          {
+            "items": "brewingteatales:cinnamon_tea"
+          },
+          {
+            "items": "brewingteatales:hibiscus_flower_tea"
+          },
+          {
+            "items": "brewingteatales:butterfly_pea_tea"
+          },
+          {
+            "items": "brewingteatales:galaxy_tea"
+          },
+          {
+            "items": "brewingteatales:jasmine_tea"
+          },
+          {
+            "items": "brewingteatales:mint_tea"
+          },
+          {
+            "items": "brewingteatales:rooibos_tea"
+          },
+          {
+            "items": "brewingteatales:yerba_mate_tea"
+          },
+          {
+            "items": "brewingteatales:puerh_tea"
+          },
+          {
+            "items": "brewingteatales:boba_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.brewingteatales.first_tea.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "brewingteatales:green_tea"
+    },
+    "title": {
+      "translate": "advancements.brewingteatales.first_tea.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

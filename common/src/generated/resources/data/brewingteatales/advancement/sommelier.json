@@ -1,0 +1,242 @@
+{
+  "parent": "brewingteatales:first_tea",
+  "criteria": {
+    "black_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:black_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "boba_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:boba_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "butterfly_pea_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:butterfly_pea_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "chai_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:chai_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "chamomile_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:chamomile_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cinnamon_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:cinnamon_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "earl_grey_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:earl_grey_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "galaxy_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:galaxy_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "green_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:green_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "hibiscus_flower_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:hibiscus_flower_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "jasmine_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:jasmine_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "matcha_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:matcha_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "mint_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:mint_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "puerh_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:puerh_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "rooibos_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:rooibos_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "yerba_mate_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:yerba_mate_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.brewingteatales.sommelier.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "brewingteatales:galaxy_tea"
+    },
+    "title": {
+      "translate": "advancements.brewingteatales.sommelier.title"
+    }
+  },
+  "requirements": [
+    [
+      "tea"
+    ],
+    [
+      "green_tea"
+    ],
+    [
+      "matcha_tea"
+    ],
+    [
+      "chai_tea"
+    ],
+    [
+      "earl_grey_tea"
+    ],
+    [
+      "chamomile_tea"
+    ],
+    [
+      "black_tea"
+    ],
+    [
+      "cinnamon_tea"
+    ],
+    [
+      "hibiscus_flower_tea"
+    ],
+    [
+      "butterfly_pea_tea"
+    ],
+    [
+      "galaxy_tea"
+    ],
+    [
+      "jasmine_tea"
+    ],
+    [
+      "mint_tea"
+    ],
+    [
+      "rooibos_tea"
+    ],
+    [
+      "yerba_mate_tea"
+    ],
+    [
+      "puerh_tea"
+    ],
+    [
+      "boba_tea"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

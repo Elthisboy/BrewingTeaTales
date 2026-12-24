@@ -1,0 +1,32 @@
+{
+  "values": [
+    "brewingteatales:tea_block",
+    "brewingteatales:green_tea_block",
+    "brewingteatales:matcha_tea_block",
+    "brewingteatales:chai_tea_block",
+    "brewingteatales:earl_grey_tea_block",
+    "brewingteatales:chamomile_tea_block",
+    "brewingteatales:black_tea_block",
+    "brewingteatales:cinnamon_tea_block",
+    "brewingteatales:hibiscus_flower_tea_block",
+    "brewingteatales:butterfly_pea_tea_block",
+    "brewingteatales:galaxy_tea_block",
+    "brewingteatales:jasmine_tea_block",
+    "brewingteatales:mint_tea_block",
+    "brewingteatales:rooibos_tea_block",
+    "brewingteatales:yerba_mate_tea_block",
+    "brewingteatales:puerh_tea_block",
+    "brewingteatales:boba_tea_block",
+    "brewingteatales:matcha_latte_block",
+    "brewingteatales:chai_latte_block",
+    "brewingteatales:mocha_block",
+    "brewingteatales:pumpkin_spice_latte_block",
+    "brewingteatales:coffee_block",
+    "brewingteatales:iced_coffee_block",
+    "brewingteatales:mug_block",
+    "brewingteatales:glass_mug_block",
+    "brewingteatales:tall_glass_block",
+    "brewingteatales:kettle",
+    "brewingteatales:tea_hearth"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "brewingteatales:block/cup_ingredient",
+  "textures": {
+    "bag": "brewingteatales:item/ground_coffee",
+    "cup": "brewingteatales:block/mug_block",
+    "particle": "brewingteatales:block/mug_block"
+  }
+}

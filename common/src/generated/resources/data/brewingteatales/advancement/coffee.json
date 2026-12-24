@@ -1,0 +1,40 @@
+{
+  "parent": "brewingteatales:tea_stand",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewingteatales:iced_coffee"
+          },
+          {
+            "items": "brewingteatales:coffee"
+          },
+          {
+            "items": "brewingteatales:mocha"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.brewingteatales.coffee.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "brewingteatales:coffee_beans"
+    },
+    "title": {
+      "translate": "advancements.brewingteatales.coffee.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

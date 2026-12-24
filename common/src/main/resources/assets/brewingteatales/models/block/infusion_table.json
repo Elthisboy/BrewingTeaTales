@@ -1,0 +1,1128 @@
+{
+  "__comment": "La mesa con la tetera vacia. El te, la arena y el hilo son modelos aparte que suma el blockstate.",
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -0.5,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    }
+  },
+  "textures": {
+    "particle": "minecraft:block/spruce_planks",
+    "wood": "minecraft:block/spruce_planks",
+    "pot": "brewingteatales:block/infusion_pot",
+    "mat": "brewingteatales:block/infusion_mat",
+    "metal": "brewingteatales:block/infusion_pot"
+  },
+  "elements": [
+    {
+      "__comment": "pata 0",
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        4,
+        9,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "__comment": "pata 1",
+      "from": [
+        12,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        9,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "__comment": "pata 2",
+      "from": [
+        2,
+        0,
+        12
+      ],
+      "to": [
+        4,
+        9,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "__comment": "pata 3",
+      "from": [
+        12,
+        0,
+        12
+      ],
+      "to": [
+        14,
+        9,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "__comment": "cajon",
+      "from": [
+        3,
+        6,
+        3
+      ],
+      "to": [
+        13,
+        9,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "__comment": "tirador",
+      "from": [
+        7,
+        7,
+        2.5
+      ],
+      "to": [
+        9,
+        8,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            0,
+            8,
+            2,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            0,
+            8,
+            2,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            0,
+            8,
+            2,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            0,
+            8,
+            2,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            0,
+            8,
+            2,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            0,
+            8,
+            2,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "__comment": "tabla",
+      "from": [
+        1,
+        9,
+        1
+      ],
+      "to": [
+        15,
+        11,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "__comment": "esterilla",
+      "from": [
+        3.5,
+        11,
+        3.5
+      ],
+      "to": [
+        12.5,
+        11.25,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mat",
+          "uv": [
+            0,
+            0,
+            9,
+            0.25
+          ]
+        },
+        "south": {
+          "texture": "#mat",
+          "uv": [
+            0,
+            0,
+            9,
+            0.25
+          ]
+        },
+        "east": {
+          "texture": "#mat",
+          "uv": [
+            0,
+            0,
+            9,
+            0.25
+          ]
+        },
+        "west": {
+          "texture": "#mat",
+          "uv": [
+            0,
+            0,
+            9,
+            0.25
+          ]
+        },
+        "up": {
+          "texture": "#mat",
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "__comment": "tetera de vidrio",
+      "from": [
+        5,
+        11.25,
+        5
+      ],
+      "to": [
+        11,
+        16,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            0,
+            6,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            0,
+            6,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            0,
+            6,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            0,
+            6,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#pot",
+          "uv": [
+            8,
+            0,
+            14,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#pot",
+          "uv": [
+            8,
+            0,
+            14,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "__comment": "tapa",
+      "from": [
+        6,
+        16,
+        6
+      ],
+      "to": [
+        10,
+        16.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            8,
+            4,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            8,
+            4,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            8,
+            4,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            8,
+            4,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#pot",
+          "uv": [
+            8,
+            8,
+            12,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#pot",
+          "uv": [
+            8,
+            8,
+            12,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "__comment": "perilla",
+      "from": [
+        7.5,
+        16.5,
+        7.5
+      ],
+      "to": [
+        8.5,
+        17.25,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "__comment": "pico",
+      "from": [
+        11,
+        13,
+        7.25
+      ],
+      "to": [
+        13,
+        14.25,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "__comment": "pico, la boca",
+      "from": [
+        12.25,
+        14.25,
+        7.25
+      ],
+      "to": [
+        13.25,
+        15.25,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "__comment": "asa, arriba",
+      "from": [
+        3.25,
+        14.5,
+        7.5
+      ],
+      "to": [
+        5,
+        15.25,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "__comment": "asa, lado",
+      "from": [
+        3.25,
+        12.75,
+        7.5
+      ],
+      "to": [
+        4,
+        14.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            1,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            1,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            1,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            1,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            1,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            1,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "__comment": "asa, abajo",
+      "from": [
+        3.25,
+        12,
+        7.5
+      ],
+      "to": [
+        5,
+        12.75,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            10,
+            2,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "__comment": "reloj: base",
+      "from": [
+        1.75,
+        11,
+        1.75
+      ],
+      "to": [
+        4.25,
+        11.5,
+        4.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "__comment": "reloj: techo",
+      "from": [
+        1.75,
+        14.5,
+        1.75
+      ],
+      "to": [
+        4.25,
+        15,
+        4.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "__comment": "reloj: cuello",
+      "from": [
+        2.75,
+        12.75,
+        2.75
+      ],
+      "to": [
+        3.25,
+        13.25,
+        3.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#pot",
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "__comment": "reloj: poste 0",
+      "from": [
+        1.75,
+        11.5,
+        1.75
+      ],
+      "to": [
+        2.25,
+        14.5,
+        2.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "__comment": "reloj: poste 1",
+      "from": [
+        3.75,
+        11.5,
+        1.75
+      ],
+      "to": [
+        4.25,
+        14.5,
+        2.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "__comment": "reloj: poste 2",
+      "from": [
+        1.75,
+        11.5,
+        3.75
+      ],
+      "to": [
+        2.25,
+        14.5,
+        4.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "__comment": "reloj: poste 3",
+      "from": [
+        3.75,
+        11.5,
+        3.75
+      ],
+      "to": [
+        4.25,
+        14.5,
+        4.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      }
+    }
+  ]
+}

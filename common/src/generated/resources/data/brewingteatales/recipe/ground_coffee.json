@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "brewingteatales:coffee_beans"
+    },
+    {
+      "item": "brewingteatales:coffee_beans"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "brewingteatales:ground_coffee"
+  }
+}
